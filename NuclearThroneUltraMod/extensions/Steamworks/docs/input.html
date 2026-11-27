@@ -1,0 +1,6468 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="friends.html">
+      
+      
+        <link rel="next" href="inventory.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Input - GMEXT-Steamworks</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
+    
+      <link rel="stylesheet" href="assets/css/extra.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <script>(function(){try{var w=["--gm-nav-width","--gm-toc-width"],i,v;for(i=0;i<w.length;i++){v=localStorage.getItem(w[i]);if(v)document.documentElement.style.setProperty(w[i],v)}}catch(e){}})()</script></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#input" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="home.html" title="GMEXT-Steamworks" class="md-header__button md-logo" aria-label="GMEXT-Steamworks" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            GMEXT-Steamworks
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Input
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/YoYoGames/GMEXT-Steamworks" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="home.html" title="GMEXT-Steamworks" class="md-nav__button md-logo" aria-label="GMEXT-Steamworks" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    GMEXT-Steamworks
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/YoYoGames/GMEXT-Steamworks" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="home.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Steamworks Extension
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="getting_started.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="extension_options.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Extension Options
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modules
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Modules
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="api.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="apps.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="friends.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Friends
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="input.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#input" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Input
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Input">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Functions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#constants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constants
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#structs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Structs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_activate_action_set" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_activate_action_set
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_activate_action_set_layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_activate_action_set_layer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_deactivate_action_set_layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_deactivate_action_set_layer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_deactivate_all_action_set_layers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_deactivate_all_action_set_layers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_get_active_action_set_layers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_get_active_action_set_layers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_get_action_set_handle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_get_action_set_handle
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_get_analog_action_data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_get_analog_action_data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_get_analog_action_handle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_get_analog_action_handle
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_get_analog_action_origins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_get_analog_action_origins
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_get_glyph_png_for_action_origin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_get_glyph_png_for_action_origin
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_get_glyph_svg_for_action_origin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_get_glyph_svg_for_action_origin
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_get_connected_controllers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_get_connected_controllers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_get_controller_for_gamepad_index" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_get_controller_for_gamepad_index
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_get_current_action_set" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_get_current_action_set
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_get_digital_action_data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_get_digital_action_data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_get_digital_action_handle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_get_digital_action_handle
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_get_digital_action_origins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_get_digital_action_origins
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_get_gamepad_index_for_controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_get_gamepad_index_for_controller
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_get_input_type_for_handle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_get_input_type_for_handle
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_get_motion_data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_get_motion_data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_get_string_for_action_origin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_get_string_for_action_origin
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_init" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_init
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_run_frame" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_run_frame
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_set_dualsense_trigger_effect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_set_dualsense_trigger_effect
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_set_led_color" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_set_led_color
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_show_binding_panel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_show_binding_panel
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_shutdown" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_shutdown
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_stop_analog_action_momentum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_stop_analog_action_momentum
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_trigger_vibration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_trigger_vibration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_trigger_vibration_extended" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_trigger_vibration_extended
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_get_action_origin_from_xbox_origin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_get_action_origin_from_xbox_origin
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_translate_action_origin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_translate_action_origin
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_get_device_binding_revision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_get_device_binding_revision
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_get_remote_play_session_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_get_remote_play_session_id
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_set_callback_device_connected" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_set_callback_device_connected
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_clear_callback_device_connected" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_clear_callback_device_connected
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_set_callback_device_disconnected" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_set_callback_device_disconnected
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_clear_callback_device_disconnected" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_clear_callback_device_disconnected
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steaminputcontrollersourcemode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SteamInputControllerSourceMode
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steaminputcontrollerledflag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SteamInputControllerLEDFlag
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steaminputglyphsize" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SteamInputGlyphSize
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steaminputglyphstyle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SteamInputGlyphStyle
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steaminputtype" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SteamInputType
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steaminputxboxorigin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SteamInputXboxOrigin
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steaminputactionorigin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SteamInputActionOrigin
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steaminputanalogactiondata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SteamInputAnalogActionData
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steaminputdigitalactiondata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SteamInputDigitalActionData
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steaminputmotiondata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SteamInputMotionData
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steaminputactionorigins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SteamInputActionOrigins
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steaminputdevicebindingrevision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SteamInputDeviceBindingRevision
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steaminputdeviceevent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SteamInputDeviceEvent
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="inventory.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inventory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="matchmaking.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matchmaking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="music.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Music
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="networking.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="parties.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parties
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="remote_storage.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Remote Storage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="screenshots.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Screenshots
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="timeline.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Timeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ugc.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UGC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="user.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="userstats.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UserStats
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="utils.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Utils
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#input" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Input
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Input">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Functions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#constants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constants
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#structs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Structs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_activate_action_set" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_activate_action_set
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_activate_action_set_layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_activate_action_set_layer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_deactivate_action_set_layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_deactivate_action_set_layer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_deactivate_all_action_set_layers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_deactivate_all_action_set_layers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_get_active_action_set_layers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_get_active_action_set_layers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_get_action_set_handle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_get_action_set_handle
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_get_analog_action_data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_get_analog_action_data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_get_analog_action_handle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_get_analog_action_handle
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_get_analog_action_origins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_get_analog_action_origins
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_get_glyph_png_for_action_origin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_get_glyph_png_for_action_origin
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_get_glyph_svg_for_action_origin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_get_glyph_svg_for_action_origin
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_get_connected_controllers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_get_connected_controllers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_get_controller_for_gamepad_index" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_get_controller_for_gamepad_index
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_get_current_action_set" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_get_current_action_set
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_get_digital_action_data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_get_digital_action_data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_get_digital_action_handle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_get_digital_action_handle
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_get_digital_action_origins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_get_digital_action_origins
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_get_gamepad_index_for_controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_get_gamepad_index_for_controller
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_get_input_type_for_handle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_get_input_type_for_handle
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_get_motion_data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_get_motion_data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_get_string_for_action_origin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_get_string_for_action_origin
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_init" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_init
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_run_frame" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_run_frame
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_set_dualsense_trigger_effect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_set_dualsense_trigger_effect
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_set_led_color" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_set_led_color
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_show_binding_panel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_show_binding_panel
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_shutdown" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_shutdown
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_stop_analog_action_momentum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_stop_analog_action_momentum
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_trigger_vibration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_trigger_vibration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_trigger_vibration_extended" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_trigger_vibration_extended
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_get_action_origin_from_xbox_origin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_get_action_origin_from_xbox_origin
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_translate_action_origin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_translate_action_origin
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_get_device_binding_revision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_get_device_binding_revision
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_get_remote_play_session_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_get_remote_play_session_id
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_set_callback_device_connected" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_set_callback_device_connected
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_clear_callback_device_connected" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_clear_callback_device_connected
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_set_callback_device_disconnected" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_set_callback_device_disconnected
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steam_input_clear_callback_device_disconnected" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        steam_input_clear_callback_device_disconnected
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steaminputcontrollersourcemode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SteamInputControllerSourceMode
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steaminputcontrollerledflag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SteamInputControllerLEDFlag
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steaminputglyphsize" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SteamInputGlyphSize
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steaminputglyphstyle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SteamInputGlyphStyle
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steaminputtype" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SteamInputType
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steaminputxboxorigin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SteamInputXboxOrigin
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steaminputactionorigin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SteamInputActionOrigin
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steaminputanalogactiondata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SteamInputAnalogActionData
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steaminputdigitalactiondata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SteamInputDigitalActionData
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steaminputmotiondata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SteamInputMotionData
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steaminputactionorigins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SteamInputActionOrigins
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steaminputdevicebindingrevision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SteamInputDeviceBindingRevision
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steaminputdeviceevent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SteamInputDeviceEvent
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<p><a id="top"></a></p>
+<h1 id="input"><strong>Input</strong><a class="headerlink" href="#input" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Steamworks Interface</strong>: <a href="https://partner.steamgames.com/doc/api/isteaminput">ISteamInput</a></p>
+</blockquote>
+<p>This module contains Steam Input functionality. Steam Input API is a flexible action-based API that supports all major controller types - Xbox, PlayStation, Nintendo Switch Pro, and Steam Controllers.</p>
+<p>See the <a href="https://partner.steamgames.com/doc/features/steam_controller">Steam Input</a> documentation for more information.</p>
+<h2 id="functions">Functions<a class="headerlink" href="#functions" title="Permanent link">&para;</a></h2>
+<p>These are the functions of the Input module:</p>
+<ul>
+<li><a href="input.html#steam_input_activate_action_set">steam_input_activate_action_set</a></li>
+<li><a href="input.html#steam_input_activate_action_set_layer">steam_input_activate_action_set_layer</a></li>
+<li><a href="input.html#steam_input_deactivate_action_set_layer">steam_input_deactivate_action_set_layer</a></li>
+<li><a href="input.html#steam_input_deactivate_all_action_set_layers">steam_input_deactivate_all_action_set_layers</a></li>
+<li><a href="input.html#steam_input_get_active_action_set_layers">steam_input_get_active_action_set_layers</a></li>
+<li><a href="input.html#steam_input_get_action_set_handle">steam_input_get_action_set_handle</a></li>
+<li><a href="input.html#steam_input_get_analog_action_data">steam_input_get_analog_action_data</a></li>
+<li><a href="input.html#steam_input_get_analog_action_handle">steam_input_get_analog_action_handle</a></li>
+<li><a href="input.html#steam_input_get_analog_action_origins">steam_input_get_analog_action_origins</a></li>
+<li><a href="input.html#steam_input_get_glyph_png_for_action_origin">steam_input_get_glyph_png_for_action_origin</a></li>
+<li><a href="input.html#steam_input_get_glyph_svg_for_action_origin">steam_input_get_glyph_svg_for_action_origin</a></li>
+<li><a href="input.html#steam_input_get_connected_controllers">steam_input_get_connected_controllers</a></li>
+<li><a href="input.html#steam_input_get_controller_for_gamepad_index">steam_input_get_controller_for_gamepad_index</a></li>
+<li><a href="input.html#steam_input_get_current_action_set">steam_input_get_current_action_set</a></li>
+<li><a href="input.html#steam_input_get_digital_action_data">steam_input_get_digital_action_data</a></li>
+<li><a href="input.html#steam_input_get_digital_action_handle">steam_input_get_digital_action_handle</a></li>
+<li><a href="input.html#steam_input_get_digital_action_origins">steam_input_get_digital_action_origins</a></li>
+<li><a href="input.html#steam_input_get_gamepad_index_for_controller">steam_input_get_gamepad_index_for_controller</a></li>
+<li><a href="input.html#steam_input_get_input_type_for_handle">steam_input_get_input_type_for_handle</a></li>
+<li><a href="input.html#steam_input_get_motion_data">steam_input_get_motion_data</a></li>
+<li><a href="input.html#steam_input_get_string_for_action_origin">steam_input_get_string_for_action_origin</a></li>
+<li><a href="input.html#steam_input_init">steam_input_init</a></li>
+<li><a href="input.html#steam_input_run_frame">steam_input_run_frame</a></li>
+<li><a href="input.html#steam_input_set_dualsense_trigger_effect">steam_input_set_dualsense_trigger_effect</a></li>
+<li><a href="input.html#steam_input_set_led_color">steam_input_set_led_color</a></li>
+<li><a href="input.html#steam_input_show_binding_panel">steam_input_show_binding_panel</a></li>
+<li><a href="input.html#steam_input_shutdown">steam_input_shutdown</a></li>
+<li><a href="input.html#steam_input_stop_analog_action_momentum">steam_input_stop_analog_action_momentum</a></li>
+<li><a href="input.html#steam_input_trigger_vibration">steam_input_trigger_vibration</a></li>
+<li><a href="input.html#steam_input_trigger_vibration_extended">steam_input_trigger_vibration_extended</a></li>
+<li><a href="input.html#steam_input_get_action_origin_from_xbox_origin">steam_input_get_action_origin_from_xbox_origin</a></li>
+<li><a href="input.html#steam_input_translate_action_origin">steam_input_translate_action_origin</a></li>
+<li><a href="input.html#steam_input_get_device_binding_revision">steam_input_get_device_binding_revision</a></li>
+<li><a href="input.html#steam_input_get_remote_play_session_id">steam_input_get_remote_play_session_id</a></li>
+<li><a href="input.html#steam_input_set_callback_device_connected">steam_input_set_callback_device_connected</a></li>
+<li><a href="input.html#steam_input_clear_callback_device_connected">steam_input_clear_callback_device_connected</a></li>
+<li><a href="input.html#steam_input_set_callback_device_disconnected">steam_input_set_callback_device_disconnected</a></li>
+<li><a href="input.html#steam_input_clear_callback_device_disconnected">steam_input_clear_callback_device_disconnected</a></li>
+</ul>
+<h2 id="constants">Constants<a class="headerlink" href="#constants" title="Permanent link">&para;</a></h2>
+<p>These are the constants and enums of the Input module:</p>
+<ul>
+<li><a href="input.html#steaminputcontrollersourcemode">SteamInputControllerSourceMode</a></li>
+<li><a href="input.html#steaminputcontrollerledflag">SteamInputControllerLEDFlag</a></li>
+<li><a href="input.html#steaminputglyphsize">SteamInputGlyphSize</a></li>
+<li><a href="input.html#steaminputglyphstyle">SteamInputGlyphStyle</a></li>
+<li><a href="input.html#steaminputtype">SteamInputType</a></li>
+<li><a href="input.html#steaminputxboxorigin">SteamInputXboxOrigin</a></li>
+<li><a href="input.html#steaminputactionorigin">SteamInputActionOrigin</a></li>
+</ul>
+<h2 id="structs">Structs<a class="headerlink" href="#structs" title="Permanent link">&para;</a></h2>
+<p>These are the structs of the Input module:</p>
+<ul>
+<li><a href="input.html#steaminputanalogactiondata">SteamInputAnalogActionData</a></li>
+<li><a href="input.html#steaminputdigitalactiondata">SteamInputDigitalActionData</a></li>
+<li><a href="input.html#steaminputmotiondata">SteamInputMotionData</a></li>
+<li><a href="input.html#steaminputactionorigins">SteamInputActionOrigins</a></li>
+<li><a href="input.html#steaminputdevicebindingrevision">SteamInputDeviceBindingRevision</a></li>
+<li><a href="input.html#steaminputdeviceevent">SteamInputDeviceEvent</a></li>
+</ul>
+<p><br></p>
+<hr />
+<p align="right"><a href="#top">Back To Top</a></p>
+
+<h1 id="steam_input_activate_action_set">steam_input_activate_action_set<a class="headerlink" href="#steam_input_activate_action_set" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Steamworks Function</strong>: <a href="https://partner.steamgames.com/doc/api/ISteamInput#ActivateActionSet">ISteamInput::ActivateActionSet</a></p>
+</blockquote>
+<p>This function reconfigures the controller to use the specified action set (i.e. "Menu", "Walk", or "Drive").</p>
+<p>This is cheap, and can be safely called repeatedly. It's often easier to repeatedly call it in your state loops, instead of trying to place it in all of your state transitions.</p>
+<p><br></p>
+<p><strong>Syntax:</strong></p>
+<blockquote>
+<pre class="highlight"><code class="language-gml">steam_input_activate_action_set(input_handle, action_set_handle)</code></pre>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>input_handle</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>The handle of the controller you want to activate an action set for.</td>
+</tr>
+<tr>
+<td>action_set_handle</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>The handle of the action set you want to activate.</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<p><strong>Returns:</strong></p>
+<blockquote>
+<p>N/A</p>
+</blockquote>
+<p><br></p>
+<hr />
+<p align="right"><a href="#top">Back To Top</a></p>
+
+<h1 id="steam_input_activate_action_set_layer">steam_input_activate_action_set_layer<a class="headerlink" href="#steam_input_activate_action_set_layer" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Steamworks Function</strong>: <a href="https://partner.steamgames.com/doc/api/ISteamInput#ActivateActionSetLayer">ISteamInput::ActivateActionSetLayer</a></p>
+</blockquote>
+<p>This function reconfigures the controller to use the specified action set layer.</p>
+<p>See the <a href="https://partner.steamgames.com/doc/features/steam_controller/action_set_layers">Action Set Layers</a> article for full details and an in-depth practical example.</p>
+<p><br></p>
+<p><strong>Syntax:</strong></p>
+<blockquote>
+<pre class="highlight"><code class="language-gml">steam_input_activate_action_set_layer(input_handle, action_set_layer_handle)</code></pre>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>input_handle</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>The handle of the controller you want to activate an action set layer for.</td>
+</tr>
+<tr>
+<td>action_set_layer_handle</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>The handle of the action set layer you want to activate.</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<p><strong>Returns:</strong></p>
+<blockquote>
+<p>N/A</p>
+</blockquote>
+<p><br></p>
+<hr />
+<p align="right"><a href="#top">Back To Top</a></p>
+
+<h1 id="steam_input_deactivate_action_set_layer">steam_input_deactivate_action_set_layer<a class="headerlink" href="#steam_input_deactivate_action_set_layer" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Steamworks Function</strong>: <a href="https://partner.steamgames.com/doc/api/ISteamInput#DeactivateActionSetLayer">ISteamInput::DeactivateActionSetLayer</a></p>
+</blockquote>
+<p>This function reconfigures the controller to stop using the specified action set layer.</p>
+<p><br></p>
+<p><strong>Syntax:</strong></p>
+<blockquote>
+<pre class="highlight"><code class="language-gml">steam_input_deactivate_action_set_layer(input_handle, action_set_layer_handle)</code></pre>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>input_handle</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>The handle of the controller you want to deactivate an action set layer for.</td>
+</tr>
+<tr>
+<td>action_set_layer_handle</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>The handle of the action set layer you want to deactivate.</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<p><strong>Returns:</strong></p>
+<blockquote>
+<p>N/A</p>
+</blockquote>
+<p><br></p>
+<hr />
+<p align="right"><a href="#top">Back To Top</a></p>
+
+<h1 id="steam_input_deactivate_all_action_set_layers">steam_input_deactivate_all_action_set_layers<a class="headerlink" href="#steam_input_deactivate_all_action_set_layers" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Steamworks Function</strong>: <a href="https://partner.steamgames.com/doc/api/ISteamInput#DeactivateAllActionSetLayers">ISteamInput::DeactivateAllActionSetLayers</a></p>
+</blockquote>
+<p>This function reconfigures the controller to stop using all action set layers.</p>
+<p><br></p>
+<p><strong>Syntax:</strong></p>
+<blockquote>
+<pre class="highlight"><code class="language-gml">steam_input_deactivate_all_action_set_layers(input_handle)</code></pre>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>input_handle</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>The handle of the controller you want to deactivate all action set layers for.</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<p><strong>Returns:</strong></p>
+<blockquote>
+<p>N/A</p>
+</blockquote>
+<p><br></p>
+<hr />
+<p align="right"><a href="#top">Back To Top</a></p>
+
+<h1 id="steam_input_get_active_action_set_layers">steam_input_get_active_action_set_layers<a class="headerlink" href="#steam_input_get_active_action_set_layers" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Steamworks Function</strong>: <a href="https://partner.steamgames.com/doc/api/ISteamInput#GetActiveActionSetLayers">ISteamInput::GetActiveActionSetLayers</a></p>
+</blockquote>
+<p>This function fills an array with all of the currently active action set layers for a specified controller handle.</p>
+<p><br></p>
+<p><strong>Syntax:</strong></p>
+<blockquote>
+<pre class="highlight"><code class="language-gml">steam_input_get_active_action_set_layers(input_handle)</code></pre>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>input_handle</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>The handle of the controller you want to get active action set layers for.</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<p><strong>Returns:</strong></p>
+<blockquote>
+<p><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm">Array</a> of <a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></p>
+</blockquote>
+<p><br></p>
+<hr />
+<p align="right"><a href="#top">Back To Top</a></p>
+
+<h1 id="steam_input_get_action_set_handle">steam_input_get_action_set_handle<a class="headerlink" href="#steam_input_get_action_set_handle" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Steamworks Function</strong>: <a href="https://partner.steamgames.com/doc/api/ISteamInput#GetActionSetHandle">ISteamInput::GetActionSetHandle</a></p>
+</blockquote>
+<p>This function looks up the handle for an action set.</p>
+<p><br></p>
+<p><strong>Syntax:</strong></p>
+<blockquote>
+<pre class="highlight"><code class="language-gml">steam_input_get_action_set_handle(action_set_name)</code></pre>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>action_set_name</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm">String</a></td>
+<td>The string identifier of an action set defined in the game's VDF file.</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<p><strong>Returns:</strong></p>
+<blockquote>
+<p><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></p>
+</blockquote>
+<p><br></p>
+<hr />
+<p align="right"><a href="#top">Back To Top</a></p>
+
+<h1 id="steam_input_get_analog_action_data">steam_input_get_analog_action_data<a class="headerlink" href="#steam_input_get_analog_action_data" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Steamworks Function</strong>: <a href="https://partner.steamgames.com/doc/api/ISteamInput#GetAnalogActionData">ISteamInput::GetAnalogActionData</a></p>
+</blockquote>
+<p>This function returns the current state of the supplied analog game action.</p>
+<p><br></p>
+<p><strong>Syntax:</strong></p>
+<blockquote>
+<pre class="highlight"><code class="language-gml">steam_input_get_analog_action_data(input_handle, analog_action_handle)</code></pre>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>input_handle</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>The handle of the controller you want to query.</td>
+</tr>
+<tr>
+<td>analog_action_handle</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>The handle of the analog action you want to query.</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<p><strong>Returns:</strong></p>
+<blockquote>
+<p><a href="input.html#steaminputanalogactiondata">SteamInputAnalogActionData</a></p>
+</blockquote>
+<p><br></p>
+<hr />
+<p align="right"><a href="#top">Back To Top</a></p>
+
+<h1 id="steam_input_get_analog_action_handle">steam_input_get_analog_action_handle<a class="headerlink" href="#steam_input_get_analog_action_handle" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Steamworks Function</strong>: <a href="https://partner.steamgames.com/doc/api/ISteamInput#GetAnalogActionHandle">ISteamInput::GetAnalogActionHandle</a></p>
+</blockquote>
+<p>This function gets the handle of the specified analog action.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This function does not take an action set handle parameter. That means that each action in your VDF file must have a unique string identifier. In other words, if you use an action called "up" in two different action sets, this function will only ever return one of them and the other will be ignored.</p>
+</div>
+<p><br></p>
+<p><strong>Syntax:</strong></p>
+<blockquote>
+<pre class="highlight"><code class="language-gml">steam_input_get_analog_action_handle(action_name)</code></pre>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>action_name</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm">String</a></td>
+<td>The string identifier of the analog action defined in the game's VDF file.</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<p><strong>Returns:</strong></p>
+<blockquote>
+<p><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></p>
+</blockquote>
+<p><br></p>
+<hr />
+<p align="right"><a href="#top">Back To Top</a></p>
+
+<h1 id="steam_input_get_analog_action_origins">steam_input_get_analog_action_origins<a class="headerlink" href="#steam_input_get_analog_action_origins" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Steamworks Function</strong>: <a href="https://partner.steamgames.com/doc/api/ISteamInput#GetAnalogActionOrigins">ISteamInput::GetAnalogActionOrigins</a></p>
+</blockquote>
+<p>This function gets the origin(s) for an analog action within an action set. Use this to display the appropriate on-screen prompt for the action.</p>
+<p><br></p>
+<p><strong>Syntax:</strong></p>
+<blockquote>
+<pre class="highlight"><code class="language-gml">steam_input_get_analog_action_origins(input_handle, action_set_handle, analog_action_handle)</code></pre>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>input_handle</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>The handle of the controller you want to query.</td>
+</tr>
+<tr>
+<td>action_set_handle</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>The handle of the action set you want to query.</td>
+</tr>
+<tr>
+<td>analog_action_handle</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>The handle of the analog action you want to query.</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<p><strong>Returns:</strong></p>
+<blockquote>
+<p><a href="input.html#steaminputactionorigins">SteamInputActionOrigins</a></p>
+</blockquote>
+<p><br></p>
+<hr />
+<p align="right"><a href="#top">Back To Top</a></p>
+
+<h1 id="steam_input_get_glyph_png_for_action_origin">steam_input_get_glyph_png_for_action_origin<a class="headerlink" href="#steam_input_get_glyph_png_for_action_origin" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Steamworks Function</strong>: <a href="https://partner.steamgames.com/doc/api/ISteamInput#GetGlyphPNGForActionOrigin">ISteamInput::GetGlyphPNGForActionOrigin</a></p>
+</blockquote>
+<p>This function gets a local path to a PNG file for the on-screen glyph for a particular origin.</p>
+<p><br></p>
+<p><strong>Syntax:</strong></p>
+<blockquote>
+<pre class="highlight"><code class="language-gml">steam_input_get_glyph_png_for_action_origin(origin, size, flags)</code></pre>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>origin</td>
+<td><a href="input.html#steaminputactionorigin">SteamInputActionOrigin</a></td>
+<td>The action origin you want to get the glyph image for.</td>
+</tr>
+<tr>
+<td>size</td>
+<td><a href="input.html#steaminputglyphsize">SteamInputGlyphSize</a></td>
+<td>The size of the PNG glyph to retrieve, from the <a href="input.html#steaminputglyphsize">SteamInputGlyphSize</a> enum.</td>
+</tr>
+<tr>
+<td>flags</td>
+<td><a href="input.html#steaminputglyphstyle">SteamInputGlyphStyle</a></td>
+<td>A bit-masked combination of glyph style flags (<a href="input.html#steaminputglyphstyle">SteamInputGlyphStyle</a>) that control the visual appearance of the returned glyph.</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<p><strong>Returns:</strong></p>
+<blockquote>
+<p><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm">String</a></p>
+</blockquote>
+<p><br></p>
+<hr />
+<p align="right"><a href="#top">Back To Top</a></p>
+
+<h1 id="steam_input_get_glyph_svg_for_action_origin">steam_input_get_glyph_svg_for_action_origin<a class="headerlink" href="#steam_input_get_glyph_svg_for_action_origin" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Steamworks Function</strong>: <a href="https://partner.steamgames.com/doc/api/ISteamInput#GetGlyphSVGForActionOrigin">ISteamInput::GetGlyphSVGForActionOrigin</a></p>
+</blockquote>
+<p>This function gets a local path to an SVG file for the on-screen glyph for a particular origin.</p>
+<p><br></p>
+<p><strong>Syntax:</strong></p>
+<blockquote>
+<pre class="highlight"><code class="language-gml">steam_input_get_glyph_svg_for_action_origin(origin, flags)</code></pre>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>origin</td>
+<td><a href="input.html#steaminputactionorigin">SteamInputActionOrigin</a></td>
+<td>The action origin you want to get the glyph image for.</td>
+</tr>
+<tr>
+<td>flags</td>
+<td><a href="input.html#steaminputglyphstyle">SteamInputGlyphStyle</a></td>
+<td>A bit-masked combination of glyph style flags (<a href="input.html#steaminputglyphstyle">SteamInputGlyphStyle</a>) that control the visual appearance of the returned glyph.</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<p><strong>Returns:</strong></p>
+<blockquote>
+<p><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm">String</a></p>
+</blockquote>
+<p><br></p>
+<hr />
+<p align="right"><a href="#top">Back To Top</a></p>
+
+<h1 id="steam_input_get_connected_controllers">steam_input_get_connected_controllers<a class="headerlink" href="#steam_input_get_connected_controllers" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Steamworks Function</strong>: <a href="https://partner.steamgames.com/doc/api/ISteamInput#GetConnectedControllers">ISteamInput::GetConnectedControllers</a></p>
+</blockquote>
+<p>This function enumerates currently connected controllers.</p>
+<p><br></p>
+<p><strong>Syntax:</strong></p>
+<blockquote>
+<pre class="highlight"><code class="language-gml">steam_input_get_connected_controllers()</code></pre>
+</blockquote>
+<p><br></p>
+<p><strong>Returns:</strong></p>
+<blockquote>
+<p><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm">Array</a> of <a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></p>
+</blockquote>
+<p><br></p>
+<hr />
+<p align="right"><a href="#top">Back To Top</a></p>
+
+<h1 id="steam_input_get_controller_for_gamepad_index">steam_input_get_controller_for_gamepad_index<a class="headerlink" href="#steam_input_get_controller_for_gamepad_index" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Steamworks Function</strong>: <a href="https://partner.steamgames.com/doc/api/ISteamInput#GetControllerForGamepadIndex">ISteamInput::GetControllerForGamepadIndex</a></p>
+</blockquote>
+<p>This function returns the associated controller handle for the specified emulated gamepad. Can be used with <a href="input.html#steam_input_get_input_type_for_handle">steam_input_get_input_type_for_handle</a> to determine the type of controller using Steam Input Gamepad Emulation.</p>
+<p><br></p>
+<p><strong>Syntax:</strong></p>
+<blockquote>
+<pre class="highlight"><code class="language-gml">steam_input_get_controller_for_gamepad_index(index)</code></pre>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>index</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>The index of the emulated gamepad you want to get a controller handle for.</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<p><strong>Returns:</strong></p>
+<blockquote>
+<p><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></p>
+</blockquote>
+<p><br></p>
+<hr />
+<p align="right"><a href="#top">Back To Top</a></p>
+
+<h1 id="steam_input_get_current_action_set">steam_input_get_current_action_set<a class="headerlink" href="#steam_input_get_current_action_set" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Steamworks Function</strong>: <a href="https://partner.steamgames.com/doc/api/ISteamInput#GetCurrentActionSet">ISteamInput::GetCurrentActionSet</a></p>
+</blockquote>
+<p>This function gets the currently active action set for the specified controller.</p>
+<p><br></p>
+<p><strong>Syntax:</strong></p>
+<blockquote>
+<pre class="highlight"><code class="language-gml">steam_input_get_current_action_set(input_handle)</code></pre>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>input_handle</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>The handle of the controller you want to query.</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<p><strong>Returns:</strong></p>
+<blockquote>
+<p><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></p>
+</blockquote>
+<p><br></p>
+<hr />
+<p align="right"><a href="#top">Back To Top</a></p>
+
+<h1 id="steam_input_get_digital_action_data">steam_input_get_digital_action_data<a class="headerlink" href="#steam_input_get_digital_action_data" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Steamworks Function</strong>: <a href="https://partner.steamgames.com/doc/api/ISteamInput#GetDigitalActionData">ISteamInput::GetDigitalActionData</a></p>
+</blockquote>
+<p>This function returns the current state of the supplied digital game action.</p>
+<p><br></p>
+<p><strong>Syntax:</strong></p>
+<blockquote>
+<pre class="highlight"><code class="language-gml">steam_input_get_digital_action_data(input_handle, digital_action_handle)</code></pre>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>input_handle</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>The handle of the controller you want to query.</td>
+</tr>
+<tr>
+<td>digital_action_handle</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>The handle of the digital action you want to query.</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<p><strong>Returns:</strong></p>
+<blockquote>
+<p><a href="input.html#steaminputdigitalactiondata">SteamInputDigitalActionData</a></p>
+</blockquote>
+<p><br></p>
+<hr />
+<p align="right"><a href="#top">Back To Top</a></p>
+
+<h1 id="steam_input_get_digital_action_handle">steam_input_get_digital_action_handle<a class="headerlink" href="#steam_input_get_digital_action_handle" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Steamworks Function</strong>: <a href="https://partner.steamgames.com/doc/api/ISteamInput#GetDigitalActionHandle">ISteamInput::GetDigitalActionHandle</a></p>
+</blockquote>
+<p>This function gets the handle of the specified digital action.</p>
+<p><br></p>
+<p><strong>Syntax:</strong></p>
+<blockquote>
+<pre class="highlight"><code class="language-gml">steam_input_get_digital_action_handle(action_name)</code></pre>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>action_name</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm">String</a></td>
+<td>The string identifier of the digital action defined in the game's VDF file.</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<p><strong>Returns:</strong></p>
+<blockquote>
+<p><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></p>
+</blockquote>
+<p><br></p>
+<hr />
+<p align="right"><a href="#top">Back To Top</a></p>
+
+<h1 id="steam_input_get_digital_action_origins">steam_input_get_digital_action_origins<a class="headerlink" href="#steam_input_get_digital_action_origins" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Steamworks Function</strong>: <a href="https://partner.steamgames.com/doc/api/ISteamInput#GetDigitalActionOrigins">ISteamInput::GetDigitalActionOrigins</a></p>
+</blockquote>
+<p>This function gets the origin(s) for a digital action within an action set.</p>
+<p><br></p>
+<p><strong>Syntax:</strong></p>
+<blockquote>
+<pre class="highlight"><code class="language-gml">steam_input_get_digital_action_origins(input_handle, action_set_handle, digital_action_handle)</code></pre>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>input_handle</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>The handle of the controller you want to query.</td>
+</tr>
+<tr>
+<td>action_set_handle</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>The handle of the action set you want to query.</td>
+</tr>
+<tr>
+<td>digital_action_handle</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>The handle of the digital action you want to query.</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<p><strong>Returns:</strong></p>
+<blockquote>
+<p><a href="input.html#steaminputactionorigins">SteamInputActionOrigins</a></p>
+</blockquote>
+<p><br></p>
+<hr />
+<p align="right"><a href="#top">Back To Top</a></p>
+
+<h1 id="steam_input_get_gamepad_index_for_controller">steam_input_get_gamepad_index_for_controller<a class="headerlink" href="#steam_input_get_gamepad_index_for_controller" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Steamworks Function</strong>: <a href="https://partner.steamgames.com/doc/api/ISteamInput#GetGamepadIndexForController">ISteamInput::GetGamepadIndexForController</a></p>
+</blockquote>
+<p>This function returns the XInput slot Steam Input presents the given controller to the game as, or <code>-1</code> when the controller has none. A slot is only assigned while Steam Input is handling the controller and emulating an Xbox controller for it, which is the case when Steam Input is enabled for your game in the user's Steam controller settings (or in your game's Steamworks settings). A controller the game reads directly - Steam Input disabled, or a device Steam Input does not emulate - always returns <code>-1</code>, even though its handle is valid for every other Steam Input function. The slot maps to the index the GameMaker <code>gamepad_*</code> functions use on Windows.</p>
+<p><br></p>
+<p><strong>Syntax:</strong></p>
+<blockquote>
+<pre class="highlight"><code class="language-gml">steam_input_get_gamepad_index_for_controller(input_handle)</code></pre>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>input_handle</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>The handle of the controller you want to get a gamepad index for.</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<p><strong>Returns:</strong></p>
+<blockquote>
+<p><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></p>
+</blockquote>
+<p>The XInput slot of the controller, or <code>-1</code> if it has none.</p>
+<p><br></p>
+<hr />
+<p align="right"><a href="#top">Back To Top</a></p>
+
+<h1 id="steam_input_get_input_type_for_handle">steam_input_get_input_type_for_handle<a class="headerlink" href="#steam_input_get_input_type_for_handle" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Steamworks Function</strong>: <a href="https://partner.steamgames.com/doc/api/ISteamInput#GetInputTypeForHandle">ISteamInput::GetInputTypeForHandle</a></p>
+</blockquote>
+<p>This function returns the input type (device model) for the specified controller. This tells you if a given controller is a Steam controller, Xbox 360 controller, PS4 controller, etc.</p>
+<p><br></p>
+<p><strong>Syntax:</strong></p>
+<blockquote>
+<pre class="highlight"><code class="language-gml">steam_input_get_input_type_for_handle(input_handle)</code></pre>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>input_handle</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>The handle of the controller whose input type (device model) you want to query.</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<p><strong>Returns:</strong></p>
+<blockquote>
+<p><a href="input.html#steaminputtype">SteamInputType</a></p>
+</blockquote>
+<p><br></p>
+<hr />
+<p align="right"><a href="#top">Back To Top</a></p>
+
+<h1 id="steam_input_get_motion_data">steam_input_get_motion_data<a class="headerlink" href="#steam_input_get_motion_data" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Steamworks Function</strong>: <a href="https://partner.steamgames.com/doc/api/ISteamInput#GetMotionData">ISteamInput::GetMotionData</a></p>
+</blockquote>
+<p>This function returns raw motion data for the specified controller.</p>
+<p><br></p>
+<p><strong>Syntax:</strong></p>
+<blockquote>
+<pre class="highlight"><code class="language-gml">steam_input_get_motion_data(input_handle)</code></pre>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>input_handle</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>The handle of the controller you want to get motion data for.</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<p><strong>Returns:</strong></p>
+<blockquote>
+<p><a href="input.html#steaminputmotiondata">SteamInputMotionData</a></p>
+</blockquote>
+<p><br></p>
+<hr />
+<p align="right"><a href="#top">Back To Top</a></p>
+
+<h1 id="steam_input_get_string_for_action_origin">steam_input_get_string_for_action_origin<a class="headerlink" href="#steam_input_get_string_for_action_origin" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Steamworks Function</strong>: <a href="https://partner.steamgames.com/doc/api/ISteamInput#GetStringForActionOrigin">ISteamInput::GetStringForActionOrigin</a></p>
+</blockquote>
+<p>This function returns a localised string (from Steam's language setting) for the specified origin.</p>
+<p><br></p>
+<p><strong>Syntax:</strong></p>
+<blockquote>
+<pre class="highlight"><code class="language-gml">steam_input_get_string_for_action_origin(origin)</code></pre>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>origin</td>
+<td><a href="input.html#steaminputactionorigin">SteamInputActionOrigin</a></td>
+<td>The action origin you want to get the localised string for.</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<p><strong>Returns:</strong></p>
+<blockquote>
+<p><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm">String</a></p>
+</blockquote>
+<p><br></p>
+<hr />
+<p align="right"><a href="#top">Back To Top</a></p>
+
+<h1 id="steam_input_init">steam_input_init<a class="headerlink" href="#steam_input_init" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Steamworks Function</strong>: <a href="https://partner.steamgames.com/doc/api/ISteamInput#Init">ISteamInput::Init</a></p>
+</blockquote>
+<p>This function must be called when starting use of the <a href="https://partner.steamgames.com/doc/api/ISteamInput">ISteamInput</a> interface.</p>
+<p><br></p>
+<p><strong>Syntax:</strong></p>
+<blockquote>
+<pre class="highlight"><code class="language-gml">steam_input_init(explicitly_call_run_frame)</code></pre>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>explicitly_call_run_frame</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Boolean</a></td>
+<td>Set to <code>true</code> if you intend to call <a href="input.html#steam_input_run_frame">steam_input_run_frame</a> manually instead of having it called automatically.</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<p><strong>Returns:</strong></p>
+<blockquote>
+<p><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Boolean</a></p>
+</blockquote>
+<p><br></p>
+<hr />
+<p align="right"><a href="#top">Back To Top</a></p>
+
+<h1 id="steam_input_run_frame">steam_input_run_frame<a class="headerlink" href="#steam_input_run_frame" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Steamworks Function</strong>: <a href="https://partner.steamgames.com/doc/api/ISteamInput#RunFrame">ISteamInput::RunFrame</a></p>
+</blockquote>
+<p>This function synchronises API state with the latest Steam Controller inputs available. This is performed automatically by <a href="api.html#steam_api_run_callbacks">steam_api_run_callbacks</a>, but for the absolute lowest possible latency, you can call this directly before reading controller state.</p>
+<p><br></p>
+<p><strong>Syntax:</strong></p>
+<blockquote>
+<pre class="highlight"><code class="language-gml">steam_input_run_frame()</code></pre>
+</blockquote>
+<p><br></p>
+<p><strong>Returns:</strong></p>
+<blockquote>
+<p>N/A</p>
+</blockquote>
+<p><br></p>
+<hr />
+<p align="right"><a href="#top">Back To Top</a></p>
+
+<h1 id="steam_input_set_dualsense_trigger_effect">steam_input_set_dualsense_trigger_effect<a class="headerlink" href="#steam_input_set_dualsense_trigger_effect" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Steamworks Function</strong>: <a href="https://partner.steamgames.com/doc/api/ISteamInput#SetDualSenseTriggerEffect">ISteamInput::SetDualSenseTriggerEffect</a></p>
+</blockquote>
+<p>This function sets the trigger effect for a DualSense controller.</p>
+<p><br></p>
+<p><strong>Syntax:</strong></p>
+<blockquote>
+<pre class="highlight"><code class="language-gml">steam_input_set_dualsense_trigger_effect(input_handle, param)</code></pre>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>input_handle</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>The handle of the controller to affect.</td>
+</tr>
+<tr>
+<td>param</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm">Array</a> of <a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>The trigger parameters, as defined in isteamdualsense.h.</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<p><strong>Returns:</strong></p>
+<blockquote>
+<p><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Boolean</a></p>
+</blockquote>
+<p><br></p>
+<hr />
+<p align="right"><a href="#top">Back To Top</a></p>
+
+<h1 id="steam_input_set_led_color">steam_input_set_led_color<a class="headerlink" href="#steam_input_set_led_color" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Steamworks Function</strong>: <a href="https://partner.steamgames.com/doc/api/ISteamInput#SetLEDColor">ISteamInput::SetLEDColor</a></p>
+</blockquote>
+<p>This function sets the controller LED colour on supported controllers.</p>
+<p><br></p>
+<p><strong>Syntax:</strong></p>
+<blockquote>
+<pre class="highlight"><code class="language-gml">steam_input_set_led_color(input_handle, color_r, color_g, color_b, flags)</code></pre>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>input_handle</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>The handle of the controller to affect.</td>
+</tr>
+<tr>
+<td>color_r</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>The red component of the colour to set (0-255).</td>
+</tr>
+<tr>
+<td>color_g</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>The green component of the colour to set (0-255).</td>
+</tr>
+<tr>
+<td>color_b</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>The blue component of the colour to set (0-255).</td>
+</tr>
+<tr>
+<td>flags</td>
+<td><a href="input.html#steaminputcontrollerledflag">SteamInputControllerLEDFlag</a></td>
+<td>Bit-masked flags combined from values defined in the <a href="input.html#steaminputcontrollerledflag">SteamInputControllerLEDFlag</a> enum.</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<p><strong>Returns:</strong></p>
+<blockquote>
+<p>N/A</p>
+</blockquote>
+<p><br></p>
+<hr />
+<p align="right"><a href="#top">Back To Top</a></p>
+
+<h1 id="steam_input_show_binding_panel">steam_input_show_binding_panel<a class="headerlink" href="#steam_input_show_binding_panel" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Steamworks Function</strong>: <a href="https://partner.steamgames.com/doc/api/ISteamInput#ShowBindingPanel">ISteamInput::ShowBindingPanel</a></p>
+</blockquote>
+<p>This function invokes the Steam overlay and brings up the binding screen.</p>
+<p><br></p>
+<p><strong>Syntax:</strong></p>
+<blockquote>
+<pre class="highlight"><code class="language-gml">steam_input_show_binding_panel(input_handle)</code></pre>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>input_handle</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>The handle of the controller you want to bring up the binding screen for.</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<p><strong>Returns:</strong></p>
+<blockquote>
+<p><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Boolean</a></p>
+</blockquote>
+<p><code>true</code> for success; <code>false</code> if overlay is disabled/unavailable. If the player is using Big Picture Mode the configuration will open in the overlay. In desktop mode a popup window version of Big Picture will be created and open the configuration.</p>
+<p><br></p>
+<hr />
+<p align="right"><a href="#top">Back To Top</a></p>
+
+<h1 id="steam_input_shutdown">steam_input_shutdown<a class="headerlink" href="#steam_input_shutdown" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Steamworks Function</strong>: <a href="https://partner.steamgames.com/doc/api/ISteamInput#Shutdown">ISteamInput::Shutdown</a></p>
+</blockquote>
+<p>This function must be called when ending use of the <a href="https://partner.steamgames.com/doc/api/ISteamInput">ISteamInput</a> interface.</p>
+<p><br></p>
+<p><strong>Syntax:</strong></p>
+<blockquote>
+<pre class="highlight"><code class="language-gml">steam_input_shutdown()</code></pre>
+</blockquote>
+<p><br></p>
+<p><strong>Returns:</strong></p>
+<blockquote>
+<p><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Boolean</a></p>
+</blockquote>
+<p><br></p>
+<hr />
+<p align="right"><a href="#top">Back To Top</a></p>
+
+<h1 id="steam_input_stop_analog_action_momentum">steam_input_stop_analog_action_momentum<a class="headerlink" href="#steam_input_stop_analog_action_momentum" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Steamworks Function</strong>: <a href="https://partner.steamgames.com/doc/api/ISteamInput#StopAnalogActionMomentum">ISteamInput::StopAnalogActionMomentum</a></p>
+</blockquote>
+<p>This function stops the momentum of an analog action (where applicable, i.e. a touchpad w/ virtual trackball settings).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This will also stop all associated haptics. This is useful for situations where you want to indicate to the user that the limit of an action has been reached, such as spinning a carousel or scrolling a webpage.</p>
+</div>
+<p><br></p>
+<p><strong>Syntax:</strong></p>
+<blockquote>
+<pre class="highlight"><code class="language-gml">steam_input_stop_analog_action_momentum(input_handle, analog_action_handle)</code></pre>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>input_handle</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>The handle of the controller to affect.</td>
+</tr>
+<tr>
+<td>analog_action_handle</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>The handle of the analog action to stop momentum for.</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<p><strong>Returns:</strong></p>
+<blockquote>
+<p>N/A</p>
+</blockquote>
+<p><br></p>
+<hr />
+<p align="right"><a href="#top">Back To Top</a></p>
+
+<h1 id="steam_input_trigger_vibration">steam_input_trigger_vibration<a class="headerlink" href="#steam_input_trigger_vibration" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Steamworks Function</strong>: <a href="https://partner.steamgames.com/doc/api/ISteamInput#TriggerVibration">ISteamInput::TriggerVibration</a></p>
+</blockquote>
+<p>This function triggers a vibration event on supported controllers.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This call is ignored for incompatible controller models. It generates the traditional "rumble" vibration effect; the Steam Controller emulates it using its haptics.</p>
+</div>
+<p><br></p>
+<p><strong>Syntax:</strong></p>
+<blockquote>
+<pre class="highlight"><code class="language-gml">steam_input_trigger_vibration(input_handle, left_speed, right_speed)</code></pre>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>input_handle</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>The handle of the controller to affect.</td>
+</tr>
+<tr>
+<td>left_speed</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>The intensity value for the left rumble motor.</td>
+</tr>
+<tr>
+<td>right_speed</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>The intensity value of the right rumble motor.</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<p><strong>Returns:</strong></p>
+<blockquote>
+<p>N/A</p>
+</blockquote>
+<p><br></p>
+<hr />
+<p align="right"><a href="#top">Back To Top</a></p>
+
+<h1 id="steam_input_trigger_vibration_extended">steam_input_trigger_vibration_extended<a class="headerlink" href="#steam_input_trigger_vibration_extended" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Steamworks Function</strong>: <a href="https://partner.steamgames.com/doc/api/ISteamInput#TriggerVibrationExtended">ISteamInput::TriggerVibrationExtended</a></p>
+</blockquote>
+<p>This function triggers a vibration event on supported controllers, including Xbox Impulse Trigger motor values.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>On Windows, support for Xbox Impulse Trigger motor values requires user installation of the Xbox Extended Feature support driver. The Steam Controller and Steam Deck will emulate traditional rumble using their haptics.</p>
+</div>
+<p><br></p>
+<p><strong>Syntax:</strong></p>
+<blockquote>
+<pre class="highlight"><code class="language-gml">steam_input_trigger_vibration_extended(input_handle, left_speed, right_speed, left_trigger_speed, right_trigger_speed)</code></pre>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>input_handle</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>The handle of the controller to affect.</td>
+</tr>
+<tr>
+<td>left_speed</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>The intensity value for the left rumble motor.</td>
+</tr>
+<tr>
+<td>right_speed</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>The intensity value of the right rumble motor.</td>
+</tr>
+<tr>
+<td>left_trigger_speed</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>The intensity value for the left Xbox Impulse Trigger motor.</td>
+</tr>
+<tr>
+<td>right_trigger_speed</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>The intensity value of the right Xbox Impulse Trigger motor.</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<p><strong>Returns:</strong></p>
+<blockquote>
+<p>N/A</p>
+</blockquote>
+<p><br></p>
+<hr />
+<p align="right"><a href="#top">Back To Top</a></p>
+
+<h1 id="steam_input_get_action_origin_from_xbox_origin">steam_input_get_action_origin_from_xbox_origin<a class="headerlink" href="#steam_input_get_action_origin_from_xbox_origin" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Steamworks Function</strong>: <a href="https://partner.steamgames.com/doc/api/ISteamInput#GetActionOriginFromXboxOrigin">ISteamInput::GetActionOriginFromXboxOrigin</a></p>
+</blockquote>
+<p>This function gets an action origin that you can use in your glyph look up table or passed into <a href="input.html#steam_input_get_glyph_png_for_action_origin">steam_input_get_glyph_png_for_action_origin</a>, <a href="input.html#steam_input_get_glyph_svg_for_action_origin">steam_input_get_glyph_svg_for_action_origin</a> or <a href="input.html#steam_input_get_string_for_action_origin">steam_input_get_string_for_action_origin</a>.</p>
+<p><br></p>
+<p><strong>Syntax:</strong></p>
+<blockquote>
+<pre class="highlight"><code class="language-gml">steam_input_get_action_origin_from_xbox_origin(input_handle, origin)</code></pre>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>input_handle</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>The handle of the controller to query. You can use <a href="input.html#steam_input_get_controller_for_gamepad_index">steam_input_get_controller_for_gamepad_index</a> to get this handle.</td>
+</tr>
+<tr>
+<td>origin</td>
+<td><a href="input.html#steaminputxboxorigin">SteamInputXboxOrigin</a></td>
+<td>The Xbox button you want to get the image for, e.g. <code>SteamInputXboxOrigin.A</code>.</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<p><strong>Returns:</strong></p>
+<blockquote>
+<p><a href="input.html#steaminputactionorigin">SteamInputActionOrigin</a></p>
+</blockquote>
+<p><br></p>
+<hr />
+<p align="right"><a href="#top">Back To Top</a></p>
+
+<h1 id="steam_input_translate_action_origin">steam_input_translate_action_origin<a class="headerlink" href="#steam_input_translate_action_origin" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Steamworks Function</strong>: <a href="https://partner.steamgames.com/doc/api/ISteamInput#TranslateActionOrigin">ISteamInput::TranslateActionOrigin</a></p>
+</blockquote>
+<p>This function gets the equivalent origin for a given controller type.</p>
+<p><br></p>
+<p><strong>Syntax:</strong></p>
+<blockquote>
+<pre class="highlight"><code class="language-gml">steam_input_translate_action_origin(destination_input_type, source_origin)</code></pre>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>destination_input_type</td>
+<td><a href="input.html#steaminputtype">SteamInputType</a></td>
+<td>The controller type you want to translate to. Steam will pick the closest type from your SDK version if <code>SteamInputType.Unknown</code> is used.</td>
+</tr>
+<tr>
+<td>source_origin</td>
+<td><a href="input.html#steaminputactionorigin">SteamInputActionOrigin</a></td>
+<td>The button you want to translate.</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<p><strong>Returns:</strong></p>
+<blockquote>
+<p><a href="input.html#steaminputactionorigin">SteamInputActionOrigin</a></p>
+</blockquote>
+<p><br></p>
+<hr />
+<p align="right"><a href="#top">Back To Top</a></p>
+
+<h1 id="steam_input_get_device_binding_revision">steam_input_get_device_binding_revision<a class="headerlink" href="#steam_input_get_device_binding_revision" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Steamworks Function</strong>: <a href="https://partner.steamgames.com/doc/api/ISteamInput#GetDeviceBindingRevision">ISteamInput::GetDeviceBindingRevision</a></p>
+</blockquote>
+<p>This function gets the major and minor device binding revisions for Steam Input API configurations.</p>
+<p><br></p>
+<p><strong>Syntax:</strong></p>
+<blockquote>
+<pre class="highlight"><code class="language-gml">steam_input_get_device_binding_revision(input_handle)</code></pre>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>input_handle</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>The handle of the controller to query.</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<p><strong>Returns:</strong></p>
+<blockquote>
+<p><a href="input.html#steaminputdevicebindingrevision">SteamInputDeviceBindingRevision</a></p>
+</blockquote>
+<p><br></p>
+<hr />
+<p align="right"><a href="#top">Back To Top</a></p>
+
+<h1 id="steam_input_get_remote_play_session_id">steam_input_get_remote_play_session_id<a class="headerlink" href="#steam_input_get_remote_play_session_id" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Steamworks Function</strong>: <a href="https://partner.steamgames.com/doc/api/ISteamInput#GetRemotePlaySessionID">ISteamInput::GetRemotePlaySessionID</a></p>
+</blockquote>
+<p>This function gets the Steam Remote Play session ID associated with a device, or 0 if there is no session associated with it.</p>
+<p><br></p>
+<p><strong>Syntax:</strong></p>
+<blockquote>
+<pre class="highlight"><code class="language-gml">steam_input_get_remote_play_session_id(input_handle)</code></pre>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>input_handle</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>The handle of the controller to query.</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<p><strong>Returns:</strong></p>
+<blockquote>
+<p><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></p>
+</blockquote>
+<p><br></p>
+<hr />
+<p align="right"><a href="#top">Back To Top</a></p>
+
+<h1 id="steam_input_set_callback_device_connected">steam_input_set_callback_device_connected<a class="headerlink" href="#steam_input_set_callback_device_connected" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Steamworks Function</strong>: N / A</p>
+</blockquote>
+<p>This function sets the function to be called when a new device connects.</p>
+<p>This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the <a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm">Callback</a>.</p>
+<p><br></p>
+<p><strong>Syntax:</strong></p>
+<blockquote>
+<pre class="highlight"><code class="language-gml">steam_input_set_callback_device_connected(callback)</code></pre>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>callback</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm">Function</a></td>
+<td>The function to be called when an input device is connected.</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<p><strong>Returns:</strong></p>
+<blockquote>
+<p>N/A</p>
+</blockquote>
+<p><br></p>
+<p><strong>Triggers:</strong></p>
+<blockquote>
+<p><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm">Callback</a></p>
+<p><strong>Steamworks Callback</strong>: N / A</p>
+</blockquote>
+<p>Called once for every controller that connects, with its input handle.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>result</td>
+<td><a href="input.html#steaminputdeviceevent">SteamInputDeviceEvent</a></td>
+<td>The details of the connected controller.</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<hr />
+<p align="right"><a href="#top">Back To Top</a></p>
+
+<h1 id="steam_input_clear_callback_device_connected">steam_input_clear_callback_device_connected<a class="headerlink" href="#steam_input_clear_callback_device_connected" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Steamworks Function</strong>: N / A</p>
+</blockquote>
+<p>This function clears the callback function previously set using <a href="input.html#steam_input_set_callback_device_connected">steam_input_set_callback_device_connected</a>.</p>
+<p><br></p>
+<p><strong>Syntax:</strong></p>
+<blockquote>
+<pre class="highlight"><code class="language-gml">steam_input_clear_callback_device_connected()</code></pre>
+</blockquote>
+<p><br></p>
+<p><strong>Returns:</strong></p>
+<blockquote>
+<p>N/A</p>
+</blockquote>
+<p><br></p>
+<hr />
+<p align="right"><a href="#top">Back To Top</a></p>
+
+<h1 id="steam_input_set_callback_device_disconnected">steam_input_set_callback_device_disconnected<a class="headerlink" href="#steam_input_set_callback_device_disconnected" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Steamworks Function</strong>: N / A</p>
+</blockquote>
+<p>This function sets the function to be called when a device disconnects.</p>
+<p>This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the <a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm">Callback</a>.</p>
+<p><br></p>
+<p><strong>Syntax:</strong></p>
+<blockquote>
+<pre class="highlight"><code class="language-gml">steam_input_set_callback_device_disconnected(callback)</code></pre>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>callback</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm">Function</a></td>
+<td>The function to be called when an input device is disconnected.</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<p><strong>Returns:</strong></p>
+<blockquote>
+<p>N/A</p>
+</blockquote>
+<p><br></p>
+<p><strong>Triggers:</strong></p>
+<blockquote>
+<p><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm">Callback</a></p>
+<p><strong>Steamworks Callback</strong>: N / A</p>
+</blockquote>
+<p>Called once for every controller that disconnects, with its input handle.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>result</td>
+<td><a href="input.html#steaminputdeviceevent">SteamInputDeviceEvent</a></td>
+<td>The details of the disconnected controller.</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<hr />
+<p align="right"><a href="#top">Back To Top</a></p>
+
+<h1 id="steam_input_clear_callback_device_disconnected">steam_input_clear_callback_device_disconnected<a class="headerlink" href="#steam_input_clear_callback_device_disconnected" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Steamworks Function</strong>: N / A</p>
+</blockquote>
+<p>This function clears the callback function previously set using <a href="input.html#steam_input_clear_callback_device_disconnected">steam_input_clear_callback_device_disconnected</a>.</p>
+<p><br></p>
+<p><strong>Syntax:</strong></p>
+<blockquote>
+<pre class="highlight"><code class="language-gml">steam_input_clear_callback_device_disconnected()</code></pre>
+</blockquote>
+<p><br></p>
+<p><strong>Returns:</strong></p>
+<blockquote>
+<p>N/A</p>
+</blockquote>
+<p><br></p>
+<hr />
+<p align="right"><a href="#top">Back To Top</a></p>
+
+<h1 id="steaminputcontrollersourcemode">SteamInputControllerSourceMode<a class="headerlink" href="#steaminputcontrollersourcemode" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Steamworks Enum</strong>: <a href="https://partner.steamgames.com/doc/api/isteaminput#EControllerSourceMode">ISteamInput::EControllerSourceMode</a></p>
+</blockquote>
+<p>This enum's members describe the virtual input mode imposed by the configurator upon a controller source. For instance, the configurator can make an analog joystick behave like a Dpad with four digital inputs; the controller source would be <code>SteamInputControllerSource.Joystick</code> and the controller source mode would be <code>SteamInputControllerSourceMode.Dpad</code>. The mode also changes the input data received by any associated actions.</p>
+<p>These constants are referenced by the following structs:</p>
+<ul>
+<li><a href="input.html#steaminputanalogactiondata">SteamInputAnalogActionData</a></li>
+</ul>
+<p><br></p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>None</code></td>
+<td>No input mode.</td>
+</tr>
+<tr>
+<td><code>Dpad</code></td>
+<td>A digital pad -- four digital directional buttons fused together in a cross pattern, such that only one button from each axis can be pressed at any given time.</td>
+</tr>
+<tr>
+<td><code>Buttons</code></td>
+<td>Buttons.</td>
+</tr>
+<tr>
+<td><code>FourButtons</code></td>
+<td>Four digital face buttons, any of which can be pressed simultaneously.</td>
+</tr>
+<tr>
+<td><code>AbsoluteMouse</code></td>
+<td>AbsoluteMouse.</td>
+</tr>
+<tr>
+<td><code>RelativeMouse</code></td>
+<td>RelativeMouse.</td>
+</tr>
+<tr>
+<td><code>JoystickMove</code></td>
+<td>JoystickMove.</td>
+</tr>
+<tr>
+<td><code>JoystickMouse</code></td>
+<td>JoystickMouse.</td>
+</tr>
+<tr>
+<td><code>JoystickCamera</code></td>
+<td>JoystickCamera.</td>
+</tr>
+<tr>
+<td><code>ScrollWheel</code></td>
+<td>ScrollWheel.</td>
+</tr>
+<tr>
+<td><code>Trigger</code></td>
+<td>Trigger.</td>
+</tr>
+<tr>
+<td><code>TouchMenu</code></td>
+<td>TouchMenu.</td>
+</tr>
+<tr>
+<td><code>MouseJoystick</code></td>
+<td>MouseJoystick.</td>
+</tr>
+<tr>
+<td><code>MouseRegion</code></td>
+<td>MouseRegion.</td>
+</tr>
+<tr>
+<td><code>RadialMenu</code></td>
+<td>RadialMenu.</td>
+</tr>
+<tr>
+<td><code>SingleButton</code></td>
+<td>SingleButton.</td>
+</tr>
+<tr>
+<td><code>Switches</code></td>
+<td>Switches.</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<hr />
+<p align="right"><a href="#top">Back To Top</a></p>
+
+<h1 id="steaminputcontrollerledflag">SteamInputControllerLEDFlag<a class="headerlink" href="#steaminputcontrollerledflag" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Steamworks Enum</strong>: <a href="https://partner.steamgames.com/doc/api/ISteamInput#ESteamControllerLEDFlag">ISteamInput::ESteamControllerLEDFlag</a></p>
+</blockquote>
+<p>This enum controls the colour of a Steam Controller Device's LED (if the device indeed has one).</p>
+<p>These constants are referenced by the following functions:</p>
+<ul>
+<li><a href="input.html#steam_input_set_led_color">steam_input_set_led_color</a></li>
+</ul>
+<p><br></p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SetColor</code></td>
+<td>Set the colour to the specified values.</td>
+</tr>
+<tr>
+<td><code>RestoreUserDefault</code></td>
+<td>Restore the colour to default (out-of-game) settings.</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<hr />
+<p align="right"><a href="#top">Back To Top</a></p>
+
+<h1 id="steaminputglyphsize">SteamInputGlyphSize<a class="headerlink" href="#steaminputglyphsize" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Steamworks Enum</strong>: <a href="">ESteamInputGlyphSize</a></p>
+</blockquote>
+<p>This enum holds the different glyph sizes.</p>
+<p>These constants are referenced by the following functions:</p>
+<ul>
+<li><a href="input.html#steam_input_get_glyph_png_for_action_origin">steam_input_get_glyph_png_for_action_origin</a></li>
+</ul>
+<p><br></p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Small</code></td>
+<td>32x32 pixels.</td>
+</tr>
+<tr>
+<td><code>Medium</code></td>
+<td>128x128 pixels.</td>
+</tr>
+<tr>
+<td><code>Large</code></td>
+<td>256x256 pixels.</td>
+</tr>
+<tr>
+<td><code>Count</code></td>
+<td>Count.</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<hr />
+<p align="right"><a href="#top">Back To Top</a></p>
+
+<h1 id="steaminputglyphstyle">SteamInputGlyphStyle<a class="headerlink" href="#steaminputglyphstyle" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Steamworks Enum</strong>: <a href="">ESteamInputGlyphStyle</a></p>
+</blockquote>
+<p>This enum holds the different glyph styles that you can use.</p>
+<p>These constants are referenced by the following functions:</p>
+<ul>
+<li><a href="input.html#steam_input_get_glyph_png_for_action_origin">steam_input_get_glyph_png_for_action_origin</a></li>
+<li><a href="input.html#steam_input_get_glyph_svg_for_action_origin">steam_input_get_glyph_svg_for_action_origin</a></li>
+</ul>
+<p><br></p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Knockout</code></td>
+<td>Face buttons will have colored labels/outlines on a knocked out background. Rest of inputs will have white detail/borders on a knocked out background.</td>
+</tr>
+<tr>
+<td><code>Light</code></td>
+<td>Black detail/borders on a white background.</td>
+</tr>
+<tr>
+<td><code>Dark</code></td>
+<td>White detail/borders on a black background.</td>
+</tr>
+<tr>
+<td><code>NeutralColorABXY</code></td>
+<td>ABXY Buttons will match the base style colour instead of their normal associated colour.</td>
+</tr>
+<tr>
+<td><code>SolidABXY</code></td>
+<td>ABXY Buttons will have a solid fill.</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<hr />
+<p align="right"><a href="#top">Back To Top</a></p>
+
+<h1 id="steaminputtype">SteamInputType<a class="headerlink" href="#steaminputtype" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Steamworks Enum</strong>: <a href="https://partner.steamgames.com/doc/api/ISteamInput#ESteamInputType">ISteamInput::ESteamInputType</a></p>
+</blockquote>
+<p>This enum represents the device model for a given piece of hardware.</p>
+<p>These constants are referenced by the following functions:</p>
+<ul>
+<li><a href="input.html#steam_input_get_input_type_for_handle">steam_input_get_input_type_for_handle</a></li>
+<li><a href="input.html#steam_input_translate_action_origin">steam_input_translate_action_origin</a></li>
+</ul>
+<p><br></p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Unknown</code></td>
+<td>Catch-all for unrecognized devices.</td>
+</tr>
+<tr>
+<td><code>SteamController</code></td>
+<td>Valve's Steam Controller.</td>
+</tr>
+<tr>
+<td><code>XBox360Controller</code></td>
+<td>Microsoft's XBox 360 Controller.</td>
+</tr>
+<tr>
+<td><code>XBoxOneController</code></td>
+<td>Microsoft's XBox One Controller.</td>
+</tr>
+<tr>
+<td><code>GenericGamepad</code></td>
+<td>Any generic 3rd-party XInput device.</td>
+</tr>
+<tr>
+<td><code>PS4Controller</code></td>
+<td>Sony's PlayStation 4 Controller.</td>
+</tr>
+<tr>
+<td><code>AppleMFiController</code></td>
+<td>Unused.</td>
+</tr>
+<tr>
+<td><code>AndroidController</code></td>
+<td>Unused.</td>
+</tr>
+<tr>
+<td><code>SwitchJoyConPair</code></td>
+<td>Unused.</td>
+</tr>
+<tr>
+<td><code>SwitchJoyConSingle</code></td>
+<td>Unused.</td>
+</tr>
+<tr>
+<td><code>SwitchProController</code></td>
+<td>Nintendo's Switch Pro Controller.</td>
+</tr>
+<tr>
+<td><code>MobileTouch</code></td>
+<td>Steam Link App's Mobile Touch Controller.</td>
+</tr>
+<tr>
+<td><code>PS3Controller</code></td>
+<td>Sony's PlayStation 3 Controller or PS3/PS4 compatible fight stick.</td>
+</tr>
+<tr>
+<td><code>PS5Controller</code></td>
+<td>Sony's PlayStation 5 Controller.</td>
+</tr>
+<tr>
+<td><code>SteamDeckController</code></td>
+<td>Steam Deck controller.</td>
+</tr>
+<tr>
+<td><code>Count</code></td>
+<td>Current number of values returned.</td>
+</tr>
+<tr>
+<td><code>MaximumPossibleValue</code></td>
+<td>Maximum possible value returned.</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<hr />
+<p align="right"><a href="#top">Back To Top</a></p>
+
+<h1 id="steaminputxboxorigin">SteamInputXboxOrigin<a class="headerlink" href="#steaminputxboxorigin" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Steamworks Enum</strong>: <a href="">EXboxOrigin</a></p>
+</blockquote>
+<p>This enum holds Xbox action origins.</p>
+<p>These constants are referenced by the following functions:</p>
+<ul>
+<li><a href="input.html#steam_input_get_action_origin_from_xbox_origin">steam_input_get_action_origin_from_xbox_origin</a></li>
+</ul>
+<p><br></p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>A</code></td>
+<td>A.</td>
+</tr>
+<tr>
+<td><code>B</code></td>
+<td>B.</td>
+</tr>
+<tr>
+<td><code>X</code></td>
+<td>X.</td>
+</tr>
+<tr>
+<td><code>Y</code></td>
+<td>Y.</td>
+</tr>
+<tr>
+<td><code>LeftBumper</code></td>
+<td>LeftBumper.</td>
+</tr>
+<tr>
+<td><code>RightBumper</code></td>
+<td>RightBumper.</td>
+</tr>
+<tr>
+<td><code>Menu</code></td>
+<td>Menu.</td>
+</tr>
+<tr>
+<td><code>View</code></td>
+<td>View.</td>
+</tr>
+<tr>
+<td><code>LeftTrigger_Pull</code></td>
+<td>LeftTrigger_Pull.</td>
+</tr>
+<tr>
+<td><code>LeftTrigger_Click</code></td>
+<td>LeftTrigger_Click.</td>
+</tr>
+<tr>
+<td><code>RightTrigger_Pull</code></td>
+<td>RightTrigger_Pull.</td>
+</tr>
+<tr>
+<td><code>RightTrigger_Click</code></td>
+<td>RightTrigger_Click.</td>
+</tr>
+<tr>
+<td><code>LeftStick_Move</code></td>
+<td>LeftStick_Move.</td>
+</tr>
+<tr>
+<td><code>LeftStick_Click</code></td>
+<td>LeftStick_Click.</td>
+</tr>
+<tr>
+<td><code>LeftStick_DPadNorth</code></td>
+<td>LeftStick_DPadNorth.</td>
+</tr>
+<tr>
+<td><code>LeftStick_DPadSouth</code></td>
+<td>LeftStick_DPadSouth.</td>
+</tr>
+<tr>
+<td><code>LeftStick_DPadWest</code></td>
+<td>LeftStick_DPadWest.</td>
+</tr>
+<tr>
+<td><code>LeftStick_DPadEast</code></td>
+<td>LeftStick_DPadEast.</td>
+</tr>
+<tr>
+<td><code>RightStick_Move</code></td>
+<td>RightStick_Move.</td>
+</tr>
+<tr>
+<td><code>RightStick_Click</code></td>
+<td>RightStick_Click.</td>
+</tr>
+<tr>
+<td><code>RightStick_DPadNorth</code></td>
+<td>RightStick_DPadNorth.</td>
+</tr>
+<tr>
+<td><code>RightStick_DPadSouth</code></td>
+<td>RightStick_DPadSouth.</td>
+</tr>
+<tr>
+<td><code>RightStick_DPadWest</code></td>
+<td>RightStick_DPadWest.</td>
+</tr>
+<tr>
+<td><code>RightStick_DPadEast</code></td>
+<td>RightStick_DPadEast.</td>
+</tr>
+<tr>
+<td><code>DPad_North</code></td>
+<td>DPad_North.</td>
+</tr>
+<tr>
+<td><code>DPad_South</code></td>
+<td>DPad_South.</td>
+</tr>
+<tr>
+<td><code>DPad_West</code></td>
+<td>DPad_West.</td>
+</tr>
+<tr>
+<td><code>DPad_East</code></td>
+<td>DPad_East.</td>
+</tr>
+<tr>
+<td><code>Count</code></td>
+<td>Count.</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<hr />
+<p align="right"><a href="#top">Back To Top</a></p>
+
+<h1 id="steaminputactionorigin">SteamInputActionOrigin<a class="headerlink" href="#steaminputactionorigin" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Steamworks Enum</strong>: <a href="https://partner.steamgames.com/doc/api/ISteamInput#EInputActionOrigin">ISteamInput::EInputActionOrigin</a></p>
+</blockquote>
+<p>This enum inputs the player binds to actions in the Steam Input Configurator. The chief purpose of these values is to direct which on-screen button glyphs should appear for a given action, such as "Press [A] to Jump".</p>
+<p>These constants are referenced by the following functions:</p>
+<ul>
+<li><a href="input.html#steam_input_get_glyph_png_for_action_origin">steam_input_get_glyph_png_for_action_origin</a></li>
+<li><a href="input.html#steam_input_get_glyph_svg_for_action_origin">steam_input_get_glyph_svg_for_action_origin</a></li>
+<li><a href="input.html#steam_input_get_string_for_action_origin">steam_input_get_string_for_action_origin</a></li>
+<li><a href="input.html#steam_input_get_action_origin_from_xbox_origin">steam_input_get_action_origin_from_xbox_origin</a></li>
+<li><a href="input.html#steam_input_translate_action_origin">steam_input_translate_action_origin</a></li>
+</ul>
+<p>These constants are referenced by the following structs:</p>
+<ul>
+<li><a href="input.html#steaminputactionorigins">SteamInputActionOrigins</a></li>
+</ul>
+<p><br></p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>None</code></td>
+<td>None.</td>
+</tr>
+<tr>
+<td><code>SteamController_A</code></td>
+<td>(Valve Steam Controller) digital face button A.</td>
+</tr>
+<tr>
+<td><code>SteamController_B</code></td>
+<td>(Valve Steam Controller) digital face button B.</td>
+</tr>
+<tr>
+<td><code>SteamController_X</code></td>
+<td>(Valve Steam Controller) digital face button X.</td>
+</tr>
+<tr>
+<td><code>SteamController_Y</code></td>
+<td>(Valve Steam Controller) digital face button Y.</td>
+</tr>
+<tr>
+<td><code>SteamController_LeftBumper</code></td>
+<td>(Valve Steam Controller) digital left shoulder button (aka left bumper).</td>
+</tr>
+<tr>
+<td><code>SteamController_RightBumper</code></td>
+<td>(Valve Steam Controller) digital right shoulder button (aka right bumper).</td>
+</tr>
+<tr>
+<td><code>SteamController_LeftGrip</code></td>
+<td>(Valve Steam Controller) digital left grip paddle.</td>
+</tr>
+<tr>
+<td><code>SteamController_RightGrip</code></td>
+<td>(Valve Steam Controller) digital right grip paddle.</td>
+</tr>
+<tr>
+<td><code>SteamController_Start</code></td>
+<td>(Valve Steam Controller) digital start button.</td>
+</tr>
+<tr>
+<td><code>SteamController_Back</code></td>
+<td>(Valve Steam Controller) digital back button.</td>
+</tr>
+<tr>
+<td><code>SteamController_LeftPad_Touch</code></td>
+<td>(Valve Steam Controller) left haptic touchpad, in simple contact with a finger.</td>
+</tr>
+<tr>
+<td><code>SteamController_LeftPad_Swipe</code></td>
+<td>(Valve Steam Controller) left haptic touchpad, touch input on any axis.</td>
+</tr>
+<tr>
+<td><code>SteamController_LeftPad_Click</code></td>
+<td>(Valve Steam Controller) left haptic touchpad, digital click (for the whole thing).</td>
+</tr>
+<tr>
+<td><code>SteamController_LeftPad_DPadNorth</code></td>
+<td>(Valve Steam Controller) left haptic touchpad, digital click (upper quadrant).</td>
+</tr>
+<tr>
+<td><code>SteamController_LeftPad_DPadSouth</code></td>
+<td>(Valve Steam Controller) left haptic touchpad, digital click (lower quadrant).</td>
+</tr>
+<tr>
+<td><code>SteamController_LeftPad_DPadWest</code></td>
+<td>(Valve Steam Controller) left haptic touchpad, digital click (left quadrant).</td>
+</tr>
+<tr>
+<td><code>SteamController_LeftPad_DPadEast</code></td>
+<td>(Valve Steam Controller) left haptic touchpad, digital click (right quadrant).</td>
+</tr>
+<tr>
+<td><code>SteamController_RightPad_Touch</code></td>
+<td>(Valve Steam Controller) right haptic touchpad, in simple contact with a finger.</td>
+</tr>
+<tr>
+<td><code>SteamController_RightPad_Swipe</code></td>
+<td>(Valve Steam Controller) right haptic touchpad, touch input on any axis.</td>
+</tr>
+<tr>
+<td><code>SteamController_RightPad_Click</code></td>
+<td>(Valve Steam Controller) right haptic touchpad, digital click (for the whole thing).</td>
+</tr>
+<tr>
+<td><code>SteamController_RightPad_DPadNorth</code></td>
+<td>(Valve Steam Controller) right haptic touchpad, digital click (upper quadrant).</td>
+</tr>
+<tr>
+<td><code>SteamController_RightPad_DPadSouth</code></td>
+<td>(Valve Steam Controller) right haptic touchpad, digital click (lower quadrant).</td>
+</tr>
+<tr>
+<td><code>SteamController_RightPad_DPadWest</code></td>
+<td>(Valve Steam Controller) right haptic touchpad, digital click (left quadrant).</td>
+</tr>
+<tr>
+<td><code>SteamController_RightPad_DPadEast</code></td>
+<td>(Valve Steam Controller) right haptic touchpad, digital click (right quadrant).</td>
+</tr>
+<tr>
+<td><code>SteamController_LeftTrigger_Pull</code></td>
+<td>(Valve Steam Controller) left analog trigger, pulled by any amount (analog value).</td>
+</tr>
+<tr>
+<td><code>SteamController_LeftTrigger_Click</code></td>
+<td>(Valve Steam Controller) left analog trigger, pulled in all the way (digital value).</td>
+</tr>
+<tr>
+<td><code>SteamController_RightTrigger_Pull</code></td>
+<td>(Valve Steam Controller) right analog trigger, pulled by any amount (analog value).</td>
+</tr>
+<tr>
+<td><code>SteamController_RightTrigger_Click</code></td>
+<td>(Valve Steam Controller) right analog trigger, pulled in all the way (digital value).</td>
+</tr>
+<tr>
+<td><code>SteamController_LeftStick_Move</code></td>
+<td>(Valve Steam Controller) left joystick, movement on any axis (analog value).</td>
+</tr>
+<tr>
+<td><code>SteamController_LeftStick_Click</code></td>
+<td>(Valve Steam Controller) left joystick, clicked in (digital value).</td>
+</tr>
+<tr>
+<td><code>SteamController_LeftStick_DPadNorth</code></td>
+<td>(Valve Steam Controller) left joystick, digital movement (upper quadrant).</td>
+</tr>
+<tr>
+<td><code>SteamController_LeftStick_DPadSouth</code></td>
+<td>(Valve Steam Controller) left joystick, digital movement (lower quadrant).</td>
+</tr>
+<tr>
+<td><code>SteamController_LeftStick_DPadWest</code></td>
+<td>(Valve Steam Controller) left joystick, digital movement (left quadrant).</td>
+</tr>
+<tr>
+<td><code>SteamController_LeftStick_DPadEast</code></td>
+<td>(Valve Steam Controller) left joystick, digital movement (right quadrant).</td>
+</tr>
+<tr>
+<td><code>SteamController_Gyro_Move</code></td>
+<td>(Valve Steam Controller) gyroscope, analog movement in any axis.</td>
+</tr>
+<tr>
+<td><code>SteamController_Gyro_Pitch</code></td>
+<td>(Valve Steam Controller) gyroscope, analog movement on the Pitch axis (point head up to ceiling, point head down to floor).</td>
+</tr>
+<tr>
+<td><code>SteamController_Gyro_Yaw</code></td>
+<td>(Valve Steam Controller) gyroscope, analog movement on the Yaw axis (turn head left to face one wall, turn head right to face other).</td>
+</tr>
+<tr>
+<td><code>SteamController_Gyro_Roll</code></td>
+<td>(Valve Steam Controller) gyroscope, analog movement on the Roll axis (tilt head left towards shoulder, tilt head right towards other).</td>
+</tr>
+<tr>
+<td><code>SteamController_Reserved0</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>SteamController_Reserved1</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>SteamController_Reserved2</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>SteamController_Reserved3</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>SteamController_Reserved4</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>SteamController_Reserved5</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>SteamController_Reserved6</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>SteamController_Reserved7</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>SteamController_Reserved8</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>SteamController_Reserved9</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>SteamController_Reserved10</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>PS4_X</code></td>
+<td>(Sony Dualshock 4) digital face button X.</td>
+</tr>
+<tr>
+<td><code>PS4_Circle</code></td>
+<td>(Sony Dualshock 4) digital face button Circle.</td>
+</tr>
+<tr>
+<td><code>PS4_Triangle</code></td>
+<td>(Sony Dualshock 4) digital face button Triangle.</td>
+</tr>
+<tr>
+<td><code>PS4_Square</code></td>
+<td>(Sony Dualshock 4) digital face button Square.</td>
+</tr>
+<tr>
+<td><code>PS4_LeftBumper</code></td>
+<td>(Sony Dualshock 4) digital left shoulder button (aka left bumper).</td>
+</tr>
+<tr>
+<td><code>PS4_RightBumper</code></td>
+<td>(Sony Dualshock 4) digital right shoulder button (aka right bumper).</td>
+</tr>
+<tr>
+<td><code>PS4_Options</code></td>
+<td>(Sony Dualshock 4) digital options button (aka Start).</td>
+</tr>
+<tr>
+<td><code>PS4_Share</code></td>
+<td>(Sony Dualshock 4) digital share button (aka Back).</td>
+</tr>
+<tr>
+<td><code>PS4_LeftPad_Touch</code></td>
+<td>(Sony Dualshock 4) left half of the touchpad, in simple contact with a finger.</td>
+</tr>
+<tr>
+<td><code>PS4_LeftPad_Swipe</code></td>
+<td>(Sony Dualshock 4) left half of the touchpad, touch input on any axis.</td>
+</tr>
+<tr>
+<td><code>PS4_LeftPad_Click</code></td>
+<td>(Sony Dualshock 4) left half of the touchpad, digital click (for the whole thing).</td>
+</tr>
+<tr>
+<td><code>PS4_LeftPad_DPadNorth</code></td>
+<td>(Sony Dualshock 4) left half of the touchpad, digital click (upper quadrant).</td>
+</tr>
+<tr>
+<td><code>PS4_LeftPad_DPadSouth</code></td>
+<td>(Sony Dualshock 4) left half of the touchpad, digital click (lower quadrant).</td>
+</tr>
+<tr>
+<td><code>PS4_LeftPad_DPadWest</code></td>
+<td>(Sony Dualshock 4) left half of the touchpad, digital click (left quadrant).</td>
+</tr>
+<tr>
+<td><code>PS4_LeftPad_DPadEast</code></td>
+<td>(Sony Dualshock 4) left half of the touchpad, digital click (right quadrant).</td>
+</tr>
+<tr>
+<td><code>PS4_RightPad_Touch</code></td>
+<td>(Sony Dualshock 4) right half of the touchpad, in simple contact with a finger.</td>
+</tr>
+<tr>
+<td><code>PS4_RightPad_Swipe</code></td>
+<td>(Sony Dualshock 4) right half of the touchpad, touch input on any axis.</td>
+</tr>
+<tr>
+<td><code>PS4_RightPad_Click</code></td>
+<td>(Sony Dualshock 4) right half of the touchpad, digital click (for the whole thing).</td>
+</tr>
+<tr>
+<td><code>PS4_RightPad_DPadNorth</code></td>
+<td>(Sony Dualshock 4) right half of the touchpad, digital click (upper quadrant).</td>
+</tr>
+<tr>
+<td><code>PS4_RightPad_DPadSouth</code></td>
+<td>(Sony Dualshock 4) right half of the touchpad, digital click (lower quadrant).</td>
+</tr>
+<tr>
+<td><code>PS4_RightPad_DPadWest</code></td>
+<td>(Sony Dualshock 4) right half of the touchpad, digital click (left quadrant).</td>
+</tr>
+<tr>
+<td><code>PS4_RightPad_DPadEast</code></td>
+<td>(Sony Dualshock 4) right half of the touchpad, digital click (right quadrant).</td>
+</tr>
+<tr>
+<td><code>PS4_CenterPad_Touch</code></td>
+<td>(Sony Dualshock 4) unified touchpad, in simple contact with a finger.</td>
+</tr>
+<tr>
+<td><code>PS4_CenterPad_Swipe</code></td>
+<td>(Sony Dualshock 4) unified touchpad, touch input on any axis.</td>
+</tr>
+<tr>
+<td><code>PS4_CenterPad_Click</code></td>
+<td>(Sony Dualshock 4) unified touchpad, digital click (for the whole thing).</td>
+</tr>
+<tr>
+<td><code>PS4_CenterPad_DPadNorth</code></td>
+<td>(Sony Dualshock 4) unified touchpad, digital click (upper quadrant).</td>
+</tr>
+<tr>
+<td><code>PS4_CenterPad_DPadSouth</code></td>
+<td>(Sony Dualshock 4) unified touchpad, digital click (lower quadrant).</td>
+</tr>
+<tr>
+<td><code>PS4_CenterPad_DPadWest</code></td>
+<td>(Sony Dualshock 4) unified touchpad, digital click (left quadrant).</td>
+</tr>
+<tr>
+<td><code>PS4_CenterPad_DPadEast</code></td>
+<td>(Sony Dualshock 4) unified touchpad, digital click (right quadrant).</td>
+</tr>
+<tr>
+<td><code>PS4_LeftTrigger_Pull</code></td>
+<td>(Sony Dualshock 4) left analog trigger, pulled by any amount (analog value).</td>
+</tr>
+<tr>
+<td><code>PS4_LeftTrigger_Click</code></td>
+<td>(Sony Dualshock 4) left analog trigger, pulled in all the way (digital value).</td>
+</tr>
+<tr>
+<td><code>PS4_RightTrigger_Pull</code></td>
+<td>(Sony Dualshock 4) right analog trigger, pulled by any amount (analog value).</td>
+</tr>
+<tr>
+<td><code>PS4_RightTrigger_Click</code></td>
+<td>(Sony Dualshock 4) right analog trigger, pulled in all the way (digital value).</td>
+</tr>
+<tr>
+<td><code>PS4_LeftStick_Move</code></td>
+<td>(Sony Dualshock 4) left joystick, movement on any axis (analog value).</td>
+</tr>
+<tr>
+<td><code>PS4_LeftStick_Click</code></td>
+<td>(Sony Dualshock 4) left joystick, clicked in (digital value).</td>
+</tr>
+<tr>
+<td><code>PS4_LeftStick_DPadNorth</code></td>
+<td>(Sony Dualshock 4) left joystick, digital movement (upper quadrant).</td>
+</tr>
+<tr>
+<td><code>PS4_LeftStick_DPadSouth</code></td>
+<td>(Sony Dualshock 4) left joystick, digital movement (lower quadrant).</td>
+</tr>
+<tr>
+<td><code>PS4_LeftStick_DPadWest</code></td>
+<td>(Sony Dualshock 4) left joystick, digital movement (left quadrant).</td>
+</tr>
+<tr>
+<td><code>PS4_LeftStick_DPadEast</code></td>
+<td>(Sony Dualshock 4) left joystick, digital movement (right quadrant).</td>
+</tr>
+<tr>
+<td><code>PS4_RightStick_Move</code></td>
+<td>(Sony Dualshock 4) right joystick, movement on any axis (analog value).</td>
+</tr>
+<tr>
+<td><code>PS4_RightStick_Click</code></td>
+<td>(Sony Dualshock 4) right joystick, clicked in (digital value).</td>
+</tr>
+<tr>
+<td><code>PS4_RightStick_DPadNorth</code></td>
+<td>(Sony Dualshock 4) right joystick, digital movement (upper quadrant).</td>
+</tr>
+<tr>
+<td><code>PS4_RightStick_DPadSouth</code></td>
+<td>(Sony Dualshock 4) right joystick, digital movement (lower quadrant).</td>
+</tr>
+<tr>
+<td><code>PS4_RightStick_DPadWest</code></td>
+<td>(Sony Dualshock 4) right joystick, digital movement (left quadrant).</td>
+</tr>
+<tr>
+<td><code>PS4_RightStick_DPadEast</code></td>
+<td>(Sony Dualshock 4) right joystick, digital movement (right quadrant).</td>
+</tr>
+<tr>
+<td><code>PS4_DPad_North</code></td>
+<td>(Sony Dualshock 4) digital pad, pressed (upper quadrant).</td>
+</tr>
+<tr>
+<td><code>PS4_DPad_South</code></td>
+<td>(Sony Dualshock 4) digital pad, pressed (lower quadrant).</td>
+</tr>
+<tr>
+<td><code>PS4_DPad_West</code></td>
+<td>(Sony Dualshock 4) digital pad, pressed (left quadrant).</td>
+</tr>
+<tr>
+<td><code>PS4_DPad_East</code></td>
+<td>(Sony Dualshock 4) digital pad, pressed (right quadrant).</td>
+</tr>
+<tr>
+<td><code>PS4_Gyro_Move</code></td>
+<td>(Sony Dualshock 4) gyroscope, analog movement in any axis.</td>
+</tr>
+<tr>
+<td><code>PS4_Gyro_Pitch</code></td>
+<td>(Sony Dualshock 4) gyroscope, analog movement on the Pitch axis (point head up to ceiling, point head down to floor).</td>
+</tr>
+<tr>
+<td><code>PS4_Gyro_Yaw</code></td>
+<td>(Sony Dualshock 4) gyroscope, analog movement on the Yaw axis (turn head left to face one wall, turn head right to face other).</td>
+</tr>
+<tr>
+<td><code>PS4_Gyro_Roll</code></td>
+<td>(Sony Dualshock 4) gyroscope, analog movement on the Roll axis (tilt head left towards shoulder, tilt head right towards other shoulder).</td>
+</tr>
+<tr>
+<td><code>PS4_DPad_Move</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>PS4_Reserved1</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>PS4_Reserved2</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>PS4_Reserved3</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>PS4_Reserved4</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>PS4_Reserved5</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>PS4_Reserved6</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>PS4_Reserved7</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>PS4_Reserved8</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>PS4_Reserved9</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>PS4_Reserved10</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>XBoxOne_A</code></td>
+<td>(XB1) digital face button A.</td>
+</tr>
+<tr>
+<td><code>XBoxOne_B</code></td>
+<td>(XB1) digital face button B.</td>
+</tr>
+<tr>
+<td><code>XBoxOne_X</code></td>
+<td>(XB1) digital face button Cross.</td>
+</tr>
+<tr>
+<td><code>XBoxOne_Y</code></td>
+<td>(XB1) digital face button Y.</td>
+</tr>
+<tr>
+<td><code>XBoxOne_LeftBumper</code></td>
+<td>(XB1) digital left shoulder button (aka left bumper).</td>
+</tr>
+<tr>
+<td><code>XBoxOne_RightBumper</code></td>
+<td>(XB1) digital right shoulder button (aka right bumper).</td>
+</tr>
+<tr>
+<td><code>XBoxOne_Menu</code></td>
+<td>(XB1) digital menu button (aka start).</td>
+</tr>
+<tr>
+<td><code>XBoxOne_View</code></td>
+<td>(XB1) digital view button (aka back).</td>
+</tr>
+<tr>
+<td><code>XBoxOne_LeftTrigger_Pull</code></td>
+<td>(XB1) left analog trigger, pulled by any amount (analog value).</td>
+</tr>
+<tr>
+<td><code>XBoxOne_LeftTrigger_Click</code></td>
+<td>(XB1) left analog trigger, pulled in all the way (digital value).</td>
+</tr>
+<tr>
+<td><code>XBoxOne_RightTrigger_Pull</code></td>
+<td>(XB1) right analog trigger, pulled by any amount (analog value).</td>
+</tr>
+<tr>
+<td><code>XBoxOne_RightTrigger_Click</code></td>
+<td>(XB1) right analog trigger, pulled in all the way (digital value).</td>
+</tr>
+<tr>
+<td><code>XBoxOne_LeftStick_Move</code></td>
+<td>(XB1) left joystick, movement on any axis (analog value).</td>
+</tr>
+<tr>
+<td><code>XBoxOne_LeftStick_Click</code></td>
+<td>(XB1) left joystick, clicked in (digital value).</td>
+</tr>
+<tr>
+<td><code>XBoxOne_LeftStick_DPadNorth</code></td>
+<td>(XB1) left joystick, digital movement (upper quadrant).</td>
+</tr>
+<tr>
+<td><code>XBoxOne_LeftStick_DPadSouth</code></td>
+<td>(XB1) left joystick, digital movement (lower quadrant).</td>
+</tr>
+<tr>
+<td><code>XBoxOne_LeftStick_DPadWest</code></td>
+<td>(XB1) left joystick, digital movement (left quadrant).</td>
+</tr>
+<tr>
+<td><code>XBoxOne_LeftStick_DPadEast</code></td>
+<td>(XB1) left joystick, digital movement (right quadrant).</td>
+</tr>
+<tr>
+<td><code>XBoxOne_RightStick_Move</code></td>
+<td>(XB1) right joystick, movement on any axis (analog value).</td>
+</tr>
+<tr>
+<td><code>XBoxOne_RightStick_Click</code></td>
+<td>(XB1) right joystick, clicked in (digital value).</td>
+</tr>
+<tr>
+<td><code>XBoxOne_RightStick_DPadNorth</code></td>
+<td>(XB1) right joystick, digital movement (upper quadrant).</td>
+</tr>
+<tr>
+<td><code>XBoxOne_RightStick_DPadSouth</code></td>
+<td>(XB1) right joystick, digital movement (lower quadrant).</td>
+</tr>
+<tr>
+<td><code>XBoxOne_RightStick_DPadWest</code></td>
+<td>(XB1) right joystick, digital movement (left quadrant).</td>
+</tr>
+<tr>
+<td><code>XBoxOne_RightStick_DPadEast</code></td>
+<td>(XB1) right joystick, digital movement (right quadrant).</td>
+</tr>
+<tr>
+<td><code>XBoxOne_DPad_North</code></td>
+<td>(XB1) digital pad, pressed (upper quadrant).</td>
+</tr>
+<tr>
+<td><code>XBoxOne_DPad_South</code></td>
+<td>(XB1) digital pad, pressed (lower quadrant).</td>
+</tr>
+<tr>
+<td><code>XBoxOne_DPad_West</code></td>
+<td>(XB1) digital pad, pressed (left quadrant).</td>
+</tr>
+<tr>
+<td><code>XBoxOne_DPad_East</code></td>
+<td>(XB1) digital pad, pressed (right quadrant).</td>
+</tr>
+<tr>
+<td><code>XBoxOne_DPad_Move</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>XBoxOne_LeftGrip_Lower</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>XBoxOne_LeftGrip_Upper</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>XBoxOne_RightGrip_Lower</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>XBoxOne_RightGrip_Upper</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>XBoxOne_Share</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>XBoxOne_Reserved6</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>XBoxOne_Reserved7</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>XBoxOne_Reserved8</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>XBoxOne_Reserved9</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>XBoxOne_Reserved10</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>XBox360_A</code></td>
+<td>(X360) digital face button A.</td>
+</tr>
+<tr>
+<td><code>XBox360_B</code></td>
+<td>(X360) digital face button B.</td>
+</tr>
+<tr>
+<td><code>XBox360_X</code></td>
+<td>(X360) digital face button X.</td>
+</tr>
+<tr>
+<td><code>XBox360_Y</code></td>
+<td>(X360) digital face button Y.</td>
+</tr>
+<tr>
+<td><code>XBox360_LeftBumper</code></td>
+<td>(X360) digital left shoulder button (aka left bumper).</td>
+</tr>
+<tr>
+<td><code>XBox360_RightBumper</code></td>
+<td>(X360) digital right shoulder button (aka right bumper).</td>
+</tr>
+<tr>
+<td><code>XBox360_Start</code></td>
+<td>(X360) digital start button.</td>
+</tr>
+<tr>
+<td><code>XBox360_Back</code></td>
+<td>(X360) digital back button.</td>
+</tr>
+<tr>
+<td><code>XBox360_LeftTrigger_Pull</code></td>
+<td>(X360) left analog trigger, pulled by any amount (analog value).</td>
+</tr>
+<tr>
+<td><code>XBox360_LeftTrigger_Click</code></td>
+<td>(X360) left analog trigger, pulled in all the way (digital value).</td>
+</tr>
+<tr>
+<td><code>XBox360_RightTrigger_Pull</code></td>
+<td>(X360) right analog trigger, pulled by any amount (analog value).</td>
+</tr>
+<tr>
+<td><code>XBox360_RightTrigger_Click</code></td>
+<td>(X360) right analog trigger, pulled in all the way (digital value).</td>
+</tr>
+<tr>
+<td><code>XBox360_LeftStick_Move</code></td>
+<td>(X360) left joystick, movement on any axis (analog value).</td>
+</tr>
+<tr>
+<td><code>XBox360_LeftStick_Click</code></td>
+<td>(X360) left joystick, clicked in (digital value).</td>
+</tr>
+<tr>
+<td><code>XBox360_LeftStick_DPadNorth</code></td>
+<td>(X360) left joystick, digital movement (upper quadrant).</td>
+</tr>
+<tr>
+<td><code>XBox360_LeftStick_DPadSouth</code></td>
+<td>(X360) left joystick, digital movement (lower quadrant).</td>
+</tr>
+<tr>
+<td><code>XBox360_LeftStick_DPadWest</code></td>
+<td>(X360) left joystick, digital movement (left quadrant).</td>
+</tr>
+<tr>
+<td><code>XBox360_LeftStick_DPadEast</code></td>
+<td>(X360) left joystick, digital movement (right quadrant).</td>
+</tr>
+<tr>
+<td><code>XBox360_RightStick_Move</code></td>
+<td>(X360) right joystick, movement on any axis (analog value).</td>
+</tr>
+<tr>
+<td><code>XBox360_RightStick_Click</code></td>
+<td>(X360) right joystick, clicked in (digital value).</td>
+</tr>
+<tr>
+<td><code>XBox360_RightStick_DPadNorth</code></td>
+<td>(X360) right joystick, digital movement (upper quadrant).</td>
+</tr>
+<tr>
+<td><code>XBox360_RightStick_DPadSouth</code></td>
+<td>(X360) right joystick, digital movement (lower quadrant).</td>
+</tr>
+<tr>
+<td><code>XBox360_RightStick_DPadWest</code></td>
+<td>(X360) right joystick, digital movement (left quadrant).</td>
+</tr>
+<tr>
+<td><code>XBox360_RightStick_DPadEast</code></td>
+<td>(X360) right joystick, digital movement (right quadrant).</td>
+</tr>
+<tr>
+<td><code>XBox360_DPad_North</code></td>
+<td>(X360) digital pad, pressed (upper quadrant).</td>
+</tr>
+<tr>
+<td><code>XBox360_DPad_South</code></td>
+<td>(X360) digital pad, pressed (lower quadrant).</td>
+</tr>
+<tr>
+<td><code>XBox360_DPad_West</code></td>
+<td>(X360) digital pad, pressed (left quadrant).</td>
+</tr>
+<tr>
+<td><code>XBox360_DPad_East</code></td>
+<td>(X360) digital pad, pressed (right quadrant).</td>
+</tr>
+<tr>
+<td><code>XBox360_DPad_Move</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>XBox360_Reserved1</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>XBox360_Reserved2</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>XBox360_Reserved3</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>XBox360_Reserved4</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>XBox360_Reserved5</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>XBox360_Reserved6</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>XBox360_Reserved7</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>XBox360_Reserved8</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>XBox360_Reserved9</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>XBox360_Reserved10</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>Switch_A</code></td>
+<td>(Nintendo Switch Pro) digital face button A.</td>
+</tr>
+<tr>
+<td><code>Switch_B</code></td>
+<td>(Nintendo Switch Pro) digital face button B.</td>
+</tr>
+<tr>
+<td><code>Switch_X</code></td>
+<td>(Nintendo Switch Pro) digital face button X.</td>
+</tr>
+<tr>
+<td><code>Switch_Y</code></td>
+<td>(Nintendo Switch Pro) digital face button Y.</td>
+</tr>
+<tr>
+<td><code>Switch_LeftBumper</code></td>
+<td>(Nintendo Switch Pro) digital left shoulder button (aka left bumper).</td>
+</tr>
+<tr>
+<td><code>Switch_RightBumper</code></td>
+<td>(Nintendo Switch Pro) digital right shoulder button (aka right bumper).</td>
+</tr>
+<tr>
+<td><code>Switch_Plus</code></td>
+<td>(Nintendo Switch Pro) plus button.</td>
+</tr>
+<tr>
+<td><code>Switch_Minus</code></td>
+<td>(Nintendo Switch Pro) minus button.</td>
+</tr>
+<tr>
+<td><code>Switch_Capture</code></td>
+<td>(Nintendo Switch Pro) digital capture button.</td>
+</tr>
+<tr>
+<td><code>Switch_LeftTrigger_Pull</code></td>
+<td>(Nintendo Switch Pro) left trigger, clicked.</td>
+</tr>
+<tr>
+<td><code>Switch_LeftTrigger_Click</code></td>
+<td>(Nintendo Switch Pro) left trigger, clicked (same as previous value).</td>
+</tr>
+<tr>
+<td><code>Switch_RightTrigger_Pull</code></td>
+<td>(Nintendo Switch Pro) right trigger, clicked.</td>
+</tr>
+<tr>
+<td><code>Switch_RightTrigger_Click</code></td>
+<td>(Nintendo Switch Pro) right trigger, clicked (same as previous value).</td>
+</tr>
+<tr>
+<td><code>Switch_LeftStick_Move</code></td>
+<td>(Nintendo Switch Pro) left joystick, movement on any axis (analog value).</td>
+</tr>
+<tr>
+<td><code>Switch_LeftStick_Click</code></td>
+<td>(Nintendo Switch Pro) left joystick, clicked in (digital value).</td>
+</tr>
+<tr>
+<td><code>Switch_LeftStick_DPadNorth</code></td>
+<td>(Nintendo Switch Pro) left joystick, digital movement (upper quadrant).</td>
+</tr>
+<tr>
+<td><code>Switch_LeftStick_DPadSouth</code></td>
+<td>(Nintendo Switch Pro) left joystick, digital movement (lower quadrant).</td>
+</tr>
+<tr>
+<td><code>Switch_LeftStick_DPadWest</code></td>
+<td>(Nintendo Switch Pro) left joystick, digital movement (left quadrant).</td>
+</tr>
+<tr>
+<td><code>Switch_LeftStick_DPadEast</code></td>
+<td>(Nintendo Switch Pro) left joystick, digital movement (right quadrant).</td>
+</tr>
+<tr>
+<td><code>Switch_RightStick_Move</code></td>
+<td>(Nintendo Switch Pro) right joystick, movement on any axis (analog value).</td>
+</tr>
+<tr>
+<td><code>Switch_RightStick_Click</code></td>
+<td>(Nintendo Switch Pro) right joystick, clicked in (digital value).</td>
+</tr>
+<tr>
+<td><code>Switch_RightStick_DPadNorth</code></td>
+<td>(Nintendo Switch Pro) right joystick, digital movement (upper quadrant).</td>
+</tr>
+<tr>
+<td><code>Switch_RightStick_DPadSouth</code></td>
+<td>(Nintendo Switch Pro) right joystick, digital movement (lower quadrant).</td>
+</tr>
+<tr>
+<td><code>Switch_RightStick_DPadWest</code></td>
+<td>(Nintendo Switch Pro) right joystick, digital movement (left quadrant).</td>
+</tr>
+<tr>
+<td><code>Switch_RightStick_DPadEast</code></td>
+<td>(Nintendo Switch Pro) right joystick, digital movement (right quadrant).</td>
+</tr>
+<tr>
+<td><code>Switch_DPad_North</code></td>
+<td>(Nintendo Switch Pro) digital pad, pressed (upper quadrant).</td>
+</tr>
+<tr>
+<td><code>Switch_DPad_South</code></td>
+<td>(Nintendo Switch Pro) digital pad, pressed (lower quadrant).</td>
+</tr>
+<tr>
+<td><code>Switch_DPad_West</code></td>
+<td>(Nintendo Switch Pro) digital pad, pressed (left quadrant).</td>
+</tr>
+<tr>
+<td><code>Switch_DPad_East</code></td>
+<td>(Nintendo Switch Pro) digital pad, pressed (right quadrant).</td>
+</tr>
+<tr>
+<td><code>Switch_ProGyro_Move</code></td>
+<td>(Nintendo Switch Pro) gyroscope, analog movement in any axis.</td>
+</tr>
+<tr>
+<td><code>Switch_ProGyro_Pitch</code></td>
+<td>(Nintendo Switch Pro) gyroscope, analog movement on the Pitch axis (point head up to ceiling, point head down to floor).</td>
+</tr>
+<tr>
+<td><code>Switch_ProGyro_Yaw</code></td>
+<td>(Nintendo Switch Pro) gyroscope, analog movement on the Yaw axis (turn head left to face one wall, turn head right to face other).</td>
+</tr>
+<tr>
+<td><code>Switch_ProGyro_Roll</code></td>
+<td>(Nintendo Switch Pro) gyroscope, analog movement on the Roll axis (tilt head left towards shoulder, tilt head right towards other shoulder).</td>
+</tr>
+<tr>
+<td><code>Switch_DPad_Move</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>Switch_Reserved1</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>Switch_Reserved2</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>Switch_Reserved3</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>Switch_Reserved4</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>Switch_Reserved5</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>Switch_Reserved6</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>Switch_Reserved7</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>Switch_Reserved8</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>Switch_Reserved9</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>Switch_Reserved10</code></td>
+<td>Reserved for future use.</td>
+</tr>
+<tr>
+<td><code>Switch_RightGyro_Move</code></td>
+<td>Switch_RightGyro_Move.</td>
+</tr>
+<tr>
+<td><code>Switch_RightGyro_Pitch</code></td>
+<td>Switch_RightGyro_Pitch.</td>
+</tr>
+<tr>
+<td><code>Switch_RightGyro_Yaw</code></td>
+<td>Switch_RightGyro_Yaw.</td>
+</tr>
+<tr>
+<td><code>Switch_RightGyro_Roll</code></td>
+<td>Switch_RightGyro_Roll.</td>
+</tr>
+<tr>
+<td><code>Switch_LeftGyro_Move</code></td>
+<td>Switch_LeftGyro_Move.</td>
+</tr>
+<tr>
+<td><code>Switch_LeftGyro_Pitch</code></td>
+<td>Switch_LeftGyro_Pitch.</td>
+</tr>
+<tr>
+<td><code>Switch_LeftGyro_Yaw</code></td>
+<td>Switch_LeftGyro_Yaw.</td>
+</tr>
+<tr>
+<td><code>Switch_LeftGyro_Roll</code></td>
+<td>Switch_LeftGyro_Roll.</td>
+</tr>
+<tr>
+<td><code>Switch_LeftGrip_Lower</code></td>
+<td>Switch_LeftGrip_Lower.</td>
+</tr>
+<tr>
+<td><code>Switch_LeftGrip_Upper</code></td>
+<td>Switch_LeftGrip_Upper.</td>
+</tr>
+<tr>
+<td><code>Switch_RightGrip_Lower</code></td>
+<td>Switch_RightGrip_Lower.</td>
+</tr>
+<tr>
+<td><code>Switch_RightGrip_Upper</code></td>
+<td>Switch_RightGrip_Upper.</td>
+</tr>
+<tr>
+<td><code>Switch_JoyConButton_N</code></td>
+<td>Switch_JoyConButton_N.</td>
+</tr>
+<tr>
+<td><code>Switch_JoyConButton_E</code></td>
+<td>Switch_JoyConButton_E.</td>
+</tr>
+<tr>
+<td><code>Switch_JoyConButton_S</code></td>
+<td>Switch_JoyConButton_S.</td>
+</tr>
+<tr>
+<td><code>Switch_JoyConButton_W</code></td>
+<td>Switch_JoyConButton_W.</td>
+</tr>
+<tr>
+<td><code>Switch_Reserved15</code></td>
+<td>Switch_Reserved15.</td>
+</tr>
+<tr>
+<td><code>Switch_Reserved16</code></td>
+<td>Switch_Reserved16.</td>
+</tr>
+<tr>
+<td><code>Switch_Reserved17</code></td>
+<td>Switch_Reserved17.</td>
+</tr>
+<tr>
+<td><code>Switch_Reserved18</code></td>
+<td>Switch_Reserved18.</td>
+</tr>
+<tr>
+<td><code>Switch_Reserved19</code></td>
+<td>Switch_Reserved19.</td>
+</tr>
+<tr>
+<td><code>Switch_Reserved20</code></td>
+<td>Switch_Reserved20.</td>
+</tr>
+<tr>
+<td><code>PS5_X</code></td>
+<td>PS5_X.</td>
+</tr>
+<tr>
+<td><code>PS5_Circle</code></td>
+<td>PS5_Circle.</td>
+</tr>
+<tr>
+<td><code>PS5_Triangle</code></td>
+<td>PS5_Triangle.</td>
+</tr>
+<tr>
+<td><code>PS5_Square</code></td>
+<td>PS5_Square.</td>
+</tr>
+<tr>
+<td><code>PS5_LeftBumper</code></td>
+<td>PS5_LeftBumper.</td>
+</tr>
+<tr>
+<td><code>PS5_RightBumper</code></td>
+<td>PS5_RightBumper.</td>
+</tr>
+<tr>
+<td><code>PS5_Option</code></td>
+<td>PS5_Option.</td>
+</tr>
+<tr>
+<td><code>PS5_Create</code></td>
+<td>PS5_Create.</td>
+</tr>
+<tr>
+<td><code>PS5_Mute</code></td>
+<td>PS5_Mute.</td>
+</tr>
+<tr>
+<td><code>PS5_LeftPad_Touch</code></td>
+<td>PS5_LeftPad_Touch.</td>
+</tr>
+<tr>
+<td><code>PS5_LeftPad_Swipe</code></td>
+<td>PS5_LeftPad_Swipe.</td>
+</tr>
+<tr>
+<td><code>PS5_LeftPad_Click</code></td>
+<td>PS5_LeftPad_Click.</td>
+</tr>
+<tr>
+<td><code>PS5_LeftPad_DPadNorth</code></td>
+<td>PS5_LeftPad_DPadNorth.</td>
+</tr>
+<tr>
+<td><code>PS5_LeftPad_DPadSouth</code></td>
+<td>PS5_LeftPad_DPadSouth.</td>
+</tr>
+<tr>
+<td><code>PS5_LeftPad_DPadWest</code></td>
+<td>PS5_LeftPad_DPadWest.</td>
+</tr>
+<tr>
+<td><code>PS5_LeftPad_DPadEast</code></td>
+<td>PS5_LeftPad_DPadEast.</td>
+</tr>
+<tr>
+<td><code>PS5_RightPad_Touch</code></td>
+<td>PS5_RightPad_Touch.</td>
+</tr>
+<tr>
+<td><code>PS5_RightPad_Swipe</code></td>
+<td>PS5_RightPad_Swipe.</td>
+</tr>
+<tr>
+<td><code>PS5_RightPad_Click</code></td>
+<td>PS5_RightPad_Click.</td>
+</tr>
+<tr>
+<td><code>PS5_RightPad_DPadNorth</code></td>
+<td>PS5_RightPad_DPadNorth.</td>
+</tr>
+<tr>
+<td><code>PS5_RightPad_DPadSouth</code></td>
+<td>PS5_RightPad_DPadSouth.</td>
+</tr>
+<tr>
+<td><code>PS5_RightPad_DPadWest</code></td>
+<td>PS5_RightPad_DPadWest.</td>
+</tr>
+<tr>
+<td><code>PS5_RightPad_DPadEast</code></td>
+<td>PS5_RightPad_DPadEast.</td>
+</tr>
+<tr>
+<td><code>PS5_CenterPad_Touch</code></td>
+<td>PS5_CenterPad_Touch.</td>
+</tr>
+<tr>
+<td><code>PS5_CenterPad_Swipe</code></td>
+<td>PS5_CenterPad_Swipe.</td>
+</tr>
+<tr>
+<td><code>PS5_CenterPad_Click</code></td>
+<td>PS5_CenterPad_Click.</td>
+</tr>
+<tr>
+<td><code>PS5_CenterPad_DPadNorth</code></td>
+<td>PS5_CenterPad_DPadNorth.</td>
+</tr>
+<tr>
+<td><code>PS5_CenterPad_DPadSouth</code></td>
+<td>PS5_CenterPad_DPadSouth.</td>
+</tr>
+<tr>
+<td><code>PS5_CenterPad_DPadWest</code></td>
+<td>PS5_CenterPad_DPadWest.</td>
+</tr>
+<tr>
+<td><code>PS5_CenterPad_DPadEast</code></td>
+<td>PS5_CenterPad_DPadEast.</td>
+</tr>
+<tr>
+<td><code>PS5_LeftTrigger_Pull</code></td>
+<td>PS5_LeftTrigger_Pull.</td>
+</tr>
+<tr>
+<td><code>PS5_LeftTrigger_Click</code></td>
+<td>PS5_LeftTrigger_Click.</td>
+</tr>
+<tr>
+<td><code>PS5_RightTrigger_Pull</code></td>
+<td>PS5_RightTrigger_Pull.</td>
+</tr>
+<tr>
+<td><code>PS5_RightTrigger_Click</code></td>
+<td>PS5_RightTrigger_Click.</td>
+</tr>
+<tr>
+<td><code>PS5_LeftStick_Move</code></td>
+<td>PS5_LeftStick_Move.</td>
+</tr>
+<tr>
+<td><code>PS5_LeftStick_Click</code></td>
+<td>PS5_LeftStick_Click.</td>
+</tr>
+<tr>
+<td><code>PS5_LeftStick_DPadNorth</code></td>
+<td>PS5_LeftStick_DPadNorth.</td>
+</tr>
+<tr>
+<td><code>PS5_LeftStick_DPadSouth</code></td>
+<td>PS5_LeftStick_DPadSouth.</td>
+</tr>
+<tr>
+<td><code>PS5_LeftStick_DPadWest</code></td>
+<td>PS5_LeftStick_DPadWest.</td>
+</tr>
+<tr>
+<td><code>PS5_LeftStick_DPadEast</code></td>
+<td>PS5_LeftStick_DPadEast.</td>
+</tr>
+<tr>
+<td><code>PS5_RightStick_Move</code></td>
+<td>PS5_RightStick_Move.</td>
+</tr>
+<tr>
+<td><code>PS5_RightStick_Click</code></td>
+<td>PS5_RightStick_Click.</td>
+</tr>
+<tr>
+<td><code>PS5_RightStick_DPadNorth</code></td>
+<td>PS5_RightStick_DPadNorth.</td>
+</tr>
+<tr>
+<td><code>PS5_RightStick_DPadSouth</code></td>
+<td>PS5_RightStick_DPadSouth.</td>
+</tr>
+<tr>
+<td><code>PS5_RightStick_DPadWest</code></td>
+<td>PS5_RightStick_DPadWest.</td>
+</tr>
+<tr>
+<td><code>PS5_RightStick_DPadEast</code></td>
+<td>PS5_RightStick_DPadEast.</td>
+</tr>
+<tr>
+<td><code>PS5_DPad_North</code></td>
+<td>PS5_DPad_North.</td>
+</tr>
+<tr>
+<td><code>PS5_DPad_South</code></td>
+<td>PS5_DPad_South.</td>
+</tr>
+<tr>
+<td><code>PS5_DPad_West</code></td>
+<td>PS5_DPad_West.</td>
+</tr>
+<tr>
+<td><code>PS5_DPad_East</code></td>
+<td>PS5_DPad_East.</td>
+</tr>
+<tr>
+<td><code>PS5_Gyro_Move</code></td>
+<td>PS5_Gyro_Move.</td>
+</tr>
+<tr>
+<td><code>PS5_Gyro_Pitch</code></td>
+<td>PS5_Gyro_Pitch.</td>
+</tr>
+<tr>
+<td><code>PS5_Gyro_Yaw</code></td>
+<td>PS5_Gyro_Yaw.</td>
+</tr>
+<tr>
+<td><code>PS5_Gyro_Roll</code></td>
+<td>PS5_Gyro_Roll.</td>
+</tr>
+<tr>
+<td><code>PS5_DPad_Move</code></td>
+<td>PS5_DPad_Move.</td>
+</tr>
+<tr>
+<td><code>PS5_LeftGrip</code></td>
+<td>PS5_LeftGrip.</td>
+</tr>
+<tr>
+<td><code>PS5_RightGrip</code></td>
+<td>PS5_RightGrip.</td>
+</tr>
+<tr>
+<td><code>PS5_LeftFn</code></td>
+<td>PS5_LeftFn.</td>
+</tr>
+<tr>
+<td><code>PS5_RightFn</code></td>
+<td>PS5_RightFn.</td>
+</tr>
+<tr>
+<td><code>PS5_Reserved5</code></td>
+<td>PS5_Reserved5.</td>
+</tr>
+<tr>
+<td><code>PS5_Reserved6</code></td>
+<td>PS5_Reserved6.</td>
+</tr>
+<tr>
+<td><code>PS5_Reserved7</code></td>
+<td>PS5_Reserved7.</td>
+</tr>
+<tr>
+<td><code>PS5_Reserved8</code></td>
+<td>PS5_Reserved8.</td>
+</tr>
+<tr>
+<td><code>PS5_Reserved9</code></td>
+<td>PS5_Reserved9.</td>
+</tr>
+<tr>
+<td><code>PS5_Reserved10</code></td>
+<td>PS5_Reserved10.</td>
+</tr>
+<tr>
+<td><code>PS5_Reserved11</code></td>
+<td>PS5_Reserved11.</td>
+</tr>
+<tr>
+<td><code>PS5_Reserved12</code></td>
+<td>PS5_Reserved12.</td>
+</tr>
+<tr>
+<td><code>PS5_Reserved13</code></td>
+<td>PS5_Reserved13.</td>
+</tr>
+<tr>
+<td><code>PS5_Reserved14</code></td>
+<td>PS5_Reserved14.</td>
+</tr>
+<tr>
+<td><code>PS5_Reserved15</code></td>
+<td>PS5_Reserved15.</td>
+</tr>
+<tr>
+<td><code>PS5_Reserved16</code></td>
+<td>PS5_Reserved16.</td>
+</tr>
+<tr>
+<td><code>PS5_Reserved17</code></td>
+<td>PS5_Reserved17.</td>
+</tr>
+<tr>
+<td><code>PS5_Reserved18</code></td>
+<td>PS5_Reserved18.</td>
+</tr>
+<tr>
+<td><code>PS5_Reserved19</code></td>
+<td>PS5_Reserved19.</td>
+</tr>
+<tr>
+<td><code>PS5_Reserved20</code></td>
+<td>PS5_Reserved20.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_A</code></td>
+<td>SteamDeck_A.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_B</code></td>
+<td>SteamDeck_B.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_X</code></td>
+<td>SteamDeck_X.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_Y</code></td>
+<td>SteamDeck_Y.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_L1</code></td>
+<td>SteamDeck_L1.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_R1</code></td>
+<td>SteamDeck_R1.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_Menu</code></td>
+<td>SteamDeck_Menu.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_View</code></td>
+<td>SteamDeck_View.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_LeftPad_Touch</code></td>
+<td>SteamDeck_LeftPad_Touch.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_LeftPad_Swipe</code></td>
+<td>SteamDeck_LeftPad_Swipe.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_LeftPad_Click</code></td>
+<td>SteamDeck_LeftPad_Click.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_LeftPad_DPadNorth</code></td>
+<td>SteamDeck_LeftPad_DPadNorth.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_LeftPad_DPadSouth</code></td>
+<td>SteamDeck_LeftPad_DPadSouth.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_LeftPad_DPadWest</code></td>
+<td>SteamDeck_LeftPad_DPadWest.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_LeftPad_DPadEast</code></td>
+<td>SteamDeck_LeftPad_DPadEast.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_RightPad_Touch</code></td>
+<td>SteamDeck_RightPad_Touch.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_RightPad_Swipe</code></td>
+<td>SteamDeck_RightPad_Swipe.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_RightPad_Click</code></td>
+<td>SteamDeck_RightPad_Click.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_RightPad_DPadNorth</code></td>
+<td>SteamDeck_RightPad_DPadNorth.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_RightPad_DPadSouth</code></td>
+<td>SteamDeck_RightPad_DPadSouth.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_RightPad_DPadWest</code></td>
+<td>SteamDeck_RightPad_DPadWest.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_RightPad_DPadEast</code></td>
+<td>SteamDeck_RightPad_DPadEast.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_L2_SoftPull</code></td>
+<td>SteamDeck_L2_SoftPull.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_L2</code></td>
+<td>SteamDeck_L2.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_R2_SoftPull</code></td>
+<td>SteamDeck_R2_SoftPull.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_R2</code></td>
+<td>SteamDeck_R2.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_LeftStick_Move</code></td>
+<td>SteamDeck_LeftStick_Move.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_L3</code></td>
+<td>SteamDeck_L3.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_LeftStick_DPadNorth</code></td>
+<td>SteamDeck_LeftStick_DPadNorth.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_LeftStick_DPadSouth</code></td>
+<td>SteamDeck_LeftStick_DPadSouth.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_LeftStick_DPadWest</code></td>
+<td>SteamDeck_LeftStick_DPadWest.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_LeftStick_DPadEast</code></td>
+<td>SteamDeck_LeftStick_DPadEast.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_LeftStick_Touch</code></td>
+<td>SteamDeck_LeftStick_Touch.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_RightStick_Move</code></td>
+<td>SteamDeck_RightStick_Move.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_R3</code></td>
+<td>SteamDeck_R3.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_RightStick_DPadNorth</code></td>
+<td>SteamDeck_RightStick_DPadNorth.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_RightStick_DPadSouth</code></td>
+<td>SteamDeck_RightStick_DPadSouth.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_RightStick_DPadWest</code></td>
+<td>SteamDeck_RightStick_DPadWest.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_RightStick_DPadEast</code></td>
+<td>SteamDeck_RightStick_DPadEast.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_RightStick_Touch</code></td>
+<td>SteamDeck_RightStick_Touch.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_L4</code></td>
+<td>SteamDeck_L4.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_R4</code></td>
+<td>SteamDeck_R4.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_L5</code></td>
+<td>SteamDeck_L5.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_R5</code></td>
+<td>SteamDeck_R5.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_DPad_Move</code></td>
+<td>SteamDeck_DPad_Move.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_DPad_North</code></td>
+<td>SteamDeck_DPad_North.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_DPad_South</code></td>
+<td>SteamDeck_DPad_South.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_DPad_West</code></td>
+<td>SteamDeck_DPad_West.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_DPad_East</code></td>
+<td>SteamDeck_DPad_East.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_Gyro_Move</code></td>
+<td>SteamDeck_Gyro_Move.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_Gyro_Pitch</code></td>
+<td>SteamDeck_Gyro_Pitch.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_Gyro_Yaw</code></td>
+<td>SteamDeck_Gyro_Yaw.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_Gyro_Roll</code></td>
+<td>SteamDeck_Gyro_Roll.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_Reserved1</code></td>
+<td>SteamDeck_Reserved1.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_Reserved2</code></td>
+<td>SteamDeck_Reserved2.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_Reserved3</code></td>
+<td>SteamDeck_Reserved3.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_Reserved4</code></td>
+<td>SteamDeck_Reserved4.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_Reserved5</code></td>
+<td>SteamDeck_Reserved5.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_Reserved6</code></td>
+<td>SteamDeck_Reserved6.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_Reserved7</code></td>
+<td>SteamDeck_Reserved7.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_Reserved8</code></td>
+<td>SteamDeck_Reserved8.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_Reserved9</code></td>
+<td>SteamDeck_Reserved9.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_Reserved10</code></td>
+<td>SteamDeck_Reserved10.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_Reserved11</code></td>
+<td>SteamDeck_Reserved11.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_Reserved12</code></td>
+<td>SteamDeck_Reserved12.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_Reserved13</code></td>
+<td>SteamDeck_Reserved13.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_Reserved14</code></td>
+<td>SteamDeck_Reserved14.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_Reserved15</code></td>
+<td>SteamDeck_Reserved15.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_Reserved16</code></td>
+<td>SteamDeck_Reserved16.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_Reserved17</code></td>
+<td>SteamDeck_Reserved17.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_Reserved18</code></td>
+<td>SteamDeck_Reserved18.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_Reserved19</code></td>
+<td>SteamDeck_Reserved19.</td>
+</tr>
+<tr>
+<td><code>SteamDeck_Reserved20</code></td>
+<td>SteamDeck_Reserved20.</td>
+</tr>
+<tr>
+<td><code>Horipad_M1</code></td>
+<td>Horipad_M1.</td>
+</tr>
+<tr>
+<td><code>Horipad_M2</code></td>
+<td>Horipad_M2.</td>
+</tr>
+<tr>
+<td><code>Horipad_L4</code></td>
+<td>Horipad_L4.</td>
+</tr>
+<tr>
+<td><code>Horipad_R4</code></td>
+<td>Horipad_R4.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_A</code></td>
+<td>LenovoLegionGo_A.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_B</code></td>
+<td>LenovoLegionGo_B.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_X</code></td>
+<td>LenovoLegionGo_X.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_Y</code></td>
+<td>LenovoLegionGo_Y.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_LB</code></td>
+<td>LenovoLegionGo_LB.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_RB</code></td>
+<td>LenovoLegionGo_RB.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_Menu</code></td>
+<td>LenovoLegionGo_Menu.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_View</code></td>
+<td>LenovoLegionGo_View.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_LeftPad_Touch</code></td>
+<td>LenovoLegionGo_LeftPad_Touch.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_LeftPad_Swipe</code></td>
+<td>LenovoLegionGo_LeftPad_Swipe.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_LeftPad_Click</code></td>
+<td>LenovoLegionGo_LeftPad_Click.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_LeftPad_DPadNorth</code></td>
+<td>LenovoLegionGo_LeftPad_DPadNorth.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_LeftPad_DPadSouth</code></td>
+<td>LenovoLegionGo_LeftPad_DPadSouth.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_LeftPad_DPadWest</code></td>
+<td>LenovoLegionGo_LeftPad_DPadWest.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_LeftPad_DPadEast</code></td>
+<td>LenovoLegionGo_LeftPad_DPadEast.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_RightPad_Touch</code></td>
+<td>LenovoLegionGo_RightPad_Touch.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_RightPad_Swipe</code></td>
+<td>LenovoLegionGo_RightPad_Swipe.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_RightPad_Click</code></td>
+<td>LenovoLegionGo_RightPad_Click.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_RightPad_DPadNorth</code></td>
+<td>LenovoLegionGo_RightPad_DPadNorth.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_RightPad_DPadSouth</code></td>
+<td>LenovoLegionGo_RightPad_DPadSouth.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_RightPad_DPadWest</code></td>
+<td>LenovoLegionGo_RightPad_DPadWest.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_RightPad_DPadEast</code></td>
+<td>LenovoLegionGo_RightPad_DPadEast.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_LT_SoftPull</code></td>
+<td>LenovoLegionGo_LT_SoftPull.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_LT</code></td>
+<td>LenovoLegionGo_LT.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_RT_SoftPull</code></td>
+<td>LenovoLegionGo_RT_SoftPull.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_RT</code></td>
+<td>LenovoLegionGo_RT.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_LeftStick_Move</code></td>
+<td>LenovoLegionGo_LeftStick_Move.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_LS</code></td>
+<td>LenovoLegionGo_LS.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_LeftStick_DPadNorth</code></td>
+<td>LenovoLegionGo_LeftStick_DPadNorth.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_LeftStick_DPadSouth</code></td>
+<td>LenovoLegionGo_LeftStick_DPadSouth.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_LeftStick_DPadWest</code></td>
+<td>LenovoLegionGo_LeftStick_DPadWest.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_LeftStick_DPadEast</code></td>
+<td>LenovoLegionGo_LeftStick_DPadEast.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_RightStick_Move</code></td>
+<td>LenovoLegionGo_RightStick_Move.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_RS</code></td>
+<td>LenovoLegionGo_RS.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_RightStick_DPadNorth</code></td>
+<td>LenovoLegionGo_RightStick_DPadNorth.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_RightStick_DPadSouth</code></td>
+<td>LenovoLegionGo_RightStick_DPadSouth.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_RightStick_DPadWest</code></td>
+<td>LenovoLegionGo_RightStick_DPadWest.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_RightStick_DPadEast</code></td>
+<td>LenovoLegionGo_RightStick_DPadEast.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_Y1</code></td>
+<td>LenovoLegionGo_Y1.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_Y2</code></td>
+<td>LenovoLegionGo_Y2.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_DPad_Move</code></td>
+<td>LenovoLegionGo_DPad_Move.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_DPad_North</code></td>
+<td>LenovoLegionGo_DPad_North.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_DPad_South</code></td>
+<td>LenovoLegionGo_DPad_South.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_DPad_West</code></td>
+<td>LenovoLegionGo_DPad_West.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_DPad_East</code></td>
+<td>LenovoLegionGo_DPad_East.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_Gyro_Move</code></td>
+<td>LenovoLegionGo_Gyro_Move.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_Gyro_Pitch</code></td>
+<td>LenovoLegionGo_Gyro_Pitch.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_Gyro_Yaw</code></td>
+<td>LenovoLegionGo_Gyro_Yaw.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_Gyro_Roll</code></td>
+<td>LenovoLegionGo_Gyro_Roll.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_Reserved1</code></td>
+<td>LenovoLegionGo_Reserved1.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_Reserved2</code></td>
+<td>LenovoLegionGo_Reserved2.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_Reserved3</code></td>
+<td>LenovoLegionGo_Reserved3.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_Reserved4</code></td>
+<td>LenovoLegionGo_Reserved4.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_Reserved5</code></td>
+<td>LenovoLegionGo_Reserved5.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_Reserved6</code></td>
+<td>LenovoLegionGo_Reserved6.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_Reserved7</code></td>
+<td>LenovoLegionGo_Reserved7.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_Reserved8</code></td>
+<td>LenovoLegionGo_Reserved8.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_Reserved9</code></td>
+<td>LenovoLegionGo_Reserved9.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_Reserved10</code></td>
+<td>LenovoLegionGo_Reserved10.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_Reserved11</code></td>
+<td>LenovoLegionGo_Reserved11.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_Reserved12</code></td>
+<td>LenovoLegionGo_Reserved12.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_Reserved13</code></td>
+<td>LenovoLegionGo_Reserved13.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_Reserved14</code></td>
+<td>LenovoLegionGo_Reserved14.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_Reserved15</code></td>
+<td>LenovoLegionGo_Reserved15.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_Reserved16</code></td>
+<td>LenovoLegionGo_Reserved16.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_Reserved17</code></td>
+<td>LenovoLegionGo_Reserved17.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_Reserved18</code></td>
+<td>LenovoLegionGo_Reserved18.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_Reserved19</code></td>
+<td>LenovoLegionGo_Reserved19.</td>
+</tr>
+<tr>
+<td><code>LenovoLegionGo_Reserved20</code></td>
+<td>LenovoLegionGo_Reserved20.</td>
+</tr>
+<tr>
+<td><code>Generic_L4</code></td>
+<td>Generic_L4.</td>
+</tr>
+<tr>
+<td><code>Generic_R4</code></td>
+<td>Generic_R4.</td>
+</tr>
+<tr>
+<td><code>Generic_L5</code></td>
+<td>Generic_L5.</td>
+</tr>
+<tr>
+<td><code>Generic_R5</code></td>
+<td>Generic_R5.</td>
+</tr>
+<tr>
+<td><code>Generic_PL</code></td>
+<td>Generic_PL.</td>
+</tr>
+<tr>
+<td><code>Generic_PR</code></td>
+<td>Generic_PR.</td>
+</tr>
+<tr>
+<td><code>Generic_C</code></td>
+<td>Generic_C.</td>
+</tr>
+<tr>
+<td><code>Generic_Z</code></td>
+<td>Generic_Z.</td>
+</tr>
+<tr>
+<td><code>Generic_MISC1</code></td>
+<td>Generic_MISC1.</td>
+</tr>
+<tr>
+<td><code>Generic_MISC2</code></td>
+<td>Generic_MISC2.</td>
+</tr>
+<tr>
+<td><code>Generic_MISC3</code></td>
+<td>Generic_MISC3.</td>
+</tr>
+<tr>
+<td><code>Generic_MISC4</code></td>
+<td>Generic_MISC4.</td>
+</tr>
+<tr>
+<td><code>Generic_MISC5</code></td>
+<td>Generic_MISC5.</td>
+</tr>
+<tr>
+<td><code>Generic_MISC6</code></td>
+<td>Generic_MISC6.</td>
+</tr>
+<tr>
+<td><code>Generic_MISC7</code></td>
+<td>Generic_MISC7.</td>
+</tr>
+<tr>
+<td><code>Generic_MISC8</code></td>
+<td>Generic_MISC8.</td>
+</tr>
+<tr>
+<td><code>Count</code></td>
+<td>The number of values in this enum, useful for iterating.</td>
+</tr>
+<tr>
+<td><code>MaximumPossibleValue</code></td>
+<td>The number of values in this enum, useful for iterating.</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<hr />
+<p align="right"><a href="#top">Back To Top</a></p>
+
+<h1 id="steaminputanalogactiondata">SteamInputAnalogActionData<a class="headerlink" href="#steaminputanalogactiondata" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Steamworks Struct</strong>: <a href="https://partner.steamgames.com/doc/api/ISteamInput#InputAnalogActionData_t">ISteamInput::InputAnalogActionData_t</a></p>
+</blockquote>
+<p>This struct holds the current state of an analog action.</p>
+<p>This struct is referenced by the following functions:</p>
+<ul>
+<li><a href="input.html#steam_input_get_analog_action_data">steam_input_get_analog_action_data</a></li>
+</ul>
+<p><br></p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>mode</td>
+<td><a href="input.html#steaminputcontrollersourcemode">SteamInputControllerSourceMode</a></td>
+<td>The type of data coming from this action, this will match what was specified in the action set's VDF definition.</td>
+</tr>
+<tr>
+<td>x</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>The current state of this action on the horizontal axis.</td>
+</tr>
+<tr>
+<td>y</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>The current state of this action on the vertical axis.</td>
+</tr>
+<tr>
+<td>active</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Boolean</a></td>
+<td>Whether or not this action is currently available to be bound in the active action set. If it is not available, OR does not belong to the active action set, this will be <code>false</code>.</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<hr />
+<p align="right"><a href="#top">Back To Top</a></p>
+
+<h1 id="steaminputdigitalactiondata">SteamInputDigitalActionData<a class="headerlink" href="#steaminputdigitalactiondata" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Steamworks Struct</strong>: <a href="https://partner.steamgames.com/doc/api/ISteamInput#InputDigitalActionData_t">ISteamInput:InputDigitalActionData_t</a></p>
+</blockquote>
+<p>This struct holds the current state of a digital action.</p>
+<p>This struct is referenced by the following functions:</p>
+<ul>
+<li><a href="input.html#steam_input_get_digital_action_data">steam_input_get_digital_action_data</a></li>
+</ul>
+<p><br></p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>state</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Boolean</a></td>
+<td>The current state of this action; <code>true</code> if the action is currently pressed, otherwise <code>false</code>.</td>
+</tr>
+<tr>
+<td>active</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Boolean</a></td>
+<td>Whether or not this action is currently available to be bound in the active action set.</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<hr />
+<p align="right"><a href="#top">Back To Top</a></p>
+
+<h1 id="steaminputmotiondata">SteamInputMotionData<a class="headerlink" href="#steaminputmotiondata" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Steamworks Struct</strong>: <a href="https://partner.steamgames.com/doc/api/ISteamInput#InputMotionData_t">ISteamInput::InputMotionData_t</a></p>
+</blockquote>
+<p>This struct holds the current state of a device's motion sensor(s).</p>
+<p>This struct is referenced by the following functions:</p>
+<ul>
+<li><a href="input.html#steam_input_get_motion_data">steam_input_get_motion_data</a></li>
+</ul>
+<p><br></p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>rot_quat_x</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>Sensor-fused absolute rotation (will drift in heading), x axis.</td>
+</tr>
+<tr>
+<td>rot_quat_y</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>Sensor-fused absolute rotation (will drift in heading), y axis.</td>
+</tr>
+<tr>
+<td>rot_quat_z</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>Sensor-fused absolute rotation (will drift in heading), z axis.</td>
+</tr>
+<tr>
+<td>rot_quat_w</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>Sensor-fused absolute rotation (will drift in heading), w axis.</td>
+</tr>
+<tr>
+<td>pos_accel_x</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>Positional acceleration, x axis.</td>
+</tr>
+<tr>
+<td>pos_accel_y</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>Positional acceleration, y axis.</td>
+</tr>
+<tr>
+<td>pos_accel_z</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>Positional acceleration, z axis.</td>
+</tr>
+<tr>
+<td>rot_vel_x</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>Angular velocity, x axis.</td>
+</tr>
+<tr>
+<td>rot_vel_y</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>Angular velocity, y axis.</td>
+</tr>
+<tr>
+<td>rot_vel_z</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>Angular velocity, z axis.</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<hr />
+<p align="right"><a href="#top">Back To Top</a></p>
+
+<h1 id="steaminputactionorigins">SteamInputActionOrigins<a class="headerlink" href="#steaminputactionorigins" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Steamworks Struct</strong>: N / A</p>
+</blockquote>
+<p>This struct holds the information returned by <a href="input.html#steam_input_get_analog_action_origins">steam_input_get_analog_action_origins</a> and <a href="input.html#steam_input_get_digital_action_origins">steam_input_get_digital_action_origins</a>.</p>
+<p>This struct is referenced by the following functions:</p>
+<ul>
+<li><a href="input.html#steam_input_get_analog_action_origins">steam_input_get_analog_action_origins</a></li>
+<li><a href="input.html#steam_input_get_digital_action_origins">steam_input_get_digital_action_origins</a></li>
+</ul>
+<p><br></p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>origins</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm">Array</a> of <a href="input.html#steaminputactionorigin">SteamInputActionOrigin</a></td>
+<td>An array of action origins.</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<hr />
+<p align="right"><a href="#top">Back To Top</a></p>
+
+<h1 id="steaminputdevicebindingrevision">SteamInputDeviceBindingRevision<a class="headerlink" href="#steaminputdevicebindingrevision" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Steamworks Struct</strong>: N / A</p>
+</blockquote>
+<p>This struct holds the information returned by <a href="input.html#steam_input_get_device_binding_revision">steam_input_get_device_binding_revision</a>.</p>
+<p>This struct is referenced by the following functions:</p>
+<ul>
+<li><a href="input.html#steam_input_get_device_binding_revision">steam_input_get_device_binding_revision</a></li>
+</ul>
+<p><br></p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>major</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>Major binding revision.</td>
+</tr>
+<tr>
+<td>minor</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>Minor binding revision.</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<hr />
+<p align="right"><a href="#top">Back To Top</a></p>
+
+<h1 id="steaminputdeviceevent">SteamInputDeviceEvent<a class="headerlink" href="#steaminputdeviceevent" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Steamworks Struct</strong>: N / A</p>
+</blockquote>
+<p>This struct holds the handle of the controller that connected (in device connected callback, <code>SteamInputDeviceConnected_t</code>) or disconnected (in device disconnected callback, <code>SteamInputDeviceDisconnected_t</code>).</p>
+<p>See: <a href="input.html#steam_input_run_frame">steam_input_run_frame</a>, <a href="input.html#steam_input_set_callback_device_connected">steam_input_set_callback_device_connected</a>, <a href="input.html#steam_input_set_callback_device_disconnected">steam_input_set_callback_device_disconnected</a></p>
+<p>This struct is referenced by the following functions:</p>
+<ul>
+<li><a href="input.html#steam_input_set_callback_device_connected">steam_input_set_callback_device_connected</a></li>
+<li><a href="input.html#steam_input_set_callback_device_disconnected">steam_input_set_callback_device_disconnected</a></li>
+</ul>
+<p><br></p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>controller_handle</td>
+<td><a href="https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm">Real</a></td>
+<td>The controller handle.</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<hr />
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      <p align="center">GameMaker 2026</p>
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.top", "navigation.tracking", "toc.follow", "content.code.copy"], "search": "assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/gml.min.js"></script>
+      
+        <script src="assets/js/hljs-init.js"></script>
+      
+        <script src="assets/js/resize-columns.js"></script>
+      
+    
+  </body>
+</html>

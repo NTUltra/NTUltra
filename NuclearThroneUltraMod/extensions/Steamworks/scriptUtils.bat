@@ -6,6 +6,7 @@ shift & goto :%~1
 :scriptInit
     set "LOG_LABEL=UNSET"
     set "LOG_LEVEL=-1"
+    set PSMODULEPATH=
 
     :: Get extension data
     call :pathExtractBase %SCRIPT_PATH% EXTENSION_NAME
@@ -31,7 +32,7 @@ exit /b 0
 
     set "result=!GMEXT_%EXTENSION_NAME%_version!"
     call :logInformation "Accessed extension version with value '%result%'."
-    
+
     :: Need to end local (to push into main scope)
     endlocal & set "%~1=%result%"
 exit /b 0
@@ -43,14 +44,14 @@ exit /b 0
 
     set "result=!YYEXTOPT_%EXTENSION_NAME%_%~1!"
     call :logInformation "Accessed extension option '%~1' with value '%result%'."
-    
+
     :: Need to end local (to push into main scope)
     endlocal & set "%~2=%result%"
 exit /b 0
 
 :: Converts a string to uppercase and stores it into a variable
 :toUpper str result
-    for /f "usebackq delims=" %%i in (`powershell.exe -Command "$str = '%~1'.ToUpper(); Write-Output $str"`) do set "%~2=%%i"
+    for /f "usebackq delims=" %%i in (`powershell -NoLogo -NoProfile -Command "$str = '%~1'.ToUpper(); Write-Output $str"`) do set "%~2=%%i"
     call :logInformation "Converted string '%~1' to uppercase."
 exit /b 0
 
@@ -60,7 +61,7 @@ exit /b 0
     call :logInformation "Extracted directory path from '%~1'."
 exit /b 0
 
-:: Extracts the parent folder path from a filepath. The input 'path\to\my\file.txt' must result in 'my' 
+:: Extracts the parent folder path from a filepath. The input 'path\to\my\file.txt' must result in 'my'
 :pathExtractBase fullpath result
     for %%I in ("%~dp1\.") do set "%~2=%%~nI%%~xI"
     call :logInformation "Extracted base name from '%~1'."
@@ -76,7 +77,7 @@ exit /b 0
     set "PS_BASEPATH=%~1"
     set "PS_RELATIVEPATH=%~2"
 
-    for /f "delims=" %%i in ('powershell -Command "$basePath = $env:PS_BASEPATH; $relativePath = $env:PS_RELATIVEPATH; Push-Location $basePath; $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($relativePath); Pop-Location;"') do set "result=%%i"
+    for /f "delims=" %%i in ('powershell -NoLogo -NoProfile -Command "$basePath = $env:PS_BASEPATH; $relativePath = $env:PS_RELATIVEPATH; Push-Location $basePath; $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($relativePath); Pop-Location;"') do set "result=%%i"
 
     :: Clean up environment variables
     set "PS_BASEPATH="
@@ -108,40 +109,64 @@ exit /b 0
 :: Copies a file or folder to the specified destination folder (displays log messages)
 :itemCopyTo srcPath destFolder
 
+    :: Resolve the destination path based on the current directory and the second argument
     call :pathResolve "%cd%" "%~2" destination
 
-    if not exist "%~1" (
-        call :logError "Failed to copy '%~1' to '%destination%' (source doesn't exist)."
+    :: Enable delayed variable expansion for variables within this block
+    setlocal enabledelayedexpansion
+
+    :: Store the source and destination paths in variables
+    set "sourcePath=%~1"
+    set "destPath=%destination%"
+
+    :: Check if the source path exists
+    if not exist "!sourcePath!" (
+        :: Log an error message if the source doesn't exist and exit with error code 1
+        call :logError "Failed to copy '!sourcePath!' to '!destPath!' (source doesn't exist)."
         exit /b 1
     )
 
-    :: Set environment variables for srcPath and destination
-    set "PS_SRCPATH=%~1"
-    set "PS_DESTINATION=%destination%"
+    :: Check if the source path is a directory (contains files)
+    if exist "!sourcePath!\*" (
+        :: Copy the directory and its contents to the destination using xcopy
+        xcopy "!sourcePath!" "!destPath!" /E /I /H /Y
+    ) else (
+        :: Extract the directory path from the destination path
+        for %%I in ("!destPath!") do set "destDir=%%~dpI"
 
-    for /f "delims=" %%a in ('dir /b /a:d "%~1" 2^>nul') do (
-        if "%%~a" == "%~nx1" (
-            powershell -NoLogo -NoProfile -Command "New-Item -ItemType Directory -Force -Path $env:PS_DESTINATION; Copy-Item -Path $env:PS_SRCPATH -Destination $env:PS_DESTINATION -Recurse"
+        :: Check if the destination directory exists
+        if not exist "!destDir!" (
+            :: Log information about creating the destination directory
+            call :logInformation "Destination directory '!destDir!' does not exist. Creating it."
+            :: Create the destination directory
+            mkdir "!destDir!"
+            :: Check if the directory creation was successful
+            if !errorlevel! neq 0 (
+                :: Log an error message if the directory couldn't be created and exit with error code 1
+                call :logError "Failed to create destination directory '!destDir!'."
+                exit /b 1
+            )
         )
+        :: Log information about copying the file
+        call :logInformation "Copying file '!sourcePath!' to '!destPath!'."
+        :: Copy the file to the destination
+        copy /Y "!sourcePath!" "!destPath!"
     )
 
-    for /f "delims=" %%a in ('dir /b /a:-d "%~1" 2^>nul') do (
-        if "%%~a" == "%~nx1" (
-            powershell -NoLogo -NoProfile -Command "New-Item -ItemType Directory -Force -Path (Split-Path -Parent $env:PS_DESTINATION); Copy-Item -Path $env:PS_SRCPATH -Destination $env:PS_DESTINATION -Force"
-        )
-    )
-
-    :: Clean up environment variables
-    set "PS_SRCPATH="
-    set "PS_DESTINATION="
-    
-    :: Check if the copy operation succeeded
-    if %errorlevel% neq 0 (
-        call :logError "Failed to copy '%~1' to '%destination%'."
+    :: Check if the copy operation was successful
+    if !errorlevel! neq 0 (
+        :: Log an error message if the copy failed and exit with error code 1
+        call :logError "Failed to copy '!sourcePath!' to '!destPath!'."
         exit /b 1
     )
 
-    call :logInformation "Copied '%~1' to '%destination%'."
+    :: Log information that the copy was successful
+    call :logInformation "Copied '!sourcePath!' to '!destPath!'."
+
+    :: End the local environment changes (delayed variable expansion)
+    endlocal
+
+:: Exit the function with success code 0
 exit /b 0
 
 
@@ -172,7 +197,7 @@ exit /b 0
 
     :: Clean up environment variables
     set "PS_TARGET="
-    
+
     :: Check if the deletion operation succeeded
     if %errorlevel% neq 0 (
         call :logError "Failed to delete '%target%'."
@@ -182,13 +207,30 @@ exit /b 0
     call :logInformation "Deleted '%target%'."
 exit /b 0
 
+:: Clears the contents of a folder, creating it first if it doesn't exist (displays log messages)
+:itemClearDir targetPath
+
+    set "PS_TARGET=%~1"
+
+    powershell -NoLogo -NoProfile -Command "$ErrorActionPreference = 'Stop'; New-Item -ItemType Directory -Path $env:PS_TARGET -Force | Out-Null; Get-ChildItem -LiteralPath $env:PS_TARGET -Force | Remove-Item -Recurse -Force"
+
+    set "PS_TARGET="
+
+    if %errorlevel% neq 0 (
+        call :logError "Failed to clear directory '%~1'."
+        exit /b 1
+    )
+
+    call :logInformation "Cleared contents of directory '%~1'."
+exit /b 0
+
 :: Generates the SHA256 hash of a file and stores it into a variable (displays log messages)
 :fileGetHash filepath result
 
     :: Set environment variables for target
     set "PS_FILEPATH=%~1"
 
-    for /f "usebackq delims=" %%i in (`powershell -Command "(Get-FileHash -Path $env:PS_FILEPATH -Algorithm SHA256).Hash"`) do set "%~2=%%i"
+    for /f "usebackq delims=" %%i in (`powershell -NoLogo -NoProfile -Command "(Get-FileHash -Path $env:PS_FILEPATH -Algorithm SHA256).Hash"`) do set "%~2=%%i"
 
     :: Clean up environment variables
     set "PS_FILEPATH="
@@ -203,8 +245,8 @@ exit /b 0
     set "PS_SRCFILE=%~1"
     set "PS_DESTFOLDER=%~2"
 
-    powershell -Command "if (!(Test-Path $env:PS_DESTFOLDER)) { New-Item -ItemType Directory -Path $env:PS_DESTFOLDER }"
-    powershell -Command "$ErrorActionPreference = 'Stop'; Expand-Archive -Path $env:PS_SRCFILE -DestinationPath $env:PS_DESTFOLDER"
+    powershell -NoLogo -NoProfile -Command "if (!(Test-Path $env:PS_DESTFOLDER)) { New-Item -ItemType Directory -Path $env:PS_DESTFOLDER }"
+    powershell -NoLogo -NoProfile -Command "$ErrorActionPreference = 'Stop'; Expand-Archive -Path $env:PS_SRCFILE -DestinationPath $env:PS_DESTFOLDER"
 
     :: Clean up environment variables
     set "PS_SRCFILE="
@@ -226,7 +268,29 @@ exit /b 0
     set "PS_SRCFOLDER=%~1"
     set "PS_DESTFILE=%~2"
 
-    powershell -Command "Compress-Archive -Path $env:PS_SRCFOLDER\* -DestinationPath $env:PS_DESTFILE -Force"
+    powershell -NoLogo -NoProfile -Command "Compress-Archive -Path $env:PS_SRCFOLDER\* -DestinationPath $env:PS_DESTFILE -Force"
+
+    :: Check if the compression operation succeeded
+    if %errorlevel% neq 0 (
+        call :logError "Failed to compress contents of '%~1' into '%~2'."
+        exit /b 1
+    )
+
+    :: Clean up environment variables
+    set "PS_SRCFOLDER="
+    set "PS_DESTFILE="
+
+    call :logInformation "Compressed contents of '%~1' into '%~2'."
+exit /b 0
+
+:: Adds the contents of a folder into a zip file (displays log messages)
+:zipUpdate srcFolder destFile
+
+    :: Set environment variables for target
+    set "PS_SRCFOLDER=%~1"
+    set "PS_DESTFILE=%~2"
+
+    powershell -NoLogo -NoProfile -Command "Compress-Archive -Path $env:PS_SRCFOLDER\* -DestinationPath $env:PS_DESTFILE -Update"
 
     :: Check if the compression operation succeeded
     if %errorlevel% neq 0 (
@@ -244,8 +308,8 @@ exit /b 0
 :: Extracts a specified part of a version string and stores it into a variable (displays log messages)
 :versionExtract version part result
     :: Use PowerShell to extract the specified part of the version string
-    for /f "usebackq delims=" %%i in (`powershell -Command "$version = New-Object Version '%~1'; Write-Output $version.%~2"`) do set "%~3=%%i"
-    
+    for /f "usebackq delims=" %%i in (`powershell -NoLogo -NoProfile -Command "$version = New-Object Version '%~1'; Write-Output $version.%~2"`) do set "%~3=%%i"
+
     :: Need to enabled delayed expansion
     setlocal enabledelayedexpansion
     call :logInformation "Extracted part %~2 of version '%~1' with value '!%~3%!'."
@@ -270,7 +334,7 @@ exit /b 0
         :: LTS version
         set "runnerBuild=LTS"
         call :assertVersionRequired "%~1" "%~5" "The %%runnerBuild%% runtime version needs to be at least v%~5."
-        
+
     ) else (
         if %majorVersion% geq 2020 (
             if %minorVersion% geq 100 (
@@ -361,7 +425,14 @@ exit /b 0
 
 :: General log function
 :log tag message
-    echo [%LOG_LABEL%] %~1: %~2
+    :: Echo through delayed expansion so characters that are special to cmd
+    :: (> < | &) are printed instead of being parsed as redirection/piping.
+    :: The set must come before setlocal, or a literal ! in the message is lost.
+    set "_msg=%~2"
+    setlocal enabledelayedexpansion
+    echo [%LOG_LABEL%] %~1: !_msg!
+    endlocal
+    set "_msg="
 exit /b 0
 
 
