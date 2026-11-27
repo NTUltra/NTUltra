@@ -33,7 +33,7 @@ if UberCont.ultramodSwap
 		alarm[3] = 6;
 	}
 }
-if visible && object_index != SmallMeatExplosion
+if visible && object_index == MeatExplosion
 {
 	dir = random(360)
 	var step = 360/3;

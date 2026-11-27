@@ -32,4 +32,5 @@ shootCooldown = 16;
 shootTime = 0;
 xx=Player.x+lengthdir_x(irandom_range(6,16),Direction);
 yy=Player.y+lengthdir_y(irandom_range(6,16),Direction);
+spr_hurt = sprite_index;
 

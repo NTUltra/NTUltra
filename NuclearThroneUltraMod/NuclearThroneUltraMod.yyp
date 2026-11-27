@@ -494,7 +494,7 @@
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2026.0.0.16",
+    "IDEVersion":"2026.1.1.34",
   },
   "name":"NuclearThroneUltraMod",
   "resources":[
@@ -1660,6 +1660,7 @@
     {"id":{"name":"KrakenBurst","path":"objects/KrakenBurst/KrakenBurst.yy",},},
     {"id":{"name":"KrakenIonBurst","path":"objects/KrakenIonBurst/KrakenIonBurst.yy",},},
     {"id":{"name":"KrakenLobGrenade","path":"objects/KrakenLobGrenade/KrakenLobGrenade.yy",},},
+    {"id":{"name":"KrakenMeatExplosion","path":"objects/KrakenMeatExplosion/KrakenMeatExplosion.yy",},},
     {"id":{"name":"KrakenMiniPlasmaBall","path":"objects/KrakenMiniPlasmaBall/KrakenMiniPlasmaBall.yy",},},
     {"id":{"name":"KrakenSlash","path":"objects/KrakenSlash/KrakenSlash.yy",},},
     {"id":{"name":"KrakenSplinter","path":"objects/KrakenSplinter/KrakenSplinter.yy",},},
@@ -3981,6 +3982,7 @@
     {"id":{"name":"sndJungleAssassinPretend","path":"sounds/sndJungleAssassinPretend/sndJungleAssassinPretend.yy",},},
     {"id":{"name":"sndJungleAssassinWake","path":"sounds/sndJungleAssassinWake/sndJungleAssassinWake.yy",},},
     {"id":{"name":"sndKrakenDimension","path":"sounds/sndKrakenDimension/sndKrakenDimension.yy",},},
+    {"id":{"name":"sndKrakenExplode","path":"sounds/sndKrakenExplode/sndKrakenExplode.yy",},},
     {"id":{"name":"sndKrakenRevolver","path":"sounds/sndKrakenRevolver/sndKrakenRevolver.yy",},},
     {"id":{"name":"sndKunai1","path":"sounds/sndKunai1/sndKunai1.yy",},},
     {"id":{"name":"sndKunai2","path":"sounds/sndKunai2/sndKunai2.yy",},},

@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"sndKrakenExplode",
+  "audioGroupId":{
+    "name":"agsfx",
+    "path":"audiogroups/agsfx",
+  },
+  "bitDepth":1,
+  "channelFormat":0,
+  "compression":0,
+  "compressionQuality":6,
+  "conversionMode":0,
+  "duration":0.5288209,
+  "exportDir":"",
+  "name":"sndKrakenExplode",
+  "parent":{
+    "name":"Player",
+    "path":"folders/Sounds/Player.yy",
+  },
+  "preload":true,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"sndKrakenExplode.wav",
+  "volume":1.0,
+}

@@ -23,7 +23,7 @@ function scrPowers(raceOverwrite = -1) {
 		if UberCont.normalGameSpeed == 60
 		{
 			if alienIntestines < 20
-				alienIntestines += 0.5;
+				alienIntestines += 0.4;
 			else
 				alienIntestines += 0.15;
 			if loops > 0
@@ -36,7 +36,7 @@ function scrPowers(raceOverwrite = -1) {
 		else
 		{
 			if alienIntestines < 20
-				alienIntestines += 1
+				alienIntestines += 0.8
 			else
 				alienIntestines += 0.3;
 			if loops > 0

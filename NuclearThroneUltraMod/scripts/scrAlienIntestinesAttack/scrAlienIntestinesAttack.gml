@@ -62,6 +62,7 @@ function scrAlienIntestinesAttack(){
 			with instance_create(x,y,Tentacle)
 			{
 				dmg += d;
+				dmg = max(dmg, 1);
 				image_yscale += ys;
 				image_angle = ang;
 				creator = other.id;

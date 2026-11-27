@@ -58,11 +58,8 @@ if other.team != team and other.my_health > 0//the thing I hit must not be mysel
 			image_index = 0
 			if other.alarm[1] < 1
 			{
-				snd_play(sndMeatExplo,0,true)
-				with instance_create(x,y,MeatExplosion) {
-					sprite_index = sprTentacleMeatExplosion;
-					dmg -= 2;
-				}
+				snd_play(sndKrakenExplode,0,true)
+				instance_create(x,y,KrakenMeatExplosion)
 				with instance_create(x,y,FishBoost)
 				{
 					motion_add(random(360),3);
