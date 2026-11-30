@@ -2,7 +2,11 @@ scrDrop(100,0)
 scrDrop(100,0)
 
 event_inherited()
-
+scrBossKill();
+if GetPlayerLoops() > 0 || scrIsHardMode()
+{
+	scrUnlockGameMode(52,"FOR KILLING#A LOOP EXCLUSIVE BOSS");	
+}
 var angStep = 360/discAmount;
 var ang = image_angle;
 repeat(discAmount)

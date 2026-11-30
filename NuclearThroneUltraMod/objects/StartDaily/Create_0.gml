@@ -11,7 +11,7 @@ with UpdateChecker
 }
 with UberCont
 {
-	if (steam_initialised())
+	if (steam_api_is_initialized())
 	{
 		debug("steam initialized");
 		other.gotSteam = true;

@@ -1,6 +1,10 @@
 scrDrop(100,50);
 scrDrop(50,0);
 scrBossKill();
+if GetPlayerLoops() > 0 || scrIsHardMode()
+{
+	scrUnlockGameMode(52,"FOR KILLING#A LOOP EXCLUSIVE BOSS");	
+}
 if !instance_exists(SurvivalWave) && !instance_exists(WantBoss) && instance_number(HyenaBoss) == 1
 	with MusCont
 	{

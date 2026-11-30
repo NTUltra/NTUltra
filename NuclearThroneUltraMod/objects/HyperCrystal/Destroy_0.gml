@@ -9,7 +9,10 @@ if isValidGamemodeToUnlock() && UberCont.mutation_crystals_collected_3 < 1
 		crystalNumber = 3;
 	}
 }
-
+if GetPlayerLoops() > 0 || scrIsHardMode()
+{
+	scrUnlockGameMode(52,"FOR KILLING#A LOOP EXCLUSIVE BOSS");	
+}
 if UberCont.area == 4 || UberCont.area == 111 || UberCont.area == 115 || UberCont.area == 144 || UberCont.area == 145
 scrDefeatedRequiredBoss(secretChallengeBosses.hyperCrystal);
 if !instance_exists(SurvivalWave) && !instance_exists(WantBoss) && instance_number(object_index) == 1

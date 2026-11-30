@@ -4,7 +4,7 @@ image_speed=0.4;
 
 mytext="";
 
-alarm[0]=180;
+alarm[0]=200;
 drawtext=false;
 depth = -9999999;
 yy=0;

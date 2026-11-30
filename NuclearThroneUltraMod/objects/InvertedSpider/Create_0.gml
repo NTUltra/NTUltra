@@ -1,6 +1,11 @@
 event_inherited()
 raddrop = 8
 maxhealth = 24//12
+if scrIsGamemode(52)
+{
+	maxhealth = 12;
+	raddrop = 6;
+}
 EnemyHealthAdjustments();
 spr_idle = sprInvertedSpiderIdle
 spr_walk = sprInvertedSpiderWalk

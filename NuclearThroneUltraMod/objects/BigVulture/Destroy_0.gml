@@ -1,6 +1,7 @@
 scrDrop(100,0)
 scrDrop(30,0)
 scrDrop(20,0)
+scrUnlockGameMode(52,"FOR KILLING#A LOOP EXCLUSIVE BOSS");
 with GraveyardEntrance
 {
 	with instance_create(x,y,Portal)

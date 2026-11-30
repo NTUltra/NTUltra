@@ -49,7 +49,8 @@ if active
         }
 		alarm[1] -= 2;
 	}
-	else if ran > 40 && instance_number(SuperFrog) < 5 + loops && instance_number(InvertedSuperFrog) < 5 + loops
+	else if ran > 40 && instance_number(SuperFrog) < 5 + loops && instance_number(InvertedSuperFrog) < 5 + loops && instance_number(FrogEgg) < 4 + loops
+	&& instance_number(Exploder) < 5 + loops && instance_number(InvertedExploder) < 5 + loops
 	{
 		if isInverted
 		{

@@ -2,14 +2,21 @@ scrDrop(100,0)
 scrDrop(50,4)
 speed = 0;
 event_inherited()
-with Player
-{
-	if race = 7
-		scrUnlockBSkin(7,"FOR DEFEATING TECHNOMANCER#AS STEROIDS",0); 
 
-}
+scrBossKill();
+
 if instance_number(myKind) < 2 && !instance_exists(SurvivalWave) && !instance_exists(WantBoss)
 {
+	if GetPlayerLoops() > 0 || scrIsHardMode()
+	{
+		scrUnlockGameMode(52,"FOR KILLING#A LOOP EXCLUSIVE BOSS");	
+	}
+	with Player
+	{
+		if race = 7
+			scrUnlockBSkin(7,"FOR DEFEATING TECHNOMANCER#AS STEROIDS",0); 
+
+	}
 	with MusCont
     {
 		scrStopSong();

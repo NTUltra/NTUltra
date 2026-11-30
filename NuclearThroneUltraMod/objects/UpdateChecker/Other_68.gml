@@ -27,7 +27,7 @@ if (type == network_type_data) {
 				notUpdated = "";
 			}
 			UberCont.notUpdated = notUpdated;
-			if (steam_initialised())
+			if (steam_api_is_initialized())
 			{
 				//Ask if I can participate today
 				with UberCont

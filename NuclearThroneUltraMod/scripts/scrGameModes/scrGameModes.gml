@@ -385,6 +385,21 @@ function scrGameModes() {
 	gamemode_description[51] = "GET DREAMY";
 	gamemode_nocombo[51] = [26,27,37,8];
 	
+	gamemode[52] = "LABS & CAVES SWAP";//
+	gamemode_unlock[52] = "DEFEAT ANY LOOP EXCLUSIVE BOSS";
+	gamemode_have[52] = 0;
+	gamemode_tip[52] = "PERFECTLY IN ORDER";
+	gamemode_description[52] = "SWITCH CRYSTAL CAVES AND LABS BACK TO THE VANILLA ORDER\nAND ADJUST HEALTH VALUES OF ENEMIES";
+	gamemode_nocombo[52] = [26,27,37];
+	
+	gamemode[53] = "VANILLA WEAPONS";//
+	var n = string(scrCountWeaponsFound());
+	gamemode_unlock[53] = "FIND " + n +"/300 UNIQUE WEAPONS";
+	gamemode_have[53] = 0;
+	gamemode_tip[53] = "SINCE 2016";
+	gamemode_description[53] = "ONLY WEAPONS FROM THE BASE GAME DROP";
+	gamemode_nocombo[53] = [26,27,37];
+	
 	var i = 0;
 	gamemodeOrder[i] = 0;
 	i++; gamemodeOrder[i] = 9;//Casual
@@ -397,6 +412,7 @@ function scrGameModes() {
 	i++; gamemodeOrder[i] = 39;//Gore galore
 	i++; gamemodeOrder[i] = 51;//Acid
 	i++; gamemodeOrder[i] = 1;//One wep only
+	i++; gamemodeOrder[i] = 53;//Vanilla wep only
 	i++; gamemodeOrder[i] = 46;//Any weapon
 	i++; gamemodeOrder[i] = 31;//Melee only
 	i++; gamemodeOrder[i] = 2;//Favourable build
@@ -411,6 +427,7 @@ function scrGameModes() {
 	i++; gamemodeOrder[i] = 6;//Claustophobia
 	i++; gamemodeOrder[i] = 20;//Agoraphobia
 	i++; gamemodeOrder[i] = 44;//alt spawns
+	i++; gamemodeOrder[i] = 52;//Swap caves labs
 	i++; gamemodeOrder[i] = 45;//random spawns
 	i++; gamemodeOrder[i] = 33;//all deflector
 	i++; gamemodeOrder[i] = 10;//random areas

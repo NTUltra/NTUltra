@@ -1,7 +1,7 @@
 if image_index == 1
 {
 selected = 1
-steam_shutdown();
+steam_api_shutdown();
 game_end()
 }
 else

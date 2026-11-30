@@ -18,3 +18,7 @@ with InvertedMushroomBossVine
 }
 scrBossKill();
 scrEndBossMusic();
+if GetPlayerLoops() > 0 || scrIsHardMode()
+{
+	scrUnlockGameMode(52,"FOR KILLING#A LOOP EXCLUSIVE BOSS");	
+}

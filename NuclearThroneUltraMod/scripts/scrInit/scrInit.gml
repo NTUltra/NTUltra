@@ -47,6 +47,10 @@ function scrInit() {
 	{
 		scrUnlockCharacter(28,"FOR FINDING 100 UNIQUE WEAPONS");
 	}
+	if n >= 300
+	{
+		scrUnlockGameMode(53, "FOR FINDING 300 UNIQUE WEAPONS");	
+	}
 	
 	//To those who missed it
 	if scrCheckOneGold()//do all characters have at least one golden weapon

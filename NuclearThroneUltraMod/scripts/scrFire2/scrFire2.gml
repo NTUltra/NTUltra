@@ -3010,7 +3010,7 @@ function scrFire2(hasTailNow) {
 	case 298:
 		with UberCont
 			scrSave();
-		steam_shutdown();
+		steam_api_shutdown();
 		game_end();
 	break;
 	//ULTRA WAVE GUN

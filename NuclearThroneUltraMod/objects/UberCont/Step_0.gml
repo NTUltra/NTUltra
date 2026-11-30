@@ -1,5 +1,5 @@
 recursionCheck = 0;
-steam_update();
+steam_api_run_callbacks();
 if !instance_exists(KeyCont) || alarm[7] > 0 || instance_exists(ShopWheel) || alarm[8] > 0 || instance_exists(SendWeekly)
 	exit;
 if confirmState > 0 && (mouse_check_button_pressed(mb_right) || KeyCont.key_spec[0] == 1|| gamepad_button_check(0,gp_face2))
@@ -262,7 +262,7 @@ if (KeyCont.key_paus[0] = 1) ||
 				UberCont.opt_gamemode = [opt_default_gm];	
 			}
 			scrSave();
-			steam_shutdown();
+			steam_api_shutdown();
 			game_end()
 		}
 		else
@@ -327,7 +327,7 @@ else
 			{
 				if confirmState == 3 && (mouse_check_button_pressed(mb_left) || KeyCont.key_fire[0] == 1 || gamepad_button_check(0,gp_face1))
 				{
-					steam_shutdown();
+					steam_api_shutdown();
 					game_end()
 					confirmState = 0;
 				}

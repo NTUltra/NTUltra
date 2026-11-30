@@ -35,6 +35,10 @@ else
 	}
 }
 scrBossKill();
+if GetPlayerLoops() > 0 || scrIsHardMode()
+{
+	scrUnlockGameMode(52,"FOR KILLING#A LOOP EXCLUSIVE BOSS");	
+}
 if (!instance_exists(SurvivalWave) && instance_number(IDPDTank) == 1)
 {
 	with MusCont

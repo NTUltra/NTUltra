@@ -1,5 +1,10 @@
 raddrop = 16
 maxhealth = 65//45
+if scrIsGamemode(52)
+{
+	raddrop = 14;
+	maxhealth = 45;
+}
 mySize = 2
 
 

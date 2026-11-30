@@ -20,8 +20,8 @@
     "path":"folders/Objects/Projectiles.yy",
   },
   "parentObjectId":{
-    "name":"Bullet6",
-    "path":"objects/Bullet6/Bullet6.yy",
+    "name":"Bullet2",
+    "path":"objects/Bullet2/Bullet2.yy",
   },
   "persistent":false,
   "physicsAngularDamping":0.1,

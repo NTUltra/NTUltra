@@ -13,7 +13,7 @@ spr_dead = sprInvertedGoldNecromancerDead
 
 snd_hurt = sndGoldNecromancerHit
 
-actTime -= 8;
+actTime = max(1,actTime - 8);
 
 maxSpeed = 5;
 acc = 1.4;

@@ -242,12 +242,18 @@ function scrNextLevel(skipping = false) {
 			// To caves
 			if (curse || bcurse || ccurse)
 			{
-				area = 115;
+				if scrIsGamemode(52)
+					area = 112;
+				else
+					area = 115;
 				subarea = 0;
 			}
 			else
 			{
-				area = 4;
+				if scrIsGamemode(52)
+					area = 6;
+				else
+					area = 4;
 				subarea = 0;
 			}
 		}
@@ -262,7 +268,10 @@ function scrNextLevel(skipping = false) {
 		//Ultra scrapyard
 		else if area == 136 && subarea > 2
 		{
-			area = 4;
+			if scrIsGamemode(52)
+				area = 6;
+			else
+				area = 4;
 			subarea = 0;
 			lastarea = area;
 			lastsubarea = subarea;
@@ -271,7 +280,10 @@ function scrNextLevel(skipping = false) {
 		else if area == 142 && subarea > 1
 		{
 			//to Labs
-			area = 6;
+			if scrIsGamemode(52)
+				area = 4;
+			else
+				area = 6;
 			subarea = 0;
 		}
 		//Radiation sludge
@@ -334,12 +346,18 @@ function scrNextLevel(skipping = false) {
 		else if area == 3 && subarea > 2
 		{
 			//Swap labs and caves
-			area = 6
+			if scrIsGamemode(52)
+				area = 4;
+			else
+				area = 6
 			subarea = 1;
 		}
 		else if area == 4 && subarea > 1
 		{
-			area = 9
+			if scrIsGamemode(52)
+				area = 5;
+			else
+				area = 9
 			subarea = 1;
 		}
 		else if area == 5 && subarea > 2
@@ -347,17 +365,26 @@ function scrNextLevel(skipping = false) {
 			//Frozen cityy to caves
 			if (curse || bcurse || ccurse)
 			{
-				area = 115;
+				if scrIsGamemode(52)
+					area = 112;
+				else
+					area = 115;
 			}
 			else
 			{
-				area = 4;
+				if scrIsGamemode(52)
+					area = 6;
+				else
+					area = 4;
 			}
 			subarea = 1;
 		}
 		else if area == 6 && subarea > 1
 		{
-			area = 5;
+			if scrIsGamemode(52)
+				area = 7;
+			else
+				area = 5;
 			subarea = 1;
 		}
 		else if area == 8 && subarea > 2
@@ -366,11 +393,17 @@ function scrNextLevel(skipping = false) {
 			subarea = 1;
 			if (curse || bcurse || ccurse)
 			{
-				area = 115;
+				if scrIsGamemode(52)
+					area = 112;
+				else
+					area = 115;
 			}
 			else
 			{
-				area = 4;
+				if scrIsGamemode(52)
+					area = 6;
+				else
+					area = 4;
 			}
 		}
 		else if area == 10 && subarea > 2//Savanna to Jungle

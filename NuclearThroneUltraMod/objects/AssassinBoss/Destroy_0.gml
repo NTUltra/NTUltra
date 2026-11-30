@@ -6,6 +6,10 @@ scrDrop(100,0)
 if UberCont.area == 3 || UberCont.area == 106 || UberCont.area == 142 || instance_exists(PitNavigation)
 	scrDefeatedRequiredBoss(secretChallengeBosses.bigAssassin);
 scrBossKill();
+if GetPlayerLoops() > 0 || scrIsHardMode()
+{
+	scrUnlockGameMode(52,"FOR KILLING#A LOOP EXCLUSIVE BOSS");	
+}
 event_inherited()
 
 with MovingCorpse

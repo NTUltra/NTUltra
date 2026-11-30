@@ -8,6 +8,11 @@ raddrop = 40
 if instance_exists(SurvivalWave)
 	raddrop = 30;
 maxhealth = 190//65
+if scrIsGamemode(52)
+{
+	raddrop = 28;
+	maxhealth = 160;
+}
 EnemyHealthAdjustments();
 spr_idle = sprGoldCrystalIdle
 spr_walk = sprGoldCrystalIdle

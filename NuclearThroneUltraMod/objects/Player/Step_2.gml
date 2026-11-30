@@ -394,7 +394,7 @@ if (instance_exists(WepPickup) || instance_exists(ThrowWep)) && !instance_exists
 				}
 				if wep == 298//golden oops gun
 				{
-					steam_shutdown();
+					steam_api_shutdown();
 					game_end();
 				}
 

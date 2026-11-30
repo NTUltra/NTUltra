@@ -1,90 +1,37 @@
-///scrIgniteToxic();
-// /@description
-///@param
 function scrIgniteToxic(){
-	if instance_exists(Player) && Player.race == 23
+	static srcObj     = [Flame, Explosion, TrapFire, Bullet6, HotNail, Bullet1Flame];
+	static spawnObj   = [Flame, TrapFire,  TrapFire, Flame, Flame, Flame];
+	static useSrcTeam = [true,  false,     true,     true];
+	static count      = array_length(srcObj);
+
+	for (var i = 0; i < count; i++)
 	{
-		var t = Player.team;
-		var vlam = instance_place(x,y,Flame)
-		if vlam != noone
+		var o = srcObj[i];
+
+		// Cheap early-out: skip the collision check if none of that object exist
+		if (!instance_exists(o)) continue;
+
+		var src = instance_place(x, y, o);
+		if (src == noone) 
 		{
-			instance_destroy();
-			with instance_create(x,y,Flame) {
-				team = t;
-				direction = other.direction;
-				speed = other.speed+1;
-			}
-			return true;
+			continue;
 		}
-		else
+
+		// Only work out the team once we know we're actually igniting
+		var t = (instance_exists(Player) && Player.race == 23)
+			? Player.team
+			: (useSrcTeam[i] ? src.team : team);
+		var dir = direction;
+		var spd = speed + 1;
+
+		instance_destroy();
+		with (instance_create(x, y, spawnObj[i]))
 		{
-			var explo = instance_place(x,y,Explosion)
-			if explo != noone
-			{
-				instance_destroy();
-				with instance_create(x,y,TrapFire) {
-					team = t;
-					direction = other.direction;
-					speed = other.speed+1;
-				}
-				return true;
-			}
-			else
-			{
-				var vlam = instance_place(x,y,TrapFire)
-				if vlam != noone
-				{
-					instance_destroy();
-					with instance_create(x,y,TrapFire) {
-						team = t;
-						direction = other.direction;
-						speed = other.speed+1;
-					}
-					return true;
-				}
-			}
+			team = t;
+			direction = dir;
+			speed = spd;
 		}
+		return true;
 	}
-	else
-	{
-		var vlam = instance_place(x,y,Flame)
-		if vlam != noone
-		{
-			instance_destroy();
-			with instance_create(x,y,Flame) {
-				team = vlam.team;
-				direction = other.direction;
-				speed = other.speed+1;
-			}
-			return true;
-		}
-		else
-		{
-			var explo = instance_place(x,y,Explosion)
-			if explo != noone
-			{
-				instance_destroy();
-				with instance_create(x,y,TrapFire) {
-					team = other.team;
-					direction = other.direction;
-					speed = other.speed+1;
-				}
-				return true;
-			}
-			else
-			{
-				var vlam = instance_place(x,y,TrapFire)
-				if vlam != noone
-				{
-					instance_destroy();
-					with instance_create(x,y,TrapFire) {
-						team = vlam.team;
-						direction = other.direction;
-						speed = other.speed+1;
-					}
-					return true;
-				}
-			}
-		}
-	}
+	return false;
 }

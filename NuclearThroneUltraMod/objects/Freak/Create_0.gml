@@ -1,5 +1,9 @@
 raddrop = 1
 maxhealth = 6//7
+if scrIsGamemode(52)
+{
+	maxhealth = 7;
+}
 mySize = 1
 droprate = 4;
 if instance_exists(Player) && Player.skill_got[4]
@@ -25,10 +29,16 @@ walk = 0
 loops = GetPlayerLoops();
 acc = 0.55;
 maxSpeed = 3.8;
+
 if loops > 0
 {
 	maxSpeed = 4.4;
 	acc = 0.65;
+}
+if scrIsGamemode(52)
+{
+	maxSpeed += 0.2;
+	acc += 0.1;
 }
 fuseAmount = 0;
 shadowY = 0;

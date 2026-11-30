@@ -2,7 +2,11 @@ dir = random(360)
 scrDrop(100,20);
 scrDrop(100,0);
 scrEnemyDeathEvent();
-Sleep(50)
+Sleep(50);
+if GetPlayerLoops() > 0 || scrIsHardMode()
+{
+	scrUnlockGameMode(52,"FOR KILLING#A LOOP EXCLUSIVE BOSS");	
+}
 /// @description Spectacular
 if !instance_exists(SurvivalWave) && !instance_exists(WantBoss) && instance_number(object_index) == 1
 with MusCont {

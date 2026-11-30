@@ -1,5 +1,9 @@
 raddrop = 14
 maxhealth = 80
+if scrIsGamemode(52)
+{
+	maxhealth = 100;
+}
 mySize = 2
 event_inherited()
 meleedamage = 5

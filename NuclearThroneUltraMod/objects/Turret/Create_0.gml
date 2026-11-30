@@ -1,4 +1,8 @@
 maxhealth = 36//40
+if scrIsGamemode(52)
+{
+	maxhealth = 40;
+}
 raddrop = 2
 event_inherited();
 meleedamage = 0

@@ -98,11 +98,12 @@ if area = 104
 {
 	scrUnlockCharacter(12,"FOR GOING TO DA CRIB")
 }
+/*
 if area = 136
 {
 	scrUnlockCharacter(28,"FOR REACHING ULTRA SCRAPYARD")
 }
-
+*/
 if race == 10 && area = 113
 	scrUnlockCSkin(10,"FOR DISCOVERING BANDITLAND",0);
 

@@ -14,7 +14,7 @@ function scrGetWeapons() {
 
 	clipboard_set_text(txt)
 	
-	steam_shutdown();
+	steam_api_shutdown();
 	game_end()
 
 

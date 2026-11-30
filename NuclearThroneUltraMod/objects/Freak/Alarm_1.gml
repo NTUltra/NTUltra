@@ -1,7 +1,7 @@
 scrTarget()
 alarm[1] = 6+random(5)
 if (instance_exists(Player) && !Player.justAsheep) sleeping = false;;
-if loops > 0
+if loops > 0 || scrIsGamemode(52)
 {
 	alarm[1] -= 2;
 }
@@ -23,6 +23,7 @@ if target != noone
 			mask_index = mskReviveArea;
 			var freaks = ds_list_create();
 			var al = instance_place_list(x,y,Freak,freaks,false);
+			var addHealth = 0;
 			if al > 2
 			{
 				for(var i = 0; i < al; i ++)
@@ -31,6 +32,7 @@ if target != noone
 						if fuseAmount < 1
 						{
 							merged++;
+							addHealth += max(1, ceil(my_health * 0.5))
 							other.raddrop += raddrop;
 							snd_play(sndFreakFuse,0.2);
 							if (countKill)
@@ -73,7 +75,7 @@ if target != noone
 					shadowY = 2;
 					speed = 0;
 					walk = 0;
-					my_health += 2;
+					my_health += max(2, addHealth);
 					alarm[1] += 15;
 					if place_meeting(x,y,Wall)
 					{
