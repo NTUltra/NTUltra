@@ -4,6 +4,19 @@ if instance_exists(Player) && instance_exists(creator)
 	x = creator.x;
 	y = creator.y;
 	var d = point_direction(x,y,UberCont.mouse__x,UberCont.mouse__y);
+	if instance_exists(CloneShooter)
+	{
+		var foundIt = false;
+		with CloneShooter
+		{
+			if id == other.creator
+				foundIt = true;
+		}
+		if foundIt
+		{
+			d = point_direction(Player.x,Player.y,UberCont.mouse__x,UberCont.mouse__y);
+		}
+	}
 	var maxcharged = false;
 	if rate >= originalMaxCharge-1
 		repeat(2)

@@ -4,6 +4,19 @@ if instance_exists(Player)
 
 	snd_play(sndUltraCrossbow)
 	var d = point_direction(x,y,UberCont.mouse__x,UberCont.mouse__y);
+	if instance_exists(CloneShooter)
+	{
+		var foundIt = false;
+		with CloneShooter
+		{
+			if id == other.creator
+				foundIt = true;
+		}
+		if foundIt
+		{
+			d = point_direction(Player.x,Player.y,UberCont.mouse__x,UberCont.mouse__y);
+		}
+	}
 	var maxcharged = false;
 	if rate >= maxcharge-1
 		repeat(2)

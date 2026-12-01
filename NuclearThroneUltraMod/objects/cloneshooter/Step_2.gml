@@ -3,8 +3,8 @@ speed = 0;
 if instance_exists(Player)
 {
 	if hitscanMode {
-		if (alarm[0] > 2)
-		{
+		//if (alarm[0] > 2)
+		//{
 			if !instance_exists(Marker)
 			{
 				with UberCont {
@@ -63,11 +63,20 @@ if instance_exists(Player)
 				if 	team == Player.team
 					playerIsBursting = true;
 			}
-			if !playerIsBursting {
-				alarm[0] = 2;
+			if playerIsBursting {
+				if alarm[0] <= 2
+				{
+					alarm[2] = 0;
+					visible = false;
+				}
+				alarm[0] = max(alarm[0], 2);
+			}
+			else
+			{
+				alarm[0] = min(alarm[0], 2);	
 			}
 			scrForcePosition60fps();
-		}
+		//}
 	}
 	else
 	{

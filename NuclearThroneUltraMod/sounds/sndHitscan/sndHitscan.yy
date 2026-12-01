@@ -10,7 +10,7 @@
   "compression":0,
   "compressionQuality":6,
   "conversionMode":0,
-  "duration":0.301134,
+  "duration":0.2982313,
   "exportDir":"",
   "name":"sndHitscan",
   "parent":{
