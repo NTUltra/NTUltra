@@ -8,7 +8,7 @@ if instance_exists(creator)
 	{
 		snd_play(sndSwapBow,0,true,false,3,false,false,0.6,false,id,1+(rate/maxcharge));
 		if canShake
-			BackCont.shake+=2+rate;
+			BackCont.shake+=1.5 + (rate * 0.75);
 		rate++;
 		with instance_create(x+random(48)-24,y+random(48)-24,WeaponCharge)
 		{

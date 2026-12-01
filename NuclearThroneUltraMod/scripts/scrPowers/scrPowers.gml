@@ -1931,14 +1931,18 @@ function scrPowers(raceOverwrite = -1) {
 					scrEmptyRad();
 					other.wkick = -2
 				}
-				if ammo[wep_type[wep]] >= wep_cost[wep] and rad>=wep_rad[wep]
+				if ((canPuffyCheek <= 0 || KeyCont.key_spec[p] == 1))
 				{
+				if ammo[wep_type[wep]] >= wep_cost[wep] and rad>=wep_rad[wep] && (autoFire <= 0 && (KeyCont.key_spec[p] == 1 || !scrIsChargeWeapon(wep)))
+				{
+					with CloneShooter
+						instance_destroy();
 					reload = min(reload + wep_load[wep],wep_load[wep]);
 					can_shoot = 0
 					var dir = point_direction(Player.x,Player.y,UberCont.mouse__x,UberCont.mouse__y)+180;
 					var xx = UberCont.mouse__x + lengthdir_x(4,dir);
 					var yy = UberCont.mouse__y + lengthdir_y(4,dir);
-					with instance_create(xx,yy,CloneShooter)
+					with instance_create(xx,yy,PandaShooter)
 					{
 						wepflip = other.wepflip;
 						wepright = other.wepright;
@@ -1957,6 +1961,7 @@ function scrPowers(raceOverwrite = -1) {
 						rad -= wep_rad[wep]
 						rad = max(rad,0);
 					}
+				}
 				}
 			}
 		} 

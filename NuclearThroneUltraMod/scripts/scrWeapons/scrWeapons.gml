@@ -10686,6 +10686,10 @@ function scrWeapons() {
 	wep_swap[950] = sndSwapBow
 	wep_rad[950] = 2;
 	
+	if scrIsGamemode(53)
+	{
+		scrFilterWeaponsToOnlyVanilla();
+	}
 	//Swiss army bowwa
 	//Charge boomerang;,\,l
 	

@@ -1438,8 +1438,6 @@ if (!instance_exists(LevCont))
 			can_shoot = 1
 			if ultra_got[21] && altUltra
 				canInfiniteFire = 1;
-			with CloneShooter
-				instance_destroy();
 		
 			if ammo[wep_type[wep]] < representingCost and (wep_type[wep] != 0)
 				scrEmpty()
@@ -2276,8 +2274,6 @@ if reload > 0 && !canInfiniteFire
 else
 {
 	can_shoot = 1
-	with CloneShooter
-		instance_destroy();
 }
 
 //cap reloads

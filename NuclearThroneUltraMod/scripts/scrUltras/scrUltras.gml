@@ -445,7 +445,8 @@ function scrUltras(altOverride = false, resetUltraGot = true) {
 		if altOverride || (instance_exists(Player) &&  Player.race == 14 && (Player.altUltra))
 		{
 			ultra_name[55] = "INCONSISTENT INCOMPATABILITY"
-		    ultra_text[55] = "YOUR <w>HITBOX<w> IS EVEN SMALLER##ALL WEAPONS ARE <w>FULLY AUTOMATIC<w>#YOU NO LONGER THROW WEAPONS#INSTEAD YOUR ACTIVE FIRES YOUR WEAPON#FROM THE ORIGIN OF YOUR <w>CROSSHAIR<w>";
+		    ultra_text[55] = "YOUR <w>HITBOX<w> IS EVEN SMALLER##ALL WEAPONS ARE <w>FULLY AUTOMATIC<w>#YOU NO LONGER THROW WEAPONS#INSTEAD YOUR ACTIVE FIRES YOUR WEAPON#FROM THE ORIGIN OF YOUR <w>CROSSHAIR<w>##"+
+			"IF YOU HAVE <p>THRONEBUTT<p> REROLL IT";
 		    ultra_tips[55] = "how does it do that"
 		}
 		

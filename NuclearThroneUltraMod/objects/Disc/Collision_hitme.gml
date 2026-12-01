@@ -10,12 +10,16 @@ if other.team != team
 			{
 				DealDamage(other.dmg + 2);
 			}
+			else
+			{
+				Sleep(10)
+			}
 			sprite_index = spr_hurt
 			image_index = 0
 			motion_add(other.direction,4)
 			BackCont.shake += 3
 
-			if team==2//player
+			if team == 2//player
 			{
 				if my_health<=0//dead
 				{
@@ -26,6 +30,5 @@ if other.team != team
 			}
 		}
 	}
-	Sleep(10)
 }
 

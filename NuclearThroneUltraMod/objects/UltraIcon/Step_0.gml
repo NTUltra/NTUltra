@@ -248,6 +248,11 @@ if (selected && visible &&
 			scrUnlockGameMode(22,"FOR TAKING A#SECRET ULTRA MUTATION");
 			altUltra = true;
 			scrUltras(true, false);
+			if skill_got[5]
+			{
+				skillpoints += 1;
+				skill_got[5] = false;
+			}
 		}
 	}
 	else if skill == 59
