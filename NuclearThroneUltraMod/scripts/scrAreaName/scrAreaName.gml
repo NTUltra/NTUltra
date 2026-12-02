@@ -176,7 +176,7 @@ function scrAreaName(area,subarea,loops){
 			case 142://Pipe World
 				txt = "3D_" + string(subarea);
 			break;
-			case 143://Pipe World
+			case 143://Inverted Pipe World
 				txt = "3D_" + string(subarea);
 				upsideDown = true;
 			break;

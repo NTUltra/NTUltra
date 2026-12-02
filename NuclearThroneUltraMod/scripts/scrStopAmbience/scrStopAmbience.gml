@@ -4,9 +4,12 @@ function scrStopAmbience(){
 	{
 	    audio_stop_sound(amb);
 	}
-
+	currentAmb = "";
+	prevAmb = "";
+	/*
 	if audio_exists(ambStream)
 	{
 	    audio_destroy_stream(ambStream);
 	}
+	*/
 }

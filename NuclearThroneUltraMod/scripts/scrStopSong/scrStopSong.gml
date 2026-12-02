@@ -4,9 +4,12 @@ function scrStopSong(){
 	{
 	    audio_stop_sound(song);
 	}
-
+	currentSong = "";
+	prevSong = "";
+	/*
 	if audio_exists(songStream)
 	{
 	    audio_destroy_stream(songStream);
 	}
+	/*/
 }

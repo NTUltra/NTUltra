@@ -15,12 +15,24 @@ function scrPlayAmbience(){
         else
 		{
 			if !audio_is_playing(amb)
+			{
+				currentAmb = str;
 				snd_loop(amb);
+			}
 			exit;
 		}
         fName = string_replace(fName,"ref sound ","");
-		if !audio_exists(ambStream)
+		//if !audio_exists(ambStream)
+		//	ambStream = audio_create_stream(fName);
+		if (is_undefined(ds_map_find_value(activeStreams, fName)))
+		{
 			ambStream = audio_create_stream(fName);
+			ds_map_add(activeStreams, fName, ambStream);
+		}
+		else
+		{
+			ambStream = ds_map_find_value(activeStreams, fName);
+		}
 		if !audio_is_playing(amb) && fName != currentAmb
 		{
 			currentAmb = fName;

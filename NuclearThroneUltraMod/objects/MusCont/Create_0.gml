@@ -13,6 +13,7 @@ song = -1;
 songStream = -1;
 amb = -1;
 ambStream = -1;
+activeStreams = ds_map_create();
 if !UberCont.playFullyCompleted
 	snd_play(song)
 scrPlayAmbience()

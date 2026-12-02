@@ -1,8 +1,10 @@
 if !UberCont.playFullyCompleted
 {
 	audio_stop_all()
-
+	currentAmb = "";
+	prevAmb = "";
 	song = musThemeB;
+	amb = amb0;
 	scrPlaySong()
 	scrPlayAmbience()
 

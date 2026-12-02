@@ -83,13 +83,13 @@ if scrIsGamemode(8) && area != 0
 
         amb = amb1;
     }
-    else if area = 2 {
+    else if area = 2 || area == 142 {
 
         song = mus2;
 
         amb = amb2;
     }
-    else if area = 110 {
+    else if area = 110 || area == 143 {
 
         song = musUltraInvertedSewers;
 
@@ -363,6 +363,10 @@ if scrIsGamemode(8) && area != 0
 						shouldPlayNewSong = false;
 					}
 				}
+				else if str == currentSong
+				{
+					shouldPlayNewSong = false;	
+				}
 			}
 		}
 		if shouldPlayNewSong
@@ -371,7 +375,11 @@ if scrIsGamemode(8) && area != 0
 		    scrPlaySong();
 		    scrPlayAmbience();
 		}
-		
+		else
+		{
+			song = prevSong;
+			amb = prevAmb;
+		}
 	}
 	if !audio_is_playing(song)
 	{

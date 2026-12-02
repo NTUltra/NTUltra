@@ -6,7 +6,7 @@ function scrFlexibleElbowReload(wp){
 	{
 		var loader = wep_load[wp];
 		var slapped = noone;
-		var theChance = 60;
+		var theChance = 65;//Higher is lower chance
 		while (loader > 0)
 		{
 			if (random(theChance) * luck < loader)
