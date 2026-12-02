@@ -20,6 +20,7 @@ function scrPlaySong(){
 			{
 				currentSong = str;
 				song = snd_loop(song);
+				audio_sound_gain(song, max(0, UberCont.opt_musvol), 0);
 			}
 			exit;
 		}

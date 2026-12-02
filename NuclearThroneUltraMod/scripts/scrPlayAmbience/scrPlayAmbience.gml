@@ -18,6 +18,7 @@ function scrPlayAmbience(){
 			{
 				currentAmb = str;
 				snd_loop(amb);
+				audio_sound_gain(amb, max(0, UberCont.opt_ambvol), 0);
 			}
 			exit;
 		}
