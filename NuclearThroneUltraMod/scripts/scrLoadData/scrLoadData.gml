@@ -44,6 +44,7 @@ function scrLoadData() {
 	protowepmod22 = ini_read_real("DATA","protowepmod22",0);
 	protowepmod32 = ini_read_real("DATA","protowepmod32",0);
 	protowepmod42 = ini_read_real("DATA","protowepmod42",0);
+	shownNotification = ini_read_string("DATA","shownNotification","");
 
 	seedModeSeed = ini_read_real("DATA","savedseed",-1);
 	seedModeSeedText = ini_read_string("DATA","savedseedtext","");

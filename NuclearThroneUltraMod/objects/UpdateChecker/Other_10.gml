@@ -1,7 +1,7 @@
 /// @description Checky updateru
 //BETATEMP
 canShow = true;
-if notUpdated == "*"
+if notUpdated == "*" || notification != ""
 {
-	alarm[1] = 30;	
+	alarm[1] = 25;	
 }

@@ -287,3 +287,4 @@ humphryStopTracker = 0;
 noThingHpConsumedTracker = 0;
 
 thiefAmmoStolenTracker = 0;
+didRuns = -1;

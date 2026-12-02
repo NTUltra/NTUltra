@@ -1,5 +1,5 @@
 selected = 0
-
+UberCont.didRuns += 1;
 //Data types
 enum NETDATA {
 	CLIENT_ID,
@@ -29,6 +29,7 @@ serverPort = UberCont.serverPort;
 latestVersion = UberCont.updateVersion;
 debug(latestVersion);
 notUpdated = "";
+notification = "";
 myClientId = -1;
 var res = network_connect_async(serverSocket,string(serverIp),real(serverPort));
 if (res < 0) {

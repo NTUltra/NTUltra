@@ -1,7 +1,7 @@
 /// @description Init
 game_set_speed(10, gamespeed_fps);
-updateVersion = "32.15";
-betaVersion = "32.15";
+updateVersion = "32.16";
+betaVersion = updateVersion;
 serverPort = 1414;
 hostSocket = network_create_server(network_socket_tcp,real(serverPort),64);
 totalDailies = 0;
@@ -30,6 +30,7 @@ weekGamemode = -1;
 weeklyOption = [];
 biDailyGamemode = -1;
 biDailylyOption = [];
+notification = "00001TEST NOTIFICATION";
 //totalHitsCounter = [];
 //hitsCounter = 0;
 event_perform(ev_alarm,0);

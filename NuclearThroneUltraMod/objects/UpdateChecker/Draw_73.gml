@@ -45,6 +45,8 @@ if newUpdateLerpTime > 0
 {
 	var h = 24;
 	var txt = "THERE IS A NEW UPDATE\nPLEASE DOWNLOAD THE UPDATE\nON ITCH.IO (CLICK * TO GO THERE)";
+	if notification != ""
+		txt = string_hash_to_newline(notification);
 	var w = string_width(txt);
 	if !surface_exists(updateSurface)
 	{

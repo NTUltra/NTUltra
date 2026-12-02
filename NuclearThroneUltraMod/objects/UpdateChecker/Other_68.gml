@@ -15,8 +15,22 @@ if (type == network_type_data) {
 			UberCont.totalDailies = buffer_read(buffer, buffer_u16);
 			UberCont.totalWeeklies = buffer_read(buffer, buffer_u16);
 			latestVersion = buffer_read(buffer, buffer_string);//BETA VERSION
+			notification = buffer_read(buffer, buffer_string); //NOTIFICATION
+			debug("NOTIFICATION");
+			debug(notification);
+			debug(string_copy(notification,0,5));
+			debug(UberCont.shownNotification);
+			if notification != "" && UberCont.didRuns == 2
+			{
+				if canShow //BETATEMP
+					alarm[1] = 15;
+			}
+			else 
+			{
+				notification = "";	
+			}
 			UberCont.weeklyWeek = UberCont.totalWeeklies;
-			if !scrIsLatestVersion(latestVersion, true)
+			if UberCont.didRuns == 0 && !scrIsLatestVersion(latestVersion, true)
 			{
 				notUpdated = "*"
 				if canShow //BETATEMP
