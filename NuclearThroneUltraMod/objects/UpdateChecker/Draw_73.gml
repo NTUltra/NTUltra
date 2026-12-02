@@ -48,6 +48,7 @@ if newUpdateLerpTime > 0
 	if notification != ""
 		txt = string_hash_to_newline(notification);
 	var w = string_width(txt);
+	h = max(string_height(txt), 24);
 	if !surface_exists(updateSurface)
 	{
 		updateSurface = surface_create(w+2,h+2);
