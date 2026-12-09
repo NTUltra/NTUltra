@@ -2,11 +2,17 @@
 // /@description
 ///@param
 function scrChooseGamemodes(){
-	var gamemode = [irandom_range(1,60),0,0];//41
+	var gamemode = [irandom_range(1,61),irandom_range(1,53),0];//41
 	//Manual gamemode injection here
 	var option = [];
 	if gamemode == 26//Daily race
 		gamemode = 1;
+	
+	if gamemode[1] == 19
+	{
+		option[0] = irandom_range(1,100);//Disc amount
+		option[1] = irandom_range(1,5);//Disc damage	
+	}
 	
 	switch (gamemode[0])
 	{
@@ -19,7 +25,7 @@ function scrChooseGamemodes(){
 		case 4://WAll is lava
 			gamemode = [6, 40, 0]//CLAUSTROPHOBIA +1 VS 1
 		break;
-		case 7://ATOM TELEPORT ONLY + One eapon only + random areas
+		case 7://ATOM TELEPORT ONLY + One weapon only + random areas
 			gamemode = [7, 1, 10];
 			option[0] = scrRollWeapons();
 		break;
@@ -156,6 +162,9 @@ function scrChooseGamemodes(){
 		case 60:
 			gamemode = [46,9,6]//Any start + casual + claus
 			option[0] = scrRollSpecificWeapon();
+		break;
+		case 61://Double active
+			option[0] = irandom_range(1,29)//All mutants
 		break;
 	}
 	return [gamemode, option];

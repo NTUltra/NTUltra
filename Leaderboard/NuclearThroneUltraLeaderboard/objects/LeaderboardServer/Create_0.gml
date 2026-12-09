@@ -30,7 +30,7 @@ weekGamemode = -1;
 weeklyOption = [];
 biDailyGamemode = -1;
 biDailylyOption = [];
-notification = "00001TEST NOTIFICATION";
+notification = "00001THANKS FOR PLAYING!#LOVE YOU <3";
 //totalHitsCounter = [];
 //hitsCounter = 0;
 event_perform(ev_alarm,0);
@@ -61,3 +61,5 @@ alarm[1] = 120;
 noFile = false;
 x += 64;//Show me hits
 log = "LOG:\n\n";
+
+scrGameModes();

@@ -1,9 +1,9 @@
 {
   "$GMScript":"v1",
-  "%Name":"scrChooseGamemodesWeekly",
+  "%Name":"scrGamemodes",
   "isCompatibility":false,
   "isDnD":false,
-  "name":"scrChooseGamemodesWeekly",
+  "name":"scrGamemodes",
   "parent":{
     "name":"Scripts",
     "path":"folders/Scripts.yy",

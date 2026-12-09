@@ -10,7 +10,7 @@
   "compression":3,
   "compressionQuality":6,
   "conversionMode":0,
-  "duration":93.74359,
+  "duration":93.74361,
   "exportDir":"",
   "name":"musUltra133",
   "parent":{

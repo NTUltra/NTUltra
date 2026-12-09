@@ -48,7 +48,7 @@ if day != yesterday
 		var year = min(date_get_year(date_current_datetime()), date_get_year(weekchecker));//In case week crosses the year
 		weekSeed = week*1415 + year;
 		random_set_seed(weekSeed);
-		var gamemodeReturn = scrChooseGamemodesWeekly();
+		var gamemodeReturn = scrChooseGamemodes();
 		weekGamemode = gamemodeReturn[0];
 		weeklyOption = gamemodeReturn[1];
 		show_debug_message(weekGamemode);

@@ -16,12 +16,10 @@ if (type == network_type_data) {
 			UberCont.totalWeeklies = buffer_read(buffer, buffer_u16);
 			latestVersion = buffer_read(buffer, buffer_string);//BETA VERSION
 			notification = buffer_read(buffer, buffer_string); //NOTIFICATION
-			debug("NOTIFICATION");
-			debug(notification);
-			debug(string_copy(notification,0,5));
-			debug(UberCont.shownNotification);
-			if notification != "" && UberCont.didRuns == 2
+			weeklyGm = buffer_read(buffer, buffer_string); //GM
+			if notification != "" && UberCont.didRuns == 2 && string_copy(notification,6,string_length(notification)) != ""
 			{
+				notification = string_copy(notification,6,string_length(notification));
 				if canShow //BETATEMP
 					alarm[1] = 15;
 			}

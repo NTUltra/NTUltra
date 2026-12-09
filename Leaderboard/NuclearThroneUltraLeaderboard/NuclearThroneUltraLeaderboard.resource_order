@@ -2,7 +2,7 @@
   "FolderOrderSettings":[],
   "ResourceOrderSettings":[
     {"name":"scrChooseGamemodes","order":8,"path":"scripts/scrChooseGamemodes/scrChooseGamemodes.yy",},
-    {"name":"scrChooseGamemodesWeekly","order":11,"path":"scripts/scrChooseGamemodesWeekly/scrChooseGamemodesWeekly.yy",},
+    {"name":"scrGamemodes","order":11,"path":"scripts/scrGamemodes/scrGamemodes.yy",},
     {"name":"scrGetDailyFile","order":3,"path":"scripts/scrGetDailyFile/scrGetDailyFile.yy",},
     {"name":"scrGetDailyGamemodeFile","order":9,"path":"scripts/scrGetDailyGamemodeFile/scrGetDailyGamemodeFile.yy",},
     {"name":"scrGetDailyNumber","order":2,"path":"scripts/scrGetDailyNumber/scrGetDailyNumber.yy",},

@@ -8,7 +8,7 @@ if (type == network_type_non_blocking_connect || type == network_type_connect)
 	//I am host and I detect a new guy
 	var socket = async_load[? "socket"];
 	show_debug_message("socket connected: "+string(socket));
-	var sendBuffer = buffer_create(10,buffer_grow,1);
+	var sendBuffer = buffer_create(32,buffer_grow,1);
 	buffer_write(sendBuffer,buffer_u8,NETDATA.CLIENT_ID);
 	buffer_write(sendBuffer,buffer_u16,socket);
 	buffer_write(sendBuffer,buffer_string,updateVersion);
@@ -18,6 +18,8 @@ if (type == network_type_non_blocking_connect || type == network_type_connect)
 	buffer_write(sendBuffer,buffer_u16,totalWeeklies);
 	buffer_write(sendBuffer,buffer_string,betaVersion);//BETA VERSION
 	buffer_write(sendBuffer,buffer_string,notification);//NOTIFICATION FOR SOMETHING NEW GAMES?
+	buffer_write(sendBuffer,buffer_string,weekGamemode);//WEEKLY GM
+	buffer_write(sendBuffer,buffer_string,dayGamemode);//DAY GM
 	network_send_packet(socket, sendBuffer, buffer_get_size(sendBuffer));
 	buffer_delete(sendBuffer);
 	//hitsCounter += 1;
