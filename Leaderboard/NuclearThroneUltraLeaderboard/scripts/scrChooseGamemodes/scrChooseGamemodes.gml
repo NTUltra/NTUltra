@@ -1,171 +1,173 @@
-///xxx();
-// /@description
-///@param
+///scrChooseGamemodes();
 function scrChooseGamemodes(){
-	var gamemode = [irandom_range(1,61),irandom_range(1,53),0];//41
-	//Manual gamemode injection here
+	// ---- Tunables ----
+	var chanceSecond = 1/3;  // chance to add a 2nd mode
+	var chanceThird  = 0.5;  // chance to add a 3rd mode (only if a 2nd was added), change to 0.75 if you meant that
+
+	scrGameModes();
+
+	var modes = [irandom_range(1,62), 0, 0];
 	var option = [];
-	if gamemode == 26//Daily race
-		gamemode = 1;
-	
-	if gamemode[1] == 19
-	{
-		option[0] = irandom_range(1,100);//Disc amount
-		option[1] = irandom_range(1,5);//Disc damage	
-	}
-	
-	switch (gamemode[0])
+
+	switch (modes[0])
 	{
 		case 1://One weapon only
 			option[0] = scrRollWeapons();
 		break;
 		case 3://NO HUD
-			gamemode = [3,15,18];//NO HUD + NO MUTATIONS + NO ELITE POPO
-		break
+			modes = [3,15,18];//NO HUD + NO MUTATIONS + NO ELITE POPO
+		break;
 		case 4://WAll is lava
-			gamemode = [6, 40, 0]//CLAUSTROPHOBIA +1 VS 1
+			modes = [6, 40, 0];//CLAUSTROPHOBIA + 1 VS 1
 		break;
 		case 7://ATOM TELEPORT ONLY + One weapon only + random areas
-			gamemode = [7, 1, 10];
+			modes = [7, 1, 10];
 			option[0] = scrRollWeapons();
 		break;
 		case 12://ZOMBIES
-			gamemode = [12, 39, 0];
+			modes = [12, 39, 0];
 		break;
-		case 13: //ROCKET GLOVE + spike traps + no mutations
-			gamemode = [13, 16, 15];
+		case 13://ROCKET GLOVE + spike traps + no mutations
+			modes = [13, 16, 15];
 		break;
-		case 14: //Fish's partner + disc room
-			gamemode = [14 , 19, 0]
+		case 14://Fish's partner + disc room
+			modes = [14, 19, 0];
 			option[0] = irandom_range(1,40);//Disc amount
 			option[1] = irandom_range(1,5);//Disc damage
 		break;
 		case 15://NO mutations
-			gamemode = [19,16,4]; //DISC ROOM, SPIKE TRAPS, WALL IS LAVA
-			option[0] = irandom_range(1,40);//Disc amount
-			option[1] = irandom_range(1,5);//Disc damage
+			modes = [19,16,4];//DISC ROOM, SPIKE TRAPS, WALL IS LAVA
+			option[0] = irandom_range(1,40);
+			option[1] = irandom_range(1,5);
 		break;
 		case 16://SPIKE TRAPS
-			gamemode = [34, 30, 43]//HARD MODE + Ultra mutation start + Multi-Crown
+			modes = [34, 30, 43];//HARD MODE + Ultra mutation start + Multi-Crown
 		break;
 		case 17://CHEATS
-			gamemode = [34,32,0];//Hard mode + one hit wonder
+			modes = [34,32,0];//Hard mode + one hit wonder
 		break;
-		case 18: //NO ELITE IDPD
-			gamemode = [25, 41, 30];//Survival arnea + Double enemy HP + Ultra mutation start
+		case 18://NO ELITE IDPD
+			modes = [25, 41, 30];//Survival arena + Double enemy HP + Ultra mutation start
 		break;
 		case 19://Disc room
 			option[0] = irandom_range(1,100);//Disc amount
 			option[1] = irandom_range(1,20);//Disc damage
 		break;
 		case 21://Loop start
-			gamemode = [21, 36, 43]//Loop Start + ultra mod start + multi crown
+			modes = [21, 36, 43];//Loop Start + ultra mod start + multi crown
 		break;
 		case 26://Daily race
-			gamemode = [22, 28, 0];//infinite levels + all mutations 
+			modes = [22, 28, 0];//infinite levels + all mutations
 		break;
 		case 27://Daily score
-			gamemode = [41, 40, 30];//1 vs 1 + double enemy HP + ultra mutation start
+			modes = [41, 40, 30];//double enemy HP + 1 vs 1 + ultra mutation start
 		break;
 		case 33://All Deflector
-			gamemode = [25, 23, 22];//Survival arena, Random Character, Infinite leveling
+			modes = [25, 23, 22];//Survival arena, Random Character, Infinite leveling
 		break;
 		case 35://God frog
-			gamemode = [34, 29, 39];//Hard mode Infinite levels, Gore galore
+			modes = [34, 29, 39];//Hard mode, Infinite ammo, Gore galore
 		break;
-			
 		case 37://Weekly
-			gamemode = [20, 34, 36];//Agoraphobia + Hard mode + ultra mod start
+			modes = [20, 34, 36];//Agoraphobia + Hard mode + ultra mod start
 		break;
 		case 38://Seeded
-			gamemode = [41, 29, 46] //Double enemy HP + Infinite ammo any start
+			modes = [41, 29, 46];//Double enemy HP + Infinite ammo + any start
 			option[0] = scrRollSpecificWeapon();
-		break
+		break;
 		case 39://Gore galore
-			gamemode = [5, 39, 16] //1HP equality + Gore galore + Spike traps
+			modes = [5, 39, 16];//1HP equality + Gore galore + Spike traps
 		break;
 		case 40://1vs1
-			gamemode = [6, 22, 43]//Claustophobia + Infinite levels + multi crown
+			modes = [6, 22, 43];//Claustrophobia + Infinite levels + multi crown
 		break;
 		case 41://Double enemy HP
-			gamemode = [6, 19, 9]//Claustophobia + Disc room + casual mode
-			option[0] = irandom_range(1,40);//Disc amount
-			option[1] = irandom_range(1,5);//Disc damage
+			modes = [6, 19, 9];//Claustrophobia + Disc room + casual mode
+			option[0] = irandom_range(1,40);
+			option[1] = irandom_range(1,5);
 		break;
 		case 42:
-			gamemode = [46,0,0]//any start
+			modes = [46,0,0];//any start
 			option[0] = scrRollSpecificWeapon();
 		break;
 		case 43:
-			gamemode = [46,44,0]//any start alt spawns
+			modes = [46,44,0];//any start + alt spawns
 			option[0] = scrRollSpecificWeapon();
 		break;
 		case 44:
-			gamemode = [46,45,0]//any start random spawns 
+			modes = [46,45,0];//any start + random spawns
 			option[0] = scrRollSpecificWeapon();
 		break;
 		case 45:
-			gamemode = [46,47,0]//any start double active
+			modes = [46,47,0];//any start + double active
 			option[0] = scrRollSpecificWeapon();
 		break;
 		case 46:
-			gamemode = [46,41,0]//Anys starting wep and double hp
+			modes = [46,41,0];//any start + double hp
 			option[0] = scrRollSpecificWeapon();
 		break;
 		case 47:
-			gamemode = [45,0,0]//random spawns
+			modes = [45,0,0];//random spawns
 		break;
 		case 48:
-			gamemode = [44,0,0]//alt spawns
+			modes = [44,0,0];//alt spawns
 		break;
 		case 49:
-			gamemode = [48,0,0]//marksman
+			modes = [48,0,0];//marksman
 		break;
 		case 50:
-			gamemode = [48,3,41]//marksman No HUD and Double enemy hp
+			modes = [48,3,41];//marksman + No HUD + Double enemy hp
 		break;
 		case 51:
-			gamemode = [46,43,0]//any start + multi crown
+			modes = [46,43,0];//any start + multi crown
 			option[0] = scrRollSpecificWeapon();
 		break;
 		case 52:
-			gamemode = [46,47,23]//any start + Double active + random mutant
+			modes = [46,47,23];//any start + Double active + random mutant
 			option[0] = scrRollSpecificWeapon();
 		break;
 		case 53:
-			gamemode = [46,36,34]//any start + ultra mod start + hard mode
+			modes = [46,36,34];//any start + ultra mod start + hard mode
 			option[0] = scrRollSpecificWeapon();
 		break;
 		case 54:
-			gamemode = [46,32,0]//any start + one hit
+			modes = [46,32,0];//any start + one hit
 			option[0] = scrRollSpecificWeapon();
 		break;
 		case 55:
-			gamemode = [46,25,0]//any start + survival arena
+			modes = [46,25,0];//any start + survival arena (see note: not a valid combo per nocombo lists)
 			option[0] = scrRollSpecificWeapon();
 		break;
 		case 56:
-			gamemode = [25,24,22]//survival arena + sharp stress + infinite leveling
+			modes = [25,24,22];//survival arena + sharp stress + infinite leveling
 		break;
 		case 57:
-			gamemode = [46,21,22]//any start + Loop start + infinite levels
+			modes = [46,21,22];//any start + Loop start + infinite levels
 			option[0] = scrRollSpecificWeapon();
 		break;
 		case 58:
-			gamemode = [46,34,45]//any start + hard mode + random spawns
+			modes = [46,34,45];//any start + hard mode + random spawns
 			option[0] = scrRollSpecificWeapon();
 		break;
 		case 59:
-			gamemode = [46,12,20]//any start + zombies + agoraphobia
+			modes = [46,12,20];//any start + zombies + agoraphobia
 			option[0] = scrRollSpecificWeapon();
 		break;
 		case 60:
-			gamemode = [46,9,6]//Any start + casual + claus
+			modes = [46,9,6];//Any start + casual + claus
 			option[0] = scrRollSpecificWeapon();
 		break;
 		case 61://Double active
-			option[0] = irandom_range(1,29)//All mutants
+			option[0] = irandom_range(1,29);//All mutants
+		break;
+		case 62://VANILLA WEAPONS AND SWAP CAVES
+			modes = [53,52,0];//Vanilla weps, caves swap
+		break;
+
+		default:
+			// No curated combo: keep the rolled mode and maybe add random extras
+			modes = scrRollExtraGamemodes(modes[0], chanceSecond, chanceThird);
 		break;
 	}
-	return [gamemode, option];
+	return [modes, option];
 }

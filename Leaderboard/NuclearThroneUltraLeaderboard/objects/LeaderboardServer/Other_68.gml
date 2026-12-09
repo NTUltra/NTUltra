@@ -54,7 +54,7 @@ if (type == network_type_data) {
 			buffer_write(sendBuffer,buffer_bool,canParticipate);
 			var dailyDay = scrGetDailyNumber();
 			buffer_write(sendBuffer,buffer_u8,dailyDay);
-			if dailyDay % 2 == 0
+			if dailyDay % dailyRaceModuloEveryOther != 0
 			{
 				show_debug_message("This is agm!");
 				//Daily gamemode
@@ -88,7 +88,7 @@ if (type == network_type_data) {
 					);
 				ini_close();
 			}
-			if (!isScoreRun && scrGetDailyNumber() % 2 == 0)//IS DAILY GAMEMODE
+			if (!isScoreRun && scrGetDailyNumber() % dailyRaceModuloEveryOther != 0)//IS DAILY GAMEMODE
 			{
 				//REGISTER A MOCK SCORE
 				ini_open(biDailyGamemodeSaveFileString);

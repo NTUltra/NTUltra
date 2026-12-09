@@ -17,6 +17,7 @@ if (type == network_type_data) {
 			latestVersion = buffer_read(buffer, buffer_string);//BETA VERSION
 			notification = buffer_read(buffer, buffer_string); //NOTIFICATION
 			weeklyGm = buffer_read(buffer, buffer_string); //GM
+			dailyGm = buffer_read(buffer, buffer_string); //GM
 			if notification != "" && UberCont.didRuns == 2 && string_copy(notification,6,string_length(notification)) != ""
 			{
 				notification = string_copy(notification,6,string_length(notification));
@@ -78,7 +79,7 @@ if (type == network_type_data) {
 			{
 				var dailyDay = buffer_read(buffer, buffer_u8);
 				canParticipateInGamemode = buffer_read(buffer, buffer_bool);
-				if dailyDay % 2 == 0 {
+				if dailyDay % UberCont.dailyRaceModuloEveryOther != 0 {
 					isRace = false;
 					if buffer_get_size(buffer) > 4
 					{

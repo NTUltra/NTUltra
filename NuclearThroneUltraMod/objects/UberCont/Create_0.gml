@@ -84,6 +84,7 @@ dailyDay = -1;
 totalDailies = -1;
 weeklyWeek = -1;
 totalWeeklies = -1;
+dailyRaceModuloEveryOther = 3;
 useSeed = false;
 seed = 0;
 seedText = "";

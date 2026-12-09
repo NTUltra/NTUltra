@@ -61,5 +61,63 @@ alarm[1] = 120;
 noFile = false;
 x += 64;//Show me hits
 log = "LOG:\n\n";
+dailyRaceModuloEveryOther = 3;
 
 scrGameModes();
+
+
+/// Returns [primary, secondary, tertiary] (0 = empty slot)
+function scrRollExtraGamemodes(primary, chanceSecond, chanceThird){
+	// Modes that may never be rolled: daily race(26), daily score(27), weekly(37),
+	// custom survival arena(42, needs a JSON file)
+	var banned = [26, 27, 37, 42];
+	var pool = [];
+	for (var i = 1; i <= 53; i++)
+		if (!array_contains(banned, i)) array_push(pool, i);
+
+	// Primary roll could be invalid (e.g. 62/63): reroll it from the pool
+	if (!array_contains(pool, primary))
+		primary = pool[irandom(array_length(pool) - 1)];
+
+	var result = [primary, 0, 0];
+
+	if (random(1) < chanceSecond)
+	{
+		var cand = scrGamemodeCandidates(pool, result);
+		if (array_length(cand) > 0)
+		{
+			result[1] = cand[irandom(array_length(cand) - 1)];
+
+			if (random(1) < chanceThird)
+			{
+				cand = scrGamemodeCandidates(pool, result);
+				if (array_length(cand) > 0)
+					result[2] = cand[irandom(array_length(cand) - 1)];
+			}
+		}
+	}
+	return result;
+}
+/// Modes from pool that are not already chosen and are compatible with every chosen mode
+function scrGamemodeCandidates(pool, current){
+	var cand = [];
+	for (var i = 0; i < array_length(pool); i++)
+	{
+		var m = pool[i];
+		var ok = true;
+		for (var j = 0; j < array_length(current); j++)
+		{
+			var c = current[j];
+			if (c == 0) continue;
+			if (c == m || !scrGamemodesCompatible(c, m)) { ok = false; break; }
+		}
+		if (ok) array_push(cand, m);
+	}
+	return cand;
+}
+
+/// True if neither mode lists the other in its nocombo array
+function scrGamemodesCompatible(a, b){
+	return !array_contains(gamemode_nocombo[a], b)
+	    && !array_contains(gamemode_nocombo[b], a);
+}
