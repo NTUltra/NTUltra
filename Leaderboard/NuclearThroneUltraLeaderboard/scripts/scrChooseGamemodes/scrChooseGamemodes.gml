@@ -157,7 +157,8 @@ function scrChooseGamemodes(){
 			modes = [46,9,6];//Any start + casual + claus
 			option[0] = scrRollSpecificWeapon();
 		break;
-		case 61://Double active
+		case 61://Double active rainbow and regal
+			modes = [47,51,49];
 			option[0] = irandom_range(1,29);//All mutants
 		break;
 		case 62://VANILLA WEAPONS AND SWAP CAVES
@@ -166,7 +167,7 @@ function scrChooseGamemodes(){
 
 		default:
 			// No curated combo: keep the rolled mode and maybe add random extras
-			modes = scrRollExtraGamemodes(modes[0], chanceSecond, chanceThird);
+			modes = scrRollExtraGamemodes(irandom_range(0,53), chanceSecond, chanceThird);
 		break;
 	}
 	return [modes, option];

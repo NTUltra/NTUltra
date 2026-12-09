@@ -48,6 +48,7 @@ function scrSaveData() {
 	ini_write_real("DATA","protowepmod22",protowepmod22);
 	ini_write_real("DATA","protowepmod32",protowepmod32);
 	ini_write_real("DATA","protowepmod42",protowepmod42);
+	ini_write_string("DATA","shownNotification",shownNotification);
 
 	ini_write_real("DATA","savedseed",seedModeSeed);
 	ini_write_string("DATA","savedseedtext",seedModeSeedText);

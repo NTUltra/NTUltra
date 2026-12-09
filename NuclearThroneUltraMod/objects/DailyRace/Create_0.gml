@@ -1,3 +1,4 @@
+event_inherited();
 selected = 0
 image_speed = 0;
 depth = -100;
@@ -16,9 +17,18 @@ if !isRace
 {
 	dailyName = "DAILY GAMEMODE";
 	if !dailyDone
-		sprite_index = sprDailyChallengeOnGM
+	{
+		sprite_index = sprDailyChallengeOnGM;
+		if UberCont.didRuns == 1
+		{
+			showText = UpdateChecker.dailyGM;	
+		}
+	}
 	else
 		sprite_index = sprDailyChallengeOffGM
+
+	subName = UpdateChecker.dailyGM;	
 }
+
 if scrIsGamemode(26)
 	image_index = 1;

@@ -11,27 +11,49 @@ if (type == network_type_data) {
 		//SEND TIME
 			myClientId = buffer_read(buffer, buffer_u16);
 			latestVersion = buffer_read(buffer, buffer_string);
-			debug(latestVersion);
 			UberCont.totalDailies = buffer_read(buffer, buffer_u16);
 			UberCont.totalWeeklies = buffer_read(buffer, buffer_u16);
 			latestVersion = buffer_read(buffer, buffer_string);//BETA VERSION
 			isRace = buffer_read(buffer, buffer_bool);
 			notification = buffer_read(buffer, buffer_string); //NOTIFICATION
-			debug(notification);
 			var foundWeekGm = buffer_read(buffer, buffer_string); //GM
 			debug(foundWeekGm);
 			weeklyGM = convertGamemodeDataToName(foundWeekGm);
-			debug("GM ", weeklyGM);
+			debug(weeklyGM);
+			with Weekly
+			{
+				subName = other.weeklyGM;	
+			}
 			if !isRace
 			{
 				var foundDayGm = buffer_read(buffer, buffer_string); //GM
-				debug(foundDayGm);
 				dailyGM = convertGamemodeDataToName(foundDayGm);
+				with DailyRace
+				{
+					subName = other.dailyGM;
+				}
+				if UberCont.didRuns == 1
+				{
+					with DailyRace
+					{
+						alarm[1] = 15;
+						showText = other.dailyGM;
+					}
+				}
 			}
-			debug(dailyGM);
+			else if UberCont.didRuns == 1
+			{
+				with Weekly
+				{
+					alarm[1] = 15;
+					showText = other.weeklyGM;
+				}
+			}
 
 			if notification != "" && UberCont.didRuns == 2 && string_copy(notification,6,string_length(notification)) != ""
+			&& UberCont.shownNotification != string_copy(notification,0,5)
 			{
+				UberCont.shownNotification = string_copy(notification,0,5);
 				notification = string_copy(notification,6,string_length(notification));
 				if canShow //BETATEMP
 					alarm[1] = 15;

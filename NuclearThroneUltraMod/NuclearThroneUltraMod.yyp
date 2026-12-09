@@ -2662,6 +2662,7 @@
     {"id":{"name":"WeaponMod","path":"objects/WeaponMod/WeaponMod.yy",},},
     {"id":{"name":"WeaponSpecificChest","path":"objects/WeaponSpecificChest/WeaponSpecificChest.yy",},},
     {"id":{"name":"Weekly","path":"objects/Weekly/Weekly.yy",},},
+    {"id":{"name":"WeeMenuButtonWithPopUp","path":"objects/WeeMenuButtonWithPopUp/WeeMenuButtonWithPopUp.yy",},},
     {"id":{"name":"WepPickup","path":"objects/WepPickup/WepPickup.yy",},},
     {"id":{"name":"WepPickupForOneWepOnly","path":"objects/WepPickupForOneWepOnly/WepPickupForOneWepOnly.yy",},},
     {"id":{"name":"WepSwap","path":"objects/WepSwap/WepSwap.yy",},},

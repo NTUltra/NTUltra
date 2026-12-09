@@ -1,3 +1,4 @@
+event_inherited();
 selected = 0
 image_speed = 0;
 depth = -100;
@@ -17,4 +18,13 @@ if scrIsGamemode(37)
 			previous_gamemode = opt_gamemode;
 		opt_gamemode = [37];
 	}
+	if ((UpdateChecker.isRace && UberCont.didRuns == 1) || UberCont.didRuns == 3)
+	{
+		with Weekly
+		{
+			alarm[1] = 15;
+			showText = other.weeklyGM;
+		}
+	}
 }
+subName = UpdateChecker.weeklyGM;

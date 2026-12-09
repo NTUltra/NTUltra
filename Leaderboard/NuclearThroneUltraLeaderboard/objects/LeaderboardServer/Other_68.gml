@@ -23,7 +23,10 @@ if (type == network_type_non_blocking_connect || type == network_type_connect)
 	show_debug_message("weekGamemode: " + string(weekGamemode));
 	buffer_write(sendBuffer,buffer_string,string(weekGamemode));//WEEKLY GM
 	if !todayIsRace
+	{
+		show_debug_message("dayGamemode: " + string(dayGamemode));
 		buffer_write(sendBuffer,buffer_string,string(dayGamemode));//DAY GM
+	}
 	show_debug_message("SIZE: " + string(buffer_get_size(sendBuffer)));
 	network_send_packet(socket, sendBuffer, buffer_get_size(sendBuffer));
 	buffer_delete(sendBuffer);

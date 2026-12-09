@@ -2438,6 +2438,7 @@
     {"name":"WeaponMod","order":6,"path":"objects/WeaponMod/WeaponMod.yy",},
     {"name":"WeaponSpecificChest","order":38,"path":"objects/WeaponSpecificChest/WeaponSpecificChest.yy",},
     {"name":"Weekly","order":67,"path":"objects/Weekly/Weekly.yy",},
+    {"name":"WeeMenuButtonWithPopUp","order":100,"path":"objects/WeeMenuButtonWithPopUp/WeeMenuButtonWithPopUp.yy",},
     {"name":"WepPickup","order":18,"path":"objects/WepPickup/WepPickup.yy",},
     {"name":"WepPickupForOneWepOnly","order":23,"path":"objects/WepPickupForOneWepOnly/WepPickupForOneWepOnly.yy",},
     {"name":"WepSwap","order":44,"path":"objects/WepSwap/WepSwap.yy",},

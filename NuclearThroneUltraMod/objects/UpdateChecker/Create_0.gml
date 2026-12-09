@@ -50,16 +50,20 @@ weeklyGM = "";
 
 function convertGamemodeDataToName(gms)
 {
-	debug(gms);
+	if gms == ""
+		return gms;
 	gms = string_replace_all(gms,"[","");
 	gms = string_replace_all(gms,"]","");
 	gms = string_replace_all(gms," ","");
 	gms = string_split(gms,",",false);
 	var returnGm = "";
+	if gms[0] != "0" && array_length(UberCont.gamemode) < real(gms[0])
 		returnGm += "\n"+UberCont.gamemode[real(gms[0])];
-	if gms[1] != "0"
+	if gms[1] != "0" && array_length(UberCont.gamemode) < real(gms[1])
 		returnGm += "\n"+UberCont.gamemode[real(gms[1])];
-	if gms[2] != "0"
+	if gms[2] != "0" && array_length(UberCont.gamemode) < real(gms[2])
 		returnGm += "\n"+UberCont.gamemode[real(gms[2])];
+	if string_length(returnGm) > 2
+		returnGm = string_copy(returnGm,2,string_length(returnGm));
 	return returnGm;
 }

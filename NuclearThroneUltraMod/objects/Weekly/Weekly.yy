@@ -16,8 +16,8 @@
     "path":"folders/Objects/Menu.yy",
   },
   "parentObjectId":{
-    "name":"All",
-    "path":"objects/All/All.yy",
+    "name":"WeeMenuButtonWithPopUp",
+    "path":"objects/WeeMenuButtonWithPopUp/WeeMenuButtonWithPopUp.yy",
   },
   "persistent":false,
   "physicsAngularDamping":0.1,
