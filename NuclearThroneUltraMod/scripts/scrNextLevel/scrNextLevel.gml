@@ -22,6 +22,7 @@ function scrNextLevel(skipping = false) {
 	{
 		with UberCont
 		{
+			droppedGunGunCooldown = max(0, droppedGunGunCooldown - 1);
 			if !scrIsCrown(44)
 				portalEssence += 1 * scrGetPortalEssenceBoost();
 		}

@@ -538,6 +538,23 @@ if looping && area != 104 && !rewinding
 		}
 	}
 
+	//DROP GUN GUN
+	if scrIsCrown(5) && instance_number(WepPickup) > 6 && UberCont.droppedGunGunCooldown == 0
+	{
+		UberCont.droppedGunGunCooldown += 26;
+		with instance_create(x,y,WepPickup)
+		{
+			persistent=true;
+			scrWeapons()
+			wep = 402
+			scrAddNewWeaponDrop(wep);
+			name = wep_name[wep]
+			ammo = 0
+			type = wep_type[wep]
+			curse = 0
+			sprite_index = wep_sprt[wep]
+		}
+	}
 	//DROP CHICKEN DARK SWORD
 	if ((wep = 328 || bwep = 328 || cwep == 328) && loops == 2) || ((wep = 46 || bwep = 46 || cwep == 46) && loops == 1) || ((wep = 633 || bwep = 633 || cwep == 633) && loops == 2)
 	{

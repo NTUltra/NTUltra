@@ -57,4 +57,6 @@ if instance_exists(Player)
 	wepmod4 = Player.wepmod4;
 }
 if canFire
+{
 	scrFire();
+}

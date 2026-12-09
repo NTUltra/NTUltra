@@ -288,3 +288,4 @@ noThingHpConsumedTracker = 0;
 
 thiefAmmoStolenTracker = 0;
 didRuns = -1;
+droppedGunGunCooldown = 0;

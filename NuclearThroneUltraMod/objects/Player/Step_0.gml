@@ -1037,9 +1037,9 @@ if !instance_exists(LevCont) and visible = 1
 					{
 						scrFire();
 					}
-					KeyCont.key_fire[p] = 2;//IT IS NO LONGER A SINGLE CLICK
 					with YungCuzDupe
 						event_user(0);
+					KeyCont.key_fire[p] = 2;//IT IS NO LONGER A SINGLE CLICK
 				}
 				//if reload > 0
 				if ((reload > 0 || canPuffyCheek > 0) && !canInfiniteFire)
