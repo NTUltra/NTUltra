@@ -10,6 +10,7 @@ if day != yesterday
 {
 	//totalHitsCounter[array_length(totalHitsCounter)] = hitsCounter;
 	//hitsCounter = 0;
+	todayIsRace = day % dailyRaceModuloEveryOther != 0;
 	var fileName = file_find_first("ds*", 0);
 	totalDailies = defaultTotalDailies;
 	defaultTotalDailies = 0;

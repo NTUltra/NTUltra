@@ -15,9 +15,21 @@ if (type == network_type_data) {
 			UberCont.totalDailies = buffer_read(buffer, buffer_u16);
 			UberCont.totalWeeklies = buffer_read(buffer, buffer_u16);
 			latestVersion = buffer_read(buffer, buffer_string);//BETA VERSION
+			isRace = buffer_read(buffer, buffer_bool);
 			notification = buffer_read(buffer, buffer_string); //NOTIFICATION
-			weeklyGm = buffer_read(buffer, buffer_string); //GM
-			dailyGm = buffer_read(buffer, buffer_string); //GM
+			debug(notification);
+			var foundWeekGm = buffer_read(buffer, buffer_string); //GM
+			debug(foundWeekGm);
+			weeklyGM = convertGamemodeDataToName(foundWeekGm);
+			debug("GM ", weeklyGM);
+			if !isRace
+			{
+				var foundDayGm = buffer_read(buffer, buffer_string); //GM
+				debug(foundDayGm);
+				dailyGM = convertGamemodeDataToName(foundDayGm);
+			}
+			debug(dailyGM);
+
 			if notification != "" && UberCont.didRuns == 2 && string_copy(notification,6,string_length(notification)) != ""
 			{
 				notification = string_copy(notification,6,string_length(notification));
@@ -79,21 +91,11 @@ if (type == network_type_data) {
 			{
 				var dailyDay = buffer_read(buffer, buffer_u8);
 				canParticipateInGamemode = buffer_read(buffer, buffer_bool);
-				if dailyDay % UberCont.dailyRaceModuloEveryOther != 0 {
-					isRace = false;
+				if isRace {
 					if buffer_get_size(buffer) > 4
 					{
-						var gms = buffer_read(buffer, buffer_string)
-						gms = string_replace_all(gms,"[","");
-						gms = string_replace_all(gms,"]","");
-						gms = string_replace_all(gms," ","");
-						gms = string_split(gms,",",false);
-						dailyGM = "";
-						dailyGM += "\n"+UberCont.gamemode[real(gms[0])];
-						if gms[1] != "0"
-						dailyGM += "\n"+UberCont.gamemode[real(gms[1])];
-						if gms[2] != "0"
-						dailyGM += "\n"+UberCont.gamemode[real(gms[2])];
+						var gms = buffer_read(buffer, buffer_string);
+						dailyGM = convertGamemodeDataToName(gms);
 					}
 					with DailyRace {
 						isRace = false;

@@ -8,6 +8,7 @@ totalDailies = 0;
 disableDebug = false;
 if disableDebug
 	visible = false;
+dailyRaceModuloEveryOther = 3;
 maxwep = 950;
 network_set_config(network_config_use_non_blocking_socket, 1);
 if (hostSocket < 0) {
@@ -18,6 +19,7 @@ else {
 }
 day = -1;
 week = -1;
+todayIsRace = false;
 /*hn
 	if we want to load in a manual week set week to the previous one (thats a number)
 	Then when the new week hits it will run the new code there for the first time,
@@ -61,7 +63,6 @@ alarm[1] = 120;
 noFile = false;
 x += 64;//Show me hits
 log = "LOG:\n\n";
-dailyRaceModuloEveryOther = 3;
 
 scrGameModes();
 

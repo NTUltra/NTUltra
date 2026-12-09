@@ -393,8 +393,7 @@ function scrGameModes() {
 	gamemode_nocombo[52] = [26,27,37];
 	
 	gamemode[53] = "VANILLA WEAPONS";//
-	var n = string(scrCountWeaponsFound());
-	gamemode_unlock[53] = "FIND " + n +"/300 UNIQUE WEAPONS";
+	gamemode_unlock[53] = "";
 	gamemode_have[53] = 0;
 	gamemode_tip[53] = "SINCE 2016";
 	gamemode_description[53] = "ONLY WEAPONS FROM THE BASE GAME DROP";

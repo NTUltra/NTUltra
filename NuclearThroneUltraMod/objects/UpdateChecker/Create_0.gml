@@ -46,3 +46,20 @@ canParticipateInGamemode = false;
 isRace = true;
 updatepage = 0;
 dailyGM = "";
+weeklyGM = "";
+
+function convertGamemodeDataToName(gms)
+{
+	debug(gms);
+	gms = string_replace_all(gms,"[","");
+	gms = string_replace_all(gms,"]","");
+	gms = string_replace_all(gms," ","");
+	gms = string_split(gms,",",false);
+	var returnGm = "";
+		returnGm += "\n"+UberCont.gamemode[real(gms[0])];
+	if gms[1] != "0"
+		returnGm += "\n"+UberCont.gamemode[real(gms[1])];
+	if gms[2] != "0"
+		returnGm += "\n"+UberCont.gamemode[real(gms[2])];
+	return returnGm;
+}
