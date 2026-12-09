@@ -13,7 +13,7 @@ if (type == network_type_data) {
 			latestVersion = buffer_read(buffer, buffer_string);
 			UberCont.totalDailies = buffer_read(buffer, buffer_u16);
 			UberCont.totalWeeklies = buffer_read(buffer, buffer_u16);
-			latestVersion = buffer_read(buffer, buffer_string);//BETA VERSION
+			betaVersion = buffer_read(buffer, buffer_string);//BETA VERSION
 			isRace = buffer_read(buffer, buffer_bool);
 			notification = buffer_read(buffer, buffer_string); //NOTIFICATION
 			var foundWeekGm = buffer_read(buffer, buffer_string); //GM
@@ -79,8 +79,8 @@ if (type == network_type_data) {
 				//Ask if I can participate today
 				with UberCont
 				{
-					encrypted_data.username = string_replace_all(steam_get_persona_name()," ","@&");
-					encrypted_data.userid = steam_get_user_steam_id();
+					encrypted_data.username = string_replace_all(steam_friends_get_persona_name()," ","@&");
+					encrypted_data.userid = steam_user_get_steam_id();
 					scrSaveEncrypted();
 				}
 				var sendBuffer = buffer_create(11,buffer_fixed,1);
@@ -109,37 +109,35 @@ if (type == network_type_data) {
 				else
 					sprite_index = sprDailyChallengeOn;
 			}
-			if buffer_get_size(buffer) > 1
-			{
-				var dailyDay = buffer_read(buffer, buffer_u8);
-				canParticipateInGamemode = buffer_read(buffer, buffer_bool);
-				if isRace {
-					if buffer_get_size(buffer) > 4
+			var dailyDay = buffer_read(buffer, buffer_u8);
+			UberCont.tomorrow =  buffer_read(buffer, buffer_u16);
+			debug("client tomorrow, ", UberCont.tomorrow);
+			canParticipateInGamemode = buffer_read(buffer, buffer_bool);
+			if isRace {
+				if buffer_get_size(buffer) > 6
+				{
+					var gms = buffer_read(buffer, buffer_string);
+					dailyGM = convertGamemodeDataToName(gms);
+				}
+				with DailyRace {
+					isRace = false;
+					dailyName = "DAILY GAMEMODE"
+					isGamemode = true;
+					dailyDone = !other.canParticipateInGamemode;
+					if dailyDone
 					{
-						var gms = buffer_read(buffer, buffer_string);
-						dailyGM = convertGamemodeDataToName(gms);
+						sprite_index = sprDailyChallengeOffGM;
+						if scrIsGamemode(26)
+						{
+							UberCont.opt_gamemode = [UberCont.opt_default_gm];
+						}
 					}
-					with DailyRace {
-						isRace = false;
-						dailyName = "DAILY GAMEMODE"
-						isGamemode = true;
-						dailyDone = !other.canParticipateInGamemode;
-						if dailyDone
-						{
-							sprite_index = sprDailyChallengeOffGM;
-							if scrIsGamemode(26)
-							{
-								UberCont.opt_gamemode = [UberCont.opt_default_gm];
-							}
-						}
-						else
-						{
-							sprite_index = sprDailyChallengeOnGM;
-						}
+					else
+					{
+						sprite_index = sprDailyChallengeOnGM;
 					}
 				}
 			}
-			UberCont.tomorrow =  buffer_read(buffer, buffer_u16);
 			network_destroy(serverSocket);
 		break;
 	}

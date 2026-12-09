@@ -16,7 +16,7 @@ if (type == network_type_non_blocking_connect || type == network_type_connect)
 	show_debug_message("total dailies: " + string(totalDailies));
 	show_debug_message("total weeklies: " + string(totalWeeklies));
 	buffer_write(sendBuffer,buffer_u16,totalWeeklies);
-	buffer_write(sendBuffer,buffer_string,betaVersion);//BETA VERSION
+	buffer_write(sendBuffer,buffer_string,betaVersion);//BETA VERSION UNUSED RIGHT NOW
 	buffer_write(sendBuffer,buffer_bool, todayIsRace);//IS DAILY GAME OR RACE
 	buffer_write(sendBuffer,buffer_string,notification);//NOTIFICATION FOR SOMETHING NEW GAMES?
 	
@@ -52,16 +52,42 @@ if (type == network_type_data) {
 	show_debug_message("Data: " + string(data));
 	switch(data)
 	{
-		case NETDATA.CANIPARTICIPATE:
+		case NETDATA.CANIPARTICIPATE_LEGACY:
 			var socket = buffer_read(buffer, buffer_u16);
 			show_debug_message("SOCKET: ", socket);
 			var userId = buffer_read(buffer, buffer_u64);
 			var canParticipate = scrGetExistingScore(dailyScoreSaveFileString,userId);
 			var sendBuffer = buffer_create(4,buffer_grow,1);
+			buffer_write(sendBuffer,buffer_u8,NETDATA.CANIPARTICIPATE_LEGACY);
+			buffer_write(sendBuffer,buffer_bool,canParticipate);
+			var dailyDay = scrGetDailyNumber();
+			buffer_write(sendBuffer,buffer_u8,dailyDay);
+			if dailyDay % dailyRaceModuloEveryOther != 0
+			{
+				show_debug_message("This is agm!");
+				//Daily gamemode
+				var canParticipateGm = scrGetExistingScore(biDailyGamemodeSaveFileString,userId,"gamemodelb");
+				buffer_write(sendBuffer,buffer_bool,canParticipateGm);
+			}
+			else {
+				show_debug_message("This is a race");
+				buffer_write(sendBuffer,buffer_bool,true);	
+			}
+			buffer_write(sendBuffer,buffer_u16,tomorrow);
+			network_send_packet(socket, sendBuffer, buffer_get_size(sendBuffer));
+		break;
+		case NETDATA.CANIPARTICIPATE:
+			var socket = buffer_read(buffer, buffer_u16);
+			show_debug_message("SOCKET: ", socket);
+			var userId = buffer_read(buffer, buffer_u64);
+			var canParticipate = scrGetExistingScore(dailyScoreSaveFileString,userId);
+			var sendBuffer = buffer_create(5,buffer_grow,1);
 			buffer_write(sendBuffer,buffer_u8,NETDATA.CANIPARTICIPATE);
 			buffer_write(sendBuffer,buffer_bool,canParticipate);
 			var dailyDay = scrGetDailyNumber();
 			buffer_write(sendBuffer,buffer_u8,dailyDay);
+			buffer_write(sendBuffer,buffer_u16,tomorrow);
+			show_debug_message("tomorrow ", tomorrow);
 			if dailyDay % dailyRaceModuloEveryOther != 0
 			{
 				show_debug_message("This is agm!");
@@ -74,7 +100,6 @@ if (type == network_type_data) {
 				show_debug_message("This is a race");
 				buffer_write(sendBuffer,buffer_bool,true);	
 			}
-			buffer_write(sendBuffer,buffer_u16,tomorrow);
 			network_send_packet(socket, sendBuffer, buffer_get_size(sendBuffer));
 			//network_destroy(socket);
 		break;

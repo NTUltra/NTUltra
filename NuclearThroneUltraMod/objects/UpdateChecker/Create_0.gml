@@ -12,13 +12,14 @@ enum NETDATA {
 	CONFIRMRACE,
 	STARTWEEKLY,
 	STARTDAILY,
-	CANIPARTICIPATE,
+	CANIPARTICIPATE_LEGACY,
 	BIDAILYGAMEMODE,
 	STARTBIDAILYGAMEMODE,
 	LEADERBOARDGAMEMODE,
 	UPDATESCORE,
 	UPDATEWEEKLYSCORE,
 	UPDATEBIDAILYSCORE,
+	CANIPARTICIPATE
 }
 
 network_set_config(network_config_use_non_blocking_socket, 1);
@@ -27,7 +28,7 @@ serverSocket = network_create_socket(network_socket_tcp);
 serverIp =  UberCont.serverIp;
 serverPort = UberCont.serverPort;
 latestVersion = UberCont.updateVersion;
-debug(latestVersion);
+betaVersion = "";
 notUpdated = "";
 notification = "";
 myClientId = -1;

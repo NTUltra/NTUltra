@@ -12,6 +12,7 @@
   "defaultScriptType":1,
   "Folders":[
     {"$GMFolder":"","%Name":"Animation Curves","folderPath":"folders/Animation Curves.yy","name":"Animation Curves","resourceType":"GMFolder","resourceVersion":"2.0",},
+    {"$GMFolder":"","%Name":"ExtensionCore","folderPath":"folders/ExtensionCore.yy","name":"ExtensionCore","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Extensions","folderPath":"folders/Extensions.yy","name":"Extensions","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Fonts","folderPath":"folders/Fonts.yy","name":"Fonts","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Notes","folderPath":"folders/Notes.yy","name":"Notes","resourceType":"GMFolder","resourceVersion":"2.0",},
@@ -496,6 +497,7 @@
   },
   "name":"NuclearThroneUltraMod",
   "resources":[
+    {"id":{"name":"ExtensionCore","path":"extensions/ExtensionCore/ExtensionCore.yy",},},
     {"id":{"name":"Steamworks","path":"extensions/Steamworks/Steamworks.yy",},},
     {"id":{"name":"fntB","path":"fonts/fntB/fntB.yy",},},
     {"id":{"name":"fntM","path":"fonts/fntM/fntM.yy",},},
@@ -2719,6 +2721,7 @@
     {"id":{"name":"ease_in","path":"scripts/ease_in/ease_in.yy",},},
     {"id":{"name":"ease_out","path":"scripts/ease_out/ease_out.yy",},},
     {"id":{"name":"EnemyHealthAdjustments","path":"scripts/EnemyHealthAdjustments/EnemyHealthAdjustments.yy",},},
+    {"id":{"name":"ExtensionCore_api","path":"scripts/ExtensionCore_api/ExtensionCore_api.yy",},},
     {"id":{"name":"GenBones","path":"scripts/GenBones/GenBones.yy",},},
     {"id":{"name":"GetPlayerLoops","path":"scripts/GetPlayerLoops/GetPlayerLoops.yy",},},
     {"id":{"name":"GetPlayerMaxRad","path":"scripts/GetPlayerMaxRad/GetPlayerMaxRad.yy",},},

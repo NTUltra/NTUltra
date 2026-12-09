@@ -15,8 +15,8 @@ with UberCont
 	{
 		debug("steam initialized");
 		other.gotSteam = true;
-		encrypted_data.username = string_replace_all(steam_get_persona_name()," ","@&");
-		encrypted_data.userid = steam_get_user_steam_id();
+		encrypted_data.username = string_replace_all(steam_friends_get_persona_name()," ","@&");
+		encrypted_data.userid = steam_user_get_steam_id();
 		#region oldlogin
 		/*
 		debug(encrypted_data.username);

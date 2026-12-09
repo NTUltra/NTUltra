@@ -1,5 +1,6 @@
 {
   "FolderOrderSettings":[
+    {"name":"ExtensionCore","order":17,"path":"folders/ExtensionCore.yy",},
     {"name":"Extensions","order":2,"path":"folders/Extensions.yy",},
     {"name":"Fonts","order":3,"path":"folders/Fonts.yy",},
     {"name":"Notes","order":4,"path":"folders/Notes.yy",},
@@ -2495,6 +2496,7 @@
     {"name":"ease_in","order":10,"path":"scripts/ease_in/ease_in.yy",},
     {"name":"ease_out","order":11,"path":"scripts/ease_out/ease_out.yy",},
     {"name":"EnemyHealthAdjustments","order":6,"path":"scripts/EnemyHealthAdjustments/EnemyHealthAdjustments.yy",},
+    {"name":"ExtensionCore_api","order":1,"path":"scripts/ExtensionCore_api/ExtensionCore_api.yy",},
     {"name":"GenBones","order":24,"path":"scripts/GenBones/GenBones.yy",},
     {"name":"GetPlayerLoops","order":41,"path":"scripts/GetPlayerLoops/GetPlayerLoops.yy",},
     {"name":"GetPlayerMaxRad","order":37,"path":"scripts/GetPlayerMaxRad/GetPlayerMaxRad.yy",},
