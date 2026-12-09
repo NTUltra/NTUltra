@@ -28,3 +28,4 @@ if scrIsGamemode(37)
 	}
 }
 subName = UpdateChecker.weeklyGM;
+debug("GM: ",subName);

@@ -58,11 +58,11 @@ function convertGamemodeDataToName(gms)
 	gms = string_replace_all(gms," ","");
 	gms = string_split(gms,",",false);
 	var returnGm = "";
-	if gms[0] != "0" && array_length(UberCont.gamemode) < real(gms[0])
+	if gms[0] != "0" && real(gms[0]) < array_length(UberCont.gamemode)
 		returnGm += "\n"+UberCont.gamemode[real(gms[0])];
-	if gms[1] != "0" && array_length(UberCont.gamemode) < real(gms[1])
+	if gms[1] != "0" && real(gms[1]) < array_length(UberCont.gamemode)
 		returnGm += "\n"+UberCont.gamemode[real(gms[1])];
-	if gms[2] != "0" && array_length(UberCont.gamemode) < real(gms[2])
+	if gms[2] != "0" && real(gms[2]) < array_length(UberCont.gamemode)
 		returnGm += "\n"+UberCont.gamemode[real(gms[2])];
 	if string_length(returnGm) > 2
 		returnGm = string_copy(returnGm,2,string_length(returnGm));
