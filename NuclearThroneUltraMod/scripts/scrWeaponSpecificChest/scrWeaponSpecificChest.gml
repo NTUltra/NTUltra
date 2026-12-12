@@ -87,7 +87,7 @@ function scrWeaponSpecificChest(){
 				tries = 2000;
 			}
 		} until (tries < 0 || !array_contains(wantWep, newWep));
-		if tries <= 0 || newWep == 0 || random(100) < 20 // 20 procent chance to cycle anyway
+		if tries <= 0 || newWep == 0 || random(100) < 10 // 10 procent chance to cycle anyway
 		{
 			var findNext = 0;
 			var cycleDir = choose(1,-1);

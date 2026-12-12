@@ -2936,6 +2936,7 @@
     {"id":{"name":"scrGetPortalEssenceBoost","path":"scripts/scrGetPortalEssenceBoost/scrGetPortalEssenceBoost.yy",},},
     {"id":{"name":"scrGetRandomArea","path":"scripts/scrGetRandomArea/scrGetRandomArea.yy",},},
     {"id":{"name":"scrGetSaveGameData","path":"scripts/scrGetSaveGameData/scrGetSaveGameData.yy",},},
+    {"id":{"name":"scrGetWeaponClosestToTier","path":"scripts/scrGetWeaponClosestToTier/scrGetWeaponClosestToTier.yy",},},
     {"id":{"name":"scrGetWeapons","path":"scripts/scrGetWeapons/scrGetWeapons.yy",},},
     {"id":{"name":"scrGiveCrownPoints","path":"scripts/scrGiveCrownPoints/scrGiveCrownPoints.yy",},},
     {"id":{"name":"scrGiveEuphoriaShield","path":"scripts/scrGiveEuphoriaShield/scrGiveEuphoriaShield.yy",},},

@@ -464,6 +464,7 @@ function scrDrop(itemdrop, weapondrop, onlyAmmo = false, weaponTier = 0, canOnly
 			}
 			SetSeedWeapon();
 			wep = scrDecideWep(max(0,weaponTier - 1),2 + weaponTier);
+			//wep = scrGetWeaponClosestToTier(wep, max(0,weaponTier - 2)); No need already filtered through tiers
 			if isVanil
 			{
 				wep = scrVanillaToNewWeapon(wep);
@@ -488,6 +489,10 @@ function scrDrop(itemdrop, weapondrop, onlyAmmo = false, weaponTier = 0, canOnly
 					y = n.y + o;
 					scrForcePosition60fps();
 				}
+			}
+			if wep == 0
+			{
+				instance_destroy(id,false);	
 			}
 		}
 		UberCont.dropLimit += 1;
