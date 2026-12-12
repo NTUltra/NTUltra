@@ -74,27 +74,41 @@ function scrDecideWep(wepTierParam, maxTriesParam = 10, cursedParam = 0, minWepA
 		var maxValidTierWep = 0;
 		if specificType || scrIsGamemode(31)//Only melee
 		{
-			var tooBad = 0;
-			do {
-				decideWep = irandom(maxwep-1)+1;
-				//Non melee has been excluded, but not every tier has multiple melees so do some shit
-				if wep_area[decideWep]  <= wepTier && wep_area[decideWep] > wep_area[maxValidTierWep]
-				{
-					maxValidTierWep = decideWep;
-				}
-				if wep_area[decideWep]  <= wepTier
-					triesForSpecificTier++;
-				if triesForSpecificTier > max(maxTries,1000)
-				{
-					triesForSpecificTier = 0;
-					if wepTier-tooBad - 1 > 0
-						tooBad ++;
-				}
+			var cands = [];
+			var bestFallback = -1, bestFallbackArea = -999;   // highest area at or below wepTier
+			var lowestWep = -1, lowestArea = 99999;           // lowest area overall
+
+			for (var w = 1; w <= maxwep; w++)
+			{
+				var a = wep_area[w];
+				if (a < 0) continue; // excluded by the type/melee filter or unobtainable
+
+				if (a >= minWepArea && a <= wepTier)
+					array_push(cands, w);
+
+				if (a <= wepTier && a > bestFallbackArea) { bestFallbackArea = a; bestFallback = w; }
+				if (a < lowestArea) { lowestArea = a; lowestWep = w; }
 			}
-			until (
-				(wep_area[decideWep] == max(0,wepTier-tooBad) || triesForSpecificTier > maxTries || (wep_area[decideWep] >= maxAreaGoodEnough && triesForSpecificTier > maxTries))
-				&& wep_area[decideWep] >= minWepArea && wep_area[decideWep] <= wepTier
-			)
+
+			if (array_length(cands) > 0)
+			{
+				// Prefer the highest tier available in the window, like the original loop aimed for
+				var topArea = -1;
+				for (var c = 0; c < array_length(cands); c++)
+					topArea = max(topArea, wep_area[cands[c]]);
+
+				var top = [];
+				for (var c = 0; c < array_length(cands); c++)
+					if (wep_area[cands[c]] == topArea) array_push(top, cands[c]);
+
+				decideWep = top[irandom(array_length(top) - 1)];
+			}
+			else if (bestFallback != -1)
+				decideWep = bestFallback;   // nothing in the window, take the closest tier below
+			else if (lowestWep != -1)
+				decideWep = lowestWep;      // nothing at or below wepTier, take the lowest available
+			else
+				decideWep = 1;              // no valid weapon at all
 		}
 		else
 		{

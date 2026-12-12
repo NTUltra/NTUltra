@@ -13,7 +13,7 @@ else
 event_inherited()
 
 if curse = 1
-sprite_index = sprCursedWeaponChest
+	sprite_index = sprCursedWeaponChest
 
 heavyHeart = false;
 ammoGet = 40;

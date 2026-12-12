@@ -2,10 +2,6 @@
 // /@description
 ///@param
 function scrWeaponSpecificChest(){
-	if scrIsGamemode(53)
-	{
-		scrFilterWeaponsToOnlyVanilla();
-	}
 	SetSeedWeapon();
 	ammoGet = 0;
 	curse = 0
@@ -22,9 +18,15 @@ function scrWeaponSpecificChest(){
 	var new_wep_swap = [];
 	var new_wep_rad = [];
 	var new_wep_popup = [];
+	var isVanil = scrIsGamemode(53);
+	var vanilList = [];
+	if isVanil
+	{
+		vanilList = scrVanillaWeapons();
+	}
 	var j = 0;
 	for (var wi = 0; wi < maxwep; wi++) {
-		if wep_area[wi] > -1
+		if wep_area[wi] > -1 && (!isVanil || array_contains(vanilList, wi))
 		{
 			wep_target[j] = wi;
 			new_wep_name[j] = wep_name[wi];
@@ -84,16 +86,13 @@ function scrWeaponSpecificChest(){
 			tries -= 1;
 			newWep = scrDecideWep(1,40,0,0,true);
 		} until (tries < 0 || !array_contains(wantWep, newWep));
-		if newWep != 0
+		if newWep != 0 && tries > 0
 		{
 			wantWep[j] = newWep;
 			j += 1;
 		}
 	}
 	wep = wantWep;
-	if scrIsGamemode(53)
-	{
-		wep = scrVanillaToNewWeapon(wep);
-	}
+	
 	SetSeed();
 }
