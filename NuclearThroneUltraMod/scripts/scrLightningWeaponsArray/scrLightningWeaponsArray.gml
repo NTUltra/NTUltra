@@ -3,6 +3,18 @@
 ///@param
 function scrLightningWeaponsArray(loops, meleesOnly = false) {
 
+	if scrIsGamemode(53) // VANILLA WEAPONS
+	{
+		if meleesOnly
+			return [124]; // Lightning Hammer is the only vanilla lightning melee weapon
+
+		if loops > 1
+			return [57, 58, 59, 101, 124, 500];
+		else if loops > 0
+			return [57, 58, 59, 101, 124];
+		return [57, 58, 59, 101];
+	}
+	
 	if loops > 1
 	{
 		if meleesOnly

@@ -2909,6 +2909,7 @@
     {"id":{"name":"scrEyesTelekinesisNoCollision","path":"scripts/scrEyesTelekinesisNoCollision/scrEyesTelekinesisNoCollision.yy",},},
     {"id":{"name":"scrEyesTelekinesisThroughWalls","path":"scripts/scrEyesTelekinesisThroughWalls/scrEyesTelekinesisThroughWalls.yy",},},
     {"id":{"name":"scrFavourableWeapons","path":"scripts/scrFavourableWeapons/scrFavourableWeapons.yy",},},
+    {"id":{"name":"scrFilterOutNonVanillaInVanillaWeaponsMode","path":"scripts/scrFilterOutNonVanillaInVanillaWeaponsMode/scrFilterOutNonVanillaInVanillaWeaponsMode.yy",},},
     {"id":{"name":"scrFilterText","path":"scripts/scrFilterText/scrFilterText.yy",},},
     {"id":{"name":"scrFilterWeaponsToOnlyVanilla","path":"scripts/scrFilterWeaponsToOnlyVanilla/scrFilterWeaponsToOnlyVanilla.yy",},},
     {"id":{"name":"scrFindCorpse","path":"scripts/scrFindCorpse/scrFindCorpse.yy",},},

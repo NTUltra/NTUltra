@@ -72,7 +72,7 @@ function scrDecideWep(wepTierParam, maxTriesParam = 10, cursedParam = 0, minWepA
 		wepTier = max(0,wepTier);
 		var triesForSpecificTier = 0;
 		var maxValidTierWep = 0;
-		if specificType || scrIsGamemode(31)//Only melee
+		/*if specificType || scrIsGamemode(31)//Only melee
 		{
 			var cands = [];
 			var bestFallback = -1, bestFallbackArea = -999;   // highest area at or below wepTier
@@ -108,30 +108,50 @@ function scrDecideWep(wepTierParam, maxTriesParam = 10, cursedParam = 0, minWepA
 			else if (lowestWep != -1)
 				decideWep = lowestWep;      // nothing at or below wepTier, take the lowest available
 			else
-				decideWep = 1;              // no valid weapon at all
+				decideWep = 0;              // no valid weapon at all
 		}
 		else
-		{
+		{*/
 			var infiniteTries = 9999;
+			var gaveUp = false;
+			var curTier = wepTier;   // working tier, lowered as the search fails
+
 			do {
 				decideWep = irandom(maxwep-1)+1;
-				if wep_area[decideWep]  <= wepTier && wep_area[decideWep] > wep_area[maxValidTierWep]
+
+				if wep_area[decideWep] <= curTier && wep_area[decideWep] > wep_area[maxValidTierWep]
 				{
 					maxValidTierWep = decideWep;
 				}
 				else
 				{
-					if wepTier >= maxAreaGoodEnough || wep_area[decideWep]  <= wepTier
+					if curTier >= maxAreaGoodEnough || wep_area[decideWep] <= curTier
 						triesForSpecificTier++;
 				}
-				infiniteTries --;
+
+				// Nothing accepted yet after too many tries: drop the target tier by 1 (never below 0)
+				if triesForSpecificTier > maxTries
+				{
+					triesForSpecificTier = 0;
+					curTier = max(0, curTier - 1);
+				}
+
+				infiniteTries--;
+				if (infiniteTries < 1) // hard stop: take the best weapon seen so far
+				{
+					decideWep = maxValidTierWep;
+					gaveUp = true;
+				}
 			}
 			until (
-			(wep_area[decideWep] == wepTier || triesForSpecificTier > maxTries || (wep_area[decideWep] >= maxAreaGoodEnough && triesForSpecificTier > maxTries))
-			&& wep_area[decideWep] >= minWepArea && wep_area[decideWep] <= wepTier
-			&& ( infiniteTries < 1 || (dataRef.race == 7 || ( decideWep != dataRef.wep and decideWep != dataRef.bwep and decideWep != dataRef.cwep && !scrIsWeaponOnGround(decideWep))) /*roids can dual wield*/) 
+				gaveUp
+				|| (
+					wep_area[decideWep] == curTier
+					&& wep_area[decideWep] >= min(minWepArea, curTier)
+					&& (dataRef.race == 7 || (decideWep != dataRef.wep && decideWep != dataRef.bwep && decideWep != dataRef.cwep && !scrIsWeaponOnGround(decideWep))) /*roids can dual wield*/
+				)
 			)
-		}
+		//}
 		//Found a higher option than our result? Take that one
 		if (wep_area[maxValidTierWep] > wep_area[decideWep]
 		&& (dataRef.race == 7 || (maxValidTierWep != dataRef.wep and maxValidTierWep != dataRef.bwep and maxValidTierWep != dataRef.cwep && !scrIsWeaponOnGround(maxValidTierWep)) /*roids can dual wield*/)

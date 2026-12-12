@@ -92,9 +92,10 @@ if instance_exists(Player)
 	}
 	else if Player.area == 113//Bandit land
 	{
-		 with WeaponChest
+		with WeaponChest
 	    {
-			instance_create(x,y+16,MorphWeaponChest)
+			if !scrIsGamemode(53)
+				instance_create(x,y+16,MorphWeaponChest)
 	    }
 	}
 	else if Player.area == 122 /*&& Player.subarea == 2*///Inv oasis

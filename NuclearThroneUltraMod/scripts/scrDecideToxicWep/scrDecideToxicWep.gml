@@ -4,9 +4,12 @@ function scrDecideToxicWep() {
 	{
 		//Melee only
 		instance_destroy(id,false);
-		//For now no toxic melee
-		return 722;
+		return 915;
 		//return choose(198,495);
+	}
+	if scrIsGamemode(53)
+	{
+		return choose(31, 580);
 	}
 	var tier = 3;
 	if instance_exists(Player)
@@ -24,7 +27,7 @@ function scrDecideToxicWep() {
 		}
 		do 
 		{
-			newWep = choose(31,130,146,317,318,319,326,417,469,564,565,566,574,580,581,648,649)
+			newWep = choose(31,130,146,317,318,319,326,417,469,564,565,566,574,580,581,648,649,709,855,866,867,915)
 			maxTries --;
 		}
 		until (((wep_area[newWep] <= tier && (newWep != Player.wep and newWep != Player.bwep)) or Player.race = 7)

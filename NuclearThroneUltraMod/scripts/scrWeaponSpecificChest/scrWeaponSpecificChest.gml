@@ -19,14 +19,9 @@ function scrWeaponSpecificChest(){
 	var new_wep_rad = [];
 	var new_wep_popup = [];
 	var isVanil = scrIsGamemode(53);
-	var vanilList = [];
-	if isVanil
-	{
-		vanilList = scrVanillaWeapons();
-	}
 	var j = 0;
 	for (var wi = 0; wi < maxwep; wi++) {
-		if wep_area[wi] > -1 && (!isVanil || array_contains(vanilList, wi))
+		if wep_area[wi] > -1
 		{
 			wep_target[j] = wi;
 			new_wep_name[j] = wep_name[wi];

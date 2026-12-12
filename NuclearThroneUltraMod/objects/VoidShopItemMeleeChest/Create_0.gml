@@ -9,7 +9,7 @@ wep = [];
 scrWeapons();
 wep_target = [];
 for (var wi = 0; wi < maxwep; wi++) {
-	if !scrMeleeWeapons(wi)
+	if !scrMeleeWeapons(wi) || scrFilterOutNonVanillaInVanillaWeaponsMode(wi)
 	{
 		wep_area[wi] = -1;
 	}

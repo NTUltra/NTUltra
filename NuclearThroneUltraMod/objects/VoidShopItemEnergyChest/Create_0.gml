@@ -7,7 +7,7 @@ name = "ENERGY WEAPON CHEST";
 wep = [];
 scrWeapons();
 for (var wi = 0; wi < maxwep; wi++) {
-	if wep_type[wi] != 5 && !scrIsAlsoEnergyType(wi)
+	if wep_type[wi] != 5 && !scrIsAlsoEnergyType(wi) || scrFilterOutNonVanillaInVanillaWeaponsMode(wi)
 	{
 		wep_area[wi] = -1;
 	}

@@ -2681,6 +2681,7 @@
     {"name":"scrEyesTelekinesisNoCollision","order":31,"path":"scripts/scrEyesTelekinesisNoCollision/scrEyesTelekinesisNoCollision.yy",},
     {"name":"scrEyesTelekinesisThroughWalls","order":3,"path":"scripts/scrEyesTelekinesisThroughWalls/scrEyesTelekinesisThroughWalls.yy",},
     {"name":"scrFavourableWeapons","order":25,"path":"scripts/scrFavourableWeapons/scrFavourableWeapons.yy",},
+    {"name":"scrFilterOutNonVanillaInVanillaWeaponsMode","order":116,"path":"scripts/scrFilterOutNonVanillaInVanillaWeaponsMode/scrFilterOutNonVanillaInVanillaWeaponsMode.yy",},
     {"name":"scrFilterText","order":36,"path":"scripts/scrFilterText/scrFilterText.yy",},
     {"name":"scrFilterWeaponsToOnlyVanilla","order":112,"path":"scripts/scrFilterWeaponsToOnlyVanilla/scrFilterWeaponsToOnlyVanilla.yy",},
     {"name":"scrFindCorpse","order":13,"path":"scripts/scrFindCorpse/scrFindCorpse.yy",},
