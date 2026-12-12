@@ -8,4 +8,9 @@ cost = 5;
 spawnLocationY = y - 16;
 wep = [];
 scrWeapons();
+isVanil = scrIsGamemode(53);
+if isVanil
+{
+	scrFilterWeaponsToOnlyVanilla();
+}
 event_user(2);

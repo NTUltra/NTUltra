@@ -535,6 +535,27 @@ if scrIsGamemode(31)
 		bwep = 27//Default to screwdriver
 	}
 }
+if scrIsGamemode(53) // VANILLA WEAPONS
+{
+	if !array_contains(scrVanillaWeapons(),wep)
+	{
+		wep = 1;	
+	}
+	else
+	{
+		// Weapon is known translate to vanilla weapon index
+		wep = scrNewToVanillaWeapon(wep);
+	}
+	if !array_contains(scrVanillaWeapons(),bwep)
+	{
+		bwep = 0;	
+	}
+	else
+	{
+		//Weapon is known
+		bwep = scrNewToVanillaWeapon(bwep);
+	}
+}
 reload = 0
 creload = 0
 breload = 0

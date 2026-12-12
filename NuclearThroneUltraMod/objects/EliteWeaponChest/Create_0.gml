@@ -40,9 +40,16 @@ if scrIsCrown(9)//Crown of love
 	if !instance_exists(GenCont)
 		event_perform(ev_alarm,1);
 }
-scrWeapons()
+scrWeapons();
+isVanil = scrIsGamemode(53);
+if isVanil
+{
+	scrFilterWeaponsToOnlyVanilla();
+}
 SetSeedWeapon();
 wep[0] = scrDecideWep(2, 4000, curse);
+if isVanil
+	wep[0] = scrVanillaToNewWeapon(wep[0]);
 heavyHeart = false;
 ammoGet = 50;
 if instance_exists(Player) && Player.skill_got[0]
@@ -50,5 +57,7 @@ if instance_exists(Player) && Player.skill_got[0]
 	heavyHeart = true
 	ammoGet = 30;
 	wep[1] = scrDecideWep(2, 2000, curse);
+	if isVanil
+		wep[1] = scrVanillaToNewWeapon(wep[1]);
 }
 SetSeed();

@@ -1,15 +1,25 @@
 scrWeapons()
 SetSeedWeapon();
 ammoGet = 50;
+isVanil = scrIsGamemode(53);
+if isVanil
+{
+	scrFilterWeaponsToOnlyVanilla();
+}
 wep[0] = scrDecideWepGold();
+if isVanil
+	wep[0] = scrVanillaToNewWeapon(wep[0]);
 aditionalwep = 0;
 mySize = 1;
 team = 0;
 heavyHeart = false;
-while (wep[0] == 315)
+if isVanil
 {
-	aditionalwep = 315;
-	wep[0] = scrDecideWepGold()
+	while (wep[0] == 315)
+	{
+		aditionalwep = 315;
+		wep[0] = scrDecideWepGold()
+	}
 }
 if instance_exists(Player) && Player.skill_got[0]
 {
@@ -20,6 +30,8 @@ if instance_exists(Player) && Player.skill_got[0]
 		wep[1] = scrDecideWepGold();
 		tries -= 1;
 	} until(wep[1] != wep[0] || tries < 0)
+	if isVanil
+		wep[1] = scrVanillaToNewWeapon(wep[1]);
 }
 SetSeed();
 //If you don't have the pig yet give em a money gun yo fukc da grind!

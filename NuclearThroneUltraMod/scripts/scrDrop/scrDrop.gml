@@ -456,9 +456,18 @@ function scrDrop(itemdrop, weapondrop, onlyAmmo = false, weaponTier = 0, canOnly
 		}
 		with pickup
 		{
-			scrWeapons()
+			scrWeapons();
+			var isVanil = scrIsGamemode(53)
+			if isVanil
+			{
+				scrFilterWeaponsToOnlyVanilla();
+			}
 			SetSeedWeapon();
-			wep = scrDecideWep(max(0,weaponTier - 1),2 + weaponTier)
+			wep = scrDecideWep(max(0,weaponTier - 1),2 + weaponTier);
+			if isVanil
+			{
+				wep = scrVanillaToNewWeapon(wep);
+			}
 			scrAddNewWeaponDrop(wep);
 			name = wep_name[wep]
 			type = wep_type[wep]

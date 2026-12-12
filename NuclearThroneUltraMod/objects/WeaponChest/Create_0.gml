@@ -42,9 +42,20 @@ if instance_exists(Player)
 
 scrWeapons()
 SetSeedWeapon();
+var isVanil = scrIsGamemode(53)
+if isVanil
+{
+	scrFilterWeaponsToOnlyVanilla();
+}
 wep[0] = scrDecideWep(0, 30, curse);
 if heavyHeart
 	wep[1] = scrDecideWep(0, 10, curse);
+if isVanil
+{
+	wep[0] = scrVanillaToNewWeapon(wep[0]);
+	if heavyHeart
+		wep[1] = scrVanillaToNewWeapon(wep[1]);
+}
 SetSeed();
 
 if (mediumchest==1)

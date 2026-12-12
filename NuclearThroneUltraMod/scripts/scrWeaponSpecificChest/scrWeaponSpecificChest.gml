@@ -2,6 +2,10 @@
 // /@description
 ///@param
 function scrWeaponSpecificChest(){
+	if scrIsGamemode(53)
+	{
+		scrFilterWeaponsToOnlyVanilla();
+	}
 	SetSeedWeapon();
 	ammoGet = 0;
 	curse = 0
@@ -87,5 +91,9 @@ function scrWeaponSpecificChest(){
 		}
 	}
 	wep = wantWep;
+	if scrIsGamemode(53)
+	{
+		wep = scrVanillaToNewWeapon(wep);
+	}
 	SetSeed();
 }

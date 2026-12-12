@@ -31,6 +31,11 @@ if instance_exists(Player)
 		lowRange += 3;
 	}
 }
+isVanil = scrIsGamemode(53);
+if isVanil
+{
+	scrFilterWeaponsToOnlyVanilla();
+}
 repeat(wepAmount)
 {
 	SetSeedWeapon();
@@ -40,6 +45,8 @@ repeat(wepAmount)
 		tries ++;
 	} until (!array_contains(weps,newWep) || tries > 3000)
 	weps[i] = newWep;
+	if isVanil
+		weps[i] = scrVanillaToNewWeapon(weps[i]);
 	i++;
 }
 if instance_exists(Player)

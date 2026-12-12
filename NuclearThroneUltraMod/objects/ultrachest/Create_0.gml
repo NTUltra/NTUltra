@@ -52,6 +52,11 @@ if scrIsCrown(9)
 		event_perform(ev_alarm,3);
 	exit;
 }
+isVanil = scrIsGamemode(53);
+if isVanil
+{
+	scrFilterWeaponsToOnlyVanilla();
+}
 repeat(wepAmount)
 {
 	SetSeedWeapon();
@@ -61,11 +66,15 @@ repeat(wepAmount)
 		tries ++;
 	} until (!array_contains(weps,newWep) || tries > 3000)
 	weps[i] = newWep;
+	if isVanil
+		weps[i] = scrVanillaToNewWeapon(weps[i]);
 	i++;
 }
 if instance_exists(Player) && !UberCont.start_wep_have_all[Player.race]
 {
 	weps[0] = scrDecideWepGold();
+	if isVanil
+		weps[0] = scrVanillaToNewWeapon(weps[0]);
 }
 SetSeed();
 if instance_exists(Player) && Player.skill_got[23]

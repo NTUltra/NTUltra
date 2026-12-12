@@ -1,4 +1,9 @@
 scrWeapons()
+isVanil = scrIsGamemode(53)
+if isVanil
+{
+	scrFilterWeaponsToOnlyVanilla();
+}
 wep_target = [];
 SetSeedWeapon();
 mySize = 1;

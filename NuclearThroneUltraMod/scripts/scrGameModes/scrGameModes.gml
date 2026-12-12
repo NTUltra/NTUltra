@@ -11,14 +11,14 @@ function scrGameModes() {
 	gamemode_have[1] = 0;
 	gamemode_tip[1] = "THERE CAN BE ONLY ONE WEAPON";
 	gamemode_description[1] = "";
-	gamemode_nocombo[1] = [2,13,14,26,27,31,37,8,46,48];
+	gamemode_nocombo[1] = [2,13,14,26,27,31,37,8,46,48, 53];
 
 	gamemode[2] = "FAVOURABLE BUILD";//
 	gamemode_unlock[2] = "PICK UP A FAVOURABLE WEAPON";
 	gamemode_have[2] = 0;
 	gamemode_tip[2] = "FAVOURABLE BUILD!";
 	gamemode_description[2] = "ONLY GOOD WEAPONS DROP";
-	gamemode_nocombo[2] = [1,46,26,27,31,37,8,48];
+	gamemode_nocombo[2] = [1,46,26,27,31,37,8,48, 53];
 
 	gamemode[3] = "NO HUD";//
 	gamemode_unlock[3] = "KILL A THIEF";
@@ -100,14 +100,14 @@ function scrGameModes() {
 	gamemode_have[13] = 0;
 	gamemode_tip[13] = "ROCKET GLOVE!";
 	gamemode_description[13] = "\nNO MOVEMENT JUST A ROCKET GLOVE";
-	gamemode_nocombo[13] = [1,46,7,11,14,26,27,37,8,48];
+	gamemode_nocombo[13] = [1,46,7,11,14,26,27,37,8,48, 53];
 
 	gamemode[14] = "FISH'S PARTNER";//
 	gamemode_unlock[14] = "TAKE FISH'S ULTRA: BUDDY COP";
 	gamemode_have[14] = 0;
 	gamemode_tip[14] = "YOU GOT THIS PARTNER";
 	gamemode_description[14] = "NO WEAPONS! JUST FISH'S PARTNER";
-	gamemode_nocombo[14] = [1,46,7,11,13,26,27,31,35,37,8,48];
+	gamemode_nocombo[14] = [1,46,7,11,13,26,27,31,35,37,8,48, 53];
 
 	gamemode[15] = "NO LEVEL UP";//
 	gamemode_unlock[15] = "GET TO THE SCRAPYARD AT LEVEL 1";
@@ -398,7 +398,7 @@ function scrGameModes() {
 	gamemode_have[53] = 0;
 	gamemode_tip[53] = "SINCE 2016";
 	gamemode_description[53] = "ONLY WEAPONS FROM THE BASE GAME DROP";
-	gamemode_nocombo[53] = [26,27,37];
+	gamemode_nocombo[53] = [26,27,37,1,2,13,14];
 	
 	var i = 0;
 	gamemodeOrder[i] = 0;

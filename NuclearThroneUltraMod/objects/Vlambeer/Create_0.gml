@@ -1,6 +1,7 @@
 p = 0;
 if instance_exists(Credits)
 	exit;
+extraTxt = "";
 if instance_exists(Player)
 {
 	if Player.area == 1 && instance_exists(UberCont) && UberCont.about_to_unlock_alt_routes && !instance_exists(Tutorializer) && !scrIsGamemode(26) && !scrIsGamemode(27)
@@ -59,6 +60,7 @@ if instance_exists(Player)
 }
 else
 {
+	extraTxt = choose("","","","","","#Don't forget to drink water","#you can follow me on socials","#like and subscribe to Erdeppol","#Let's go!","#Have fun!","#Thanks for playing!","#and possibly disco fever","#Don't forget to breathe")
 	if instance_exists(MusCont)
 	{
 		with MusCont

@@ -1,7 +1,7 @@
 function scrIgniteToxic(){
 	static srcObj     = [Flame, Explosion, TrapFire, Bullet6, HotNail, Bullet1Flame];
 	static spawnObj   = [Flame, TrapFire,  TrapFire, Flame, Flame, Flame];
-	static useSrcTeam = [true,  false,     true,     true];
+	static useSrcTeam = [true, false, true, true, true, true];
 	static count      = array_length(srcObj);
 
 	for (var i = 0; i < count; i++)

@@ -7,8 +7,15 @@ if !isOneWeaponOnlyModes() && !instance_exists(SurvivalWave) && !instance_exists
 	with instance_create(x-8,y,WepPickup)
 	{
 		scrWeapons()
+		var isVanil = scrIsGamemode(53);
+		if isVanil
+		{
+			scrFilterWeaponsToOnlyVanilla();
+		}
 		SetSeedWeapon();
-		wep = scrDecideWep(choose(1,2), 1000, 0)
+		wep = scrDecideWep(choose(1,2), 1000, 0);
+		if isVanil
+			wep = scrVanillaToNewWeapon(wep);
 		scrAddNewWeaponDrop(wep);
 		SetSeed();
 		name = wep_name[wep]

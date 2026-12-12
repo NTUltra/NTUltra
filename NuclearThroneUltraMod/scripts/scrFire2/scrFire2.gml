@@ -6466,8 +6466,17 @@ function scrFire2(hasTailNow) {
 	{
 		team=other.team;
 		motion_add(aimDirection,16);
-		scrWeapons()
+		scrWeapons();
+		var isVanil = scrIsGamemode(53)
+		if isVanil
+		{
+			scrFilterWeaponsToOnlyVanilla();
+		}
 		wep = scrDecideWep(0,8,0);
+		if isVanil
+		{
+			wep = scrVanillaToNewWeapon(wep);
+		}
 		scrAddNewWeaponDrop(wep);
 		name = wep_name[wep];
 		ammo = 0;
