@@ -253,6 +253,7 @@ function scrGenerateFloorMaker(limiter) {
 						if isVanil
 						{
 							wep = scrVanillaToNewWeapon(wep);
+							scrWeapons();
 						}
 						scrAddNewWeaponDrop(wep);
 						SetSeed();

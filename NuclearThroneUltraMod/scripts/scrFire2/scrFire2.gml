@@ -6476,6 +6476,7 @@ function scrFire2(hasTailNow) {
 		if isVanil
 		{
 			wep = scrVanillaToNewWeapon(wep);
+			scrWeapons();
 		}
 		scrAddNewWeaponDrop(wep);
 		name = wep_name[wep];
