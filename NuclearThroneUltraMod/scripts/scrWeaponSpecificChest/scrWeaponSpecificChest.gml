@@ -75,12 +75,59 @@ function scrWeaponSpecificChest(){
 	var wantWep = [];
 	repeat(repeats)
 	{
-		var tries = 2000;
+		var tries = 3000;
 		var newWep = 0;
+		var extraBoo = 1;
 		do {
 			tries -= 1;
-			newWep = scrDecideWep(1,40,0,0,true);
+			newWep = scrDecideWep(extraBoo,40,0,0,true);
+			if tries <= 0 && extraBoo > 0
+			{
+				extraBoo = 0;
+				tries = 2000;
+			}
 		} until (tries < 0 || !array_contains(wantWep, newWep));
+		if tries <= 0 || newWep == 0 || random(100) < 20 // 20 procent chance to cycle anyway
+		{
+			var findNext = 0;
+			var cycleDir = choose(1,-1);
+			var validFound = false;
+			var closestWeapon = newWep;
+			var closesClosenessTier = 9999;
+			var baseTier = 0;
+				if instance_exists(Player)
+					baseTier = Player.baseWeaponTier;
+				else if instance_exists(PlayerSpawn)
+					baseTier = PlayerSpawn.baseWeaponTier;
+				else if instance_exists(DataRef)
+					baseTier = DataRef.baseWeaponTier;
+			do {
+				if wep_area[newWep] > -1 && newWep != 0
+				{
+					var closeness = abs(wep_area[newWep] - baseTier);
+					if closeness < closesClosenessTier
+					|| (closeness == closesClosenessTier && random(3) < 1)
+					{
+						closesClosenessTier = closeness;
+						closestWeapon = newWep;		
+					}
+					validFound = true;
+					tries = 1;
+				}
+				newWep += cycleDir;
+				if newWep < 0
+					newWep = maxwep - 1;
+				else if newWep >= maxwep
+					newWep = 0;
+				findNext ++;
+			} until (findNext > maxwep)
+			newWep = closestWeapon;
+			if !validFound
+			{
+				tries = 0;
+				newWep = 0;
+			}
+		}
 		if newWep != 0 && tries > 0
 		{
 			wantWep[j] = newWep;

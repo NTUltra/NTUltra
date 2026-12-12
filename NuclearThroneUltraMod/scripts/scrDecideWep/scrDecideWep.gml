@@ -72,7 +72,7 @@ function scrDecideWep(wepTierParam, maxTriesParam = 10, cursedParam = 0, minWepA
 		wepTier = max(0,wepTier);
 		var triesForSpecificTier = 0;
 		var maxValidTierWep = 0;
-		if specificType || scrIsGamemode(31)//Only melee
+		if /*specificType || */scrIsGamemode(31)//Only melee
 		{
 			var cands = [];
 			var bestFallback = -1, bestFallbackArea = -999;   // highest area at or below wepTier

@@ -1,10 +1,14 @@
 scrWeapons()
 SetSeedWeapon();
-weps[0] = scrDecideUltraWep()
+weps[0] = scrDecideUltraWep();
+var maxUniqueTries = 1000;
+if scrIsGamemode(31)
+	maxUniqueTries = 0;
 do {
-	weps[1] = scrDecideUltraWep()
+	weps[1] = scrDecideUltraWep();
+	maxUniqueTries -= 1;
 }
-until (weps[1] != weps[0]);
+until ((weps[1] != weps[0]) || maxUniqueTries < 0);
 mySize = 1;
 team = 0;
 SetSeed();
@@ -32,10 +36,14 @@ if instance_exists(Player)
 	{
 		heavyHeart = true;
 		ammoGet = 30;
+		maxUniqueTries = 1000;
+		if scrIsGamemode(31)
+			maxUniqueTries = 0;
 		do {
-			weps[2] = scrDecideUltraWep()
+			weps[2] = scrDecideUltraWep();
+			maxUniqueTries -= 1;
 		}
-		until (weps[2] != weps[1] && weps[2] != weps[0]);
+		until ((weps[2] != weps[1] && weps[2] != weps[0]) || maxUniqueTries < 0);
 	}
 	if scrIsCrown(15)
 	{

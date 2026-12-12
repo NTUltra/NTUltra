@@ -1,8 +1,13 @@
 /// @description  scrFilterOutNonVanillaInVanillaWeaponsMode
-function scrFilterOutNonVanillaInVanillaWeaponsMode(wi){
+function scrFilterOutNonVanillaInVanillaWeaponsMode(){
 	if scrIsGamemode(53)
 	{
-		return !array_contains(scrVanillaWeapons(),wi)
+		var list = scrVanillaWeapons();
+		for (var wi = 0; wi < maxwep; wi++) {
+			if !array_contains(list,wi)
+			{
+				wep_area[wi] = -1;
+			}
+		}
 	}
-	return false
 }
