@@ -72,7 +72,7 @@ function scrDecideWep(wepTierParam, maxTriesParam = 10, cursedParam = 0, minWepA
 		wepTier = max(0,wepTier);
 		var triesForSpecificTier = 0;
 		var maxValidTierWep = 0;
-		/*if specificType || scrIsGamemode(31)//Only melee
+		if specificType || scrIsGamemode(31)//Only melee
 		{
 			var cands = [];
 			var bestFallback = -1, bestFallbackArea = -999;   // highest area at or below wepTier
@@ -111,7 +111,7 @@ function scrDecideWep(wepTierParam, maxTriesParam = 10, cursedParam = 0, minWepA
 				decideWep = 0;              // no valid weapon at all
 		}
 		else
-		{*/
+		{
 			var infiniteTries = 9999;
 			var gaveUp = false;
 			var curTier = wepTier;   // working tier, lowered as the search fails
@@ -151,7 +151,7 @@ function scrDecideWep(wepTierParam, maxTriesParam = 10, cursedParam = 0, minWepA
 					&& (dataRef.race == 7 || (decideWep != dataRef.wep && decideWep != dataRef.bwep && decideWep != dataRef.cwep && !scrIsWeaponOnGround(decideWep))) /*roids can dual wield*/
 				)
 			)
-		//}
+		}
 		//Found a higher option than our result? Take that one
 		if (wep_area[maxValidTierWep] > wep_area[decideWep]
 		&& (dataRef.race == 7 || (maxValidTierWep != dataRef.wep and maxValidTierWep != dataRef.bwep and maxValidTierWep != dataRef.cwep && !scrIsWeaponOnGround(maxValidTierWep)) /*roids can dual wield*/)
