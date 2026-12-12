@@ -468,6 +468,7 @@ function scrDrop(itemdrop, weapondrop, onlyAmmo = false, weaponTier = 0, canOnly
 			{
 				wep = scrVanillaToNewWeapon(wep);
 				scrWeapons();
+				debug("wep from drop: ", wep);
 			}
 			scrAddNewWeaponDrop(wep);
 			name = wep_name[wep]

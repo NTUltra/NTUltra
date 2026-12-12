@@ -126,7 +126,10 @@ function scrDecideWep(wepTierParam, maxTriesParam = 10, cursedParam = 0, minWepA
 			decideWep = maxValidTierWep;
 		}
 	}
-	while (decideWep == 402 && !(scrIsCrown(5) || dataRef.skill_got[0] || isFactory))//Rolled gun gun? you must have crown of guns or heavy heart
+	var gungunTarget = 402;
+	if scrIsGamemode(53)
+		gungunTarget = scrNewToVanillaWeapon(gungunTarget);
+	while (decideWep == gungunTarget && !(scrIsCrown(5) || dataRef.skill_got[0] || isFactory))//Rolled gun gun? you must have crown of guns or heavy heart
 	{
 		decideWep = scrDecideWep(wepTierParam, maxTriesParam, cursedParam, minWepAreaParam);
 	}

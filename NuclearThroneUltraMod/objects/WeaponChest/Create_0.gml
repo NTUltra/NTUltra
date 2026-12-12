@@ -48,6 +48,7 @@ if isVanil
 	scrFilterWeaponsToOnlyVanilla();
 }
 wep[0] = scrDecideWep(0, 30, curse);
+debug("chosenWep: ", wep[0]);
 if heavyHeart
 	wep[1] = scrDecideWep(0, 10, curse);
 if isVanil

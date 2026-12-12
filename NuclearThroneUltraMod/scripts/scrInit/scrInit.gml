@@ -36,7 +36,6 @@ function scrInit() {
 	};
 	scrLoadEncrypted();
 	scrWeapons();
-	
 	scrLoad();
 	scrLegacyWeaponStart();
 	

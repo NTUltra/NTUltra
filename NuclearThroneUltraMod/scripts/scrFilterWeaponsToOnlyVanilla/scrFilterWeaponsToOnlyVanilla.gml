@@ -52,6 +52,4 @@ function scrFilterWeaponsToOnlyVanilla(){
 	wep_popup = newPopup;
 	
 	maxwep = array_length(wep_name)-1;
-	debug("This maxwep: ", maxwep);
-	debug("UBERCONT maxwep: ", UberCont.maxwep);
 }

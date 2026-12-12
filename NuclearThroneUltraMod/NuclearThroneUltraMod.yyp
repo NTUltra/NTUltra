@@ -3015,6 +3015,7 @@
     {"id":{"name":"scrLoseSkill","path":"scripts/scrLoseSkill/scrLoseSkill.yy",},},
     {"id":{"name":"scrLuckyShot","path":"scripts/scrLuckyShot/scrLuckyShot.yy",},},
     {"id":{"name":"scrMakeFloor","path":"scripts/scrMakeFloor/scrMakeFloor.yy",},},
+    {"id":{"name":"scrMapVanillaToNew","path":"scripts/scrMapVanillaToNew/scrMapVanillaToNew.yy",},},
     {"id":{"name":"scrMeleeAmmoCost","path":"scripts/scrMeleeAmmoCost/scrMeleeAmmoCost.yy",},},
     {"id":{"name":"scrMeleeWeapons","path":"scripts/scrMeleeWeapons/scrMeleeWeapons.yy",},},
     {"id":{"name":"scrModHit","path":"scripts/scrModHit/scrModHit.yy",},},
