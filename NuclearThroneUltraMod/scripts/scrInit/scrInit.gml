@@ -36,9 +36,6 @@ function scrInit() {
 	};
 	scrLoadEncrypted();
 	scrWeapons();
-	var testo = scrVanillaToNewWeapon(67);//BOUNCER SMG
-				debug("test: ", testo);
-				debug("wep from drop: ", scrVanillaToNewWeapon(testo));
 	scrLoad();
 	scrLegacyWeaponStart();
 	

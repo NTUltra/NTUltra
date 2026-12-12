@@ -1,6 +1,6 @@
 /// @description Init
 game_set_speed(10, gamespeed_fps);
-updateVersion = "32.16";
+updateVersion = "32.17";
 betaVersion = updateVersion;
 serverPort = 1414;
 hostSocket = network_create_server(network_socket_tcp,real(serverPort),64);
@@ -32,7 +32,7 @@ weekGamemode = -1;
 weeklyOption = [];
 biDailyGamemode = -1;
 biDailylyOption = [];
-notification = "00001THANKS FOR PLAYING!#LOVE YOU <3";
+notification = "00002OCARINA OF TIME#SHOULD HAVE WON#BEST MUSIC";
 //totalHitsCounter = [];
 //hitsCounter = 0;
 event_perform(ev_alarm,0);

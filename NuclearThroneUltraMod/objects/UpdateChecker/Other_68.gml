@@ -17,9 +17,7 @@ if (type == network_type_data) {
 			isRace = buffer_read(buffer, buffer_bool);
 			notification = buffer_read(buffer, buffer_string); //NOTIFICATION
 			var foundWeekGm = buffer_read(buffer, buffer_string); //GM
-			debug(foundWeekGm);
 			weeklyGM = convertGamemodeDataToName(foundWeekGm);
-			debug(weeklyGM);
 			with Weekly
 			{
 				subName = other.weeklyGM;	
