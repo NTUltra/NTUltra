@@ -37,7 +37,6 @@
     {"id":{"name":"fntM","path":"fonts/fntM/fntM.yy",},},
     {"id":{"name":"LeaderboardServer","path":"objects/LeaderboardServer/LeaderboardServer.yy",},},
     {"id":{"name":"Room1","path":"rooms/Room1/Room1.yy",},},
-    {"id":{"name":"scrChooseGamemodes","path":"scripts/scrChooseGamemodes/scrChooseGamemodes.yy",},},
     {"id":{"name":"scrGamemodes","path":"scripts/scrGamemodes/scrGamemodes.yy",},},
     {"id":{"name":"scrGetDailyFile","path":"scripts/scrGetDailyFile/scrGetDailyFile.yy",},},
     {"id":{"name":"scrGetDailyGamemodeFile","path":"scripts/scrGetDailyGamemodeFile/scrGetDailyGamemodeFile.yy",},},
