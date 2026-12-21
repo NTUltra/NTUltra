@@ -32,7 +32,7 @@ weekGamemode = -1;
 weeklyOption = [];
 biDailyGamemode = -1;
 biDailylyOption = [];
-notification = "00002OCARINA OF TIME#SHOULD HAVE WON#BEST MUSIC";
+notification = "00003HAVE A NICE DAY!";
 //totalHitsCounter = [];
 //hitsCounter = 0;
 event_perform(ev_alarm,0);

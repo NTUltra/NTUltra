@@ -21,13 +21,13 @@ alarm[1] = 30+random(90)
 wkick = 0
 
 actTime = 16;
+range = 300;
 if scrIsGamemode(52)
 {
 	actTime = max(1, actTime - 7);
 	range += 32;
 }
 loops = GetPlayerLoops();
-range = 300;
 if loops > 0
 {
 	if scrIsGamemode(52)
