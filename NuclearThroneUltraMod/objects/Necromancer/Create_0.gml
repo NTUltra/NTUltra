@@ -25,7 +25,7 @@ range = 300;
 if scrIsGamemode(52)
 {
 	actTime = max(1, actTime - 7);
-	range += 32;
+	range += 48;
 }
 loops = GetPlayerLoops();
 if loops > 0

@@ -3,7 +3,9 @@
 // Inherit the parent event
 event_inherited();
 raddrop = 160
-maxhealth = 900
+maxhealth = 890
+if scrIsGamemode(52)
+	maxhealth = 750;
 maxCrystalDis += 16;
 scrBossHealthBuff();
 EnemyHealthAdjustments();

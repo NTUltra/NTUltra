@@ -2,8 +2,10 @@ raddrop = 50
 maxhealth = 550
 loops = GetPlayerLoops();
 
+if scrIsGamemode(52)
+	maxhealth -= 150;
 if loops > 0
-	maxhealth = 650
+	maxhealth += 100;
 scrBossHealthBuff();
 mySize = 6;
 
@@ -58,6 +60,13 @@ if loops > 0
 	pSpeedAccurate += 0.3;
 	pSpeedJawbreaker += 0.5;
 	pSpeedSpinny += 0.2;
+}
+if scrIsGamemode(52)
+{
+	actTime += 4;
+	pSpeedAccurate -= 0.2;
+	pSpeedJawbreaker -= 0.2;
+	pSpeedSpinny -= 0.1;
 }
 if loops > 2
 {

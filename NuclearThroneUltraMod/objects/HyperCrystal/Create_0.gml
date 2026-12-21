@@ -1,5 +1,7 @@
 raddrop = 150
-maxhealth = 900//750
+maxhealth = 910//750
+if scrIsGamemode(52)
+	maxhealth = 760;
 scrBossHealthBuff();
 mySize = 6
 

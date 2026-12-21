@@ -18,14 +18,20 @@ if instance_exists(BigMachine)
 maxSpeed = 2.5;
 maxAmmo = 5;
 fireRate = 4;
+
 laserDelay = 75;
 loops = GetPlayerLoops();
+if scrIsGamemode(52)
+{
+	fireRate = 3;
+	laserDelay = 60;
+}
 maxSpeed += min(2,loops*0.25);
 if loops > 0
 {
 	maxAmmo = 6 + min(10,loops);
 	fireRate = 2;
-	laserDelay = 70 - min(30,loops*5);
+	laserDelay = laserDelay - min(30,loops*5);
 	if loops > 1
 		fireRate = 1;
 }

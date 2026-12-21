@@ -3,6 +3,10 @@ maxhealth = 600;
 loops = GetPlayerLoops();
 if loops > 0
 	maxhealth += 300;
+if scrIsGamemode(52)
+{
+	maxhealth += 100;
+}
 scrBossHealthBuff();
 mySize = 5
 
